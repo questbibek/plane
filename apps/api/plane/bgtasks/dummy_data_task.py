@@ -39,6 +39,7 @@ from plane.db.models import (
     IntakeIssue,
 )
 from plane.db.models.intake import SourceType
+from plane.utils.work_item_types import seed_default_work_item_types
 
 
 def create_project(workspace, user_id):
@@ -56,6 +57,9 @@ def create_project(workspace, user_id):
 
     # Add current member as project member
     _ = ProjectMember.objects.create(project=project, member_id=user_id, role=20)
+
+    # Seed the default work item types
+    seed_default_work_item_types(project, created_by_id=user_id)
 
     return project
 

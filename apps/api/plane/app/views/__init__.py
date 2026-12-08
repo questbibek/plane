@@ -252,4 +252,5 @@ from .user.base import AccountEndpoint, ProfileEndpoint, UserSessionEndpoint
 from .timezone.base import TimezoneEndpoint
 
 from .custom_field import CustomFieldViewSet, CustomFieldValueViewSet
+from .work_item_type import WorkItemTypeViewSet
 from .jira_import import JiraImportEndpoint, JiraImportDetailEndpoint

@@ -24,6 +24,7 @@ from .timezone import urlpatterns as timezone_urls
 from .exporter import urlpatterns as exporter_urls
 from .custom_field import urlpatterns as custom_field_urls
 from .jira_import import urlpatterns as jira_import_urls
+from .work_item_type import urlpatterns as work_item_type_urls
 
 urlpatterns = [
     *analytic_urls,
@@ -48,4 +49,5 @@ urlpatterns = [
     *exporter_urls,
     *custom_field_urls,
     *jira_import_urls,
+    *work_item_type_urls,
 ]

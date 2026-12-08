@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Cannot delete default work item type",
           "cannot_delete_work_item_type_with_associated_work_items": "Cannot delete work item type with associated work items"
         }
+      },
+      "heading": "სამუშაო ელემენტის ტიპები",
+      "page_description": "დაახარისხეთ სამუშაო ელემენტები ამოცანებად, ხარვეზებად, გაუმჯობესებებად ან ახალ ფუნქციებად. დაარქივებული ტიპები რჩება არსებულ სამუშაო ელემენტებზე, მაგრამ ახლისთვის მათი არჩევა შეუძლებელია.",
+      "name_required": "სახელი სავალდებულოა",
+      "icon_and_color": "ხატულა და ფერი",
+      "icon": "ხატულა",
+      "color": "ფერი",
+      "cant_archive_default": "ნაგულისხმევი ტიპის დაარქივება შეუძლებელია. ჯერ სხვა ტიპი დააყენეთ ნაგულისხმევად.",
+      "archived_section": "დაარქივებული",
+      "archiving": "არქივდება",
+      "empty": "სამუშაო ელემენტის ტიპები ჯერ არ არის.",
+      "archive_confirmation": {
+        "title": "დავაარქივოთ {name}?",
+        "description": "არსებული სამუშაო ელემენტები შეინარჩუნებენ ამ ტიპს, მაგრამ ახალი სამუშაო ელემენტებისთვის მისი არჩევა აღარ იქნება შესაძლებელი. მისი აღდგენა ნებისმიერ დროს შეგიძლიათ."
+      },
+      "toast": {
+        "archive_success": "{name} დაარქივდა.",
+        "restore_success": "{name} აღდგა.",
+        "default_success": "{name} ახლა ნაგულისხმევი ტიპია.",
+        "error": "რაღაც შეცდომა მოხდა. გთხოვთ, სცადოთ ხელახლა."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Upgrade"
         }
       }
-    }
+    },
+    "type": "ტიპი"
   },
   "work_item_type_hierarchy": {
     "settings": {

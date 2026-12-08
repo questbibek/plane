@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Impossible de supprimer le type d'élément de travail par défaut",
           "cannot_delete_work_item_type_with_associated_work_items": "Impossible de supprimer le type d'élément de travail avec des éléments de travail associés"
         }
+      },
+      "heading": "Types d'éléments de travail",
+      "page_description": "Classez les éléments de travail en tâches, bugs, améliorations ou nouvelles fonctionnalités. Les types archivés restent sur les éléments de travail existants, mais ne peuvent plus être choisis pour les nouveaux.",
+      "name_required": "Le nom est obligatoire",
+      "icon_and_color": "Icône et couleur",
+      "icon": "Icône",
+      "color": "Couleur",
+      "cant_archive_default": "Le type par défaut ne peut pas être archivé. Définissez d'abord un autre type par défaut.",
+      "archived_section": "Archivés",
+      "archiving": "Archivage",
+      "empty": "Aucun type d'élément de travail pour le moment.",
+      "archive_confirmation": {
+        "title": "Archiver {name} ?",
+        "description": "Les éléments de travail existants conservent ce type, mais il ne peut plus être choisi pour les nouveaux éléments de travail. Vous pouvez le restaurer à tout moment."
+      },
+      "toast": {
+        "archive_success": "{name} archivé.",
+        "restore_success": "{name} restauré.",
+        "default_success": "{name} est désormais le type par défaut.",
+        "error": "Une erreur s'est produite. Veuillez réessayer."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Mettre à niveau"
         }
       }
-    }
+    },
+    "type": "Type"
   },
   "work_item_type_hierarchy": {
     "settings": {

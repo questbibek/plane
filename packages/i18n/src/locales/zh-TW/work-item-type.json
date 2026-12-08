@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "無法刪除預設工作項目類型",
           "cannot_delete_work_item_type_with_associated_work_items": "無法刪除具有關聯工作項目的工作項目類型"
         }
+      },
+      "heading": "工作項目類型",
+      "page_description": "將工作項目分為任務、缺陷、改進或新功能。已封存的類型會保留在現有工作項目上，但無法再為新的工作項目選擇。",
+      "name_required": "名稱為必填",
+      "icon_and_color": "圖示與顏色",
+      "icon": "圖示",
+      "color": "顏色",
+      "cant_archive_default": "無法封存預設類型。請先將其他類型設為預設。",
+      "archived_section": "已封存",
+      "archiving": "封存中",
+      "empty": "尚無工作項目類型。",
+      "archive_confirmation": {
+        "title": "封存 {name}？",
+        "description": "現有工作項目會保留此類型，但無法再為新的工作項目選擇此類型。您可以隨時還原。"
+      },
+      "toast": {
+        "archive_success": "已封存 {name}。",
+        "restore_success": "已還原 {name}。",
+        "default_success": "{name} 現在是預設類型。",
+        "error": "發生錯誤，請再試一次。"
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "升級"
         }
       }
-    }
+    },
+    "type": "類型"
   },
   "work_item_type_hierarchy": {
     "settings": {

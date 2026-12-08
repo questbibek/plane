@@ -23,6 +23,7 @@ export type TIssueGroupByOptions =
   | "module"
   | "target_date"
   | "team_project"
+  | "issue_type"
   | null;
 
 export type TIssueOrderByOptions =
@@ -104,6 +105,7 @@ export const WORK_ITEM_FILTER_PROPERTY_KEYS = [
   "subscriber_id",
   "label_id",
   "state_id",
+  "type_id",
   "cycle_id",
   "module_id",
   "project_id",

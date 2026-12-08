@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Kan standaard werkitemtype niet verwijderen",
           "cannot_delete_work_item_type_with_associated_work_items": "Kan werkitemtype met bijbehorende werkitems niet verwijderen"
         }
+      },
+      "heading": "Werkitemtypes",
+      "page_description": "Deel werkitems in als taken, bugs, verbeteringen of nieuwe functies. Gearchiveerde types blijven op bestaande werkitems staan, maar kunnen niet worden gekozen voor nieuwe.",
+      "name_required": "Naam is verplicht",
+      "icon_and_color": "Pictogram en kleur",
+      "icon": "Pictogram",
+      "color": "Kleur",
+      "cant_archive_default": "Het standaardtype kan niet worden gearchiveerd. Stel eerst een ander type in als standaard.",
+      "archived_section": "Gearchiveerd",
+      "archiving": "Archiveren",
+      "empty": "Nog geen werkitemtypes.",
+      "archive_confirmation": {
+        "title": "{name} archiveren?",
+        "description": "Bestaande werkitems behouden dit type, maar het kan niet meer worden gekozen voor nieuwe werkitems. U kunt het op elk moment herstellen."
+      },
+      "toast": {
+        "archive_success": "{name} gearchiveerd.",
+        "restore_success": "{name} hersteld.",
+        "default_success": "{name} is nu het standaardtype.",
+        "error": "Er is iets misgegaan. Probeer het opnieuw."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Upgraden"
         }
       }
-    }
+    },
+    "type": "Type"
   },
   "work_item_type_hierarchy": {
     "settings": {

@@ -45,6 +45,7 @@ from plane.utils.exception_logger import log_exception
 from .base import BaseAPIView
 from plane.utils.host import base_host
 from plane.utils.order_queryset import PROJECT_ORDER_BY_ALLOWLIST, sanitize_order_by
+from plane.utils.work_item_types import seed_default_work_item_types
 from plane.api.serializers import (
     ProjectSerializer,
     ProjectLiteSerializer,
@@ -285,6 +286,9 @@ class ProjectListCreateAPIEndpoint(BaseAPIView):
                         ]
                     )
                     create_default_labels(serializer.instance, created_by=request.user)
+
+                    # Seed the default work item types (Task, Bug, Improvement, New Feature)
+                    seed_default_work_item_types(serializer.instance, created_by_id=request.user.id)
 
                     project = self.get_queryset().filter(pk=serializer.instance.id).first()
 

@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "No se puede eliminar el tipo de elemento de trabajo predeterminado",
           "cannot_delete_work_item_type_with_associated_work_items": "No se puede eliminar el tipo de elemento de trabajo con elementos de trabajo asociados"
         }
+      },
+      "heading": "Tipos de elementos de trabajo",
+      "page_description": "Clasifique los elementos de trabajo como tareas, errores, mejoras o nuevas funcionalidades. Los tipos archivados se mantienen en los elementos de trabajo existentes, pero no se pueden elegir para los nuevos.",
+      "name_required": "El nombre es obligatorio",
+      "icon_and_color": "Icono y color",
+      "icon": "Icono",
+      "color": "Color",
+      "cant_archive_default": "El tipo predeterminado no se puede archivar. Primero establezca otro tipo como predeterminado.",
+      "archived_section": "Archivados",
+      "archiving": "Archivando",
+      "empty": "Todavía no hay tipos de elementos de trabajo.",
+      "archive_confirmation": {
+        "title": "¿Archivar {name}?",
+        "description": "Los elementos de trabajo existentes conservan este tipo, pero ya no se podrá elegir para nuevos elementos de trabajo. Puede restaurarlo en cualquier momento."
+      },
+      "toast": {
+        "archive_success": "{name} archivado.",
+        "restore_success": "{name} restaurado.",
+        "default_success": "{name} es ahora el tipo predeterminado.",
+        "error": "Algo salió mal. Inténtelo de nuevo."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Actualizar"
         }
       }
-    }
+    },
+    "type": "Tipo"
   },
   "work_item_type_hierarchy": {
     "settings": {

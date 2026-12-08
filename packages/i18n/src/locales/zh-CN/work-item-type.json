@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "无法删除默认工作项类型",
           "cannot_delete_work_item_type_with_associated_work_items": "无法删除有关联工作项的工作项类型"
         }
+      },
+      "heading": "工作项类型",
+      "page_description": "将工作项分为任务、缺陷、改进或新功能。已归档的类型会保留在现有工作项上，但无法再为新工作项选择。",
+      "name_required": "名称为必填项",
+      "icon_and_color": "图标和颜色",
+      "icon": "图标",
+      "color": "颜色",
+      "cant_archive_default": "无法归档默认类型。请先将其他类型设为默认。",
+      "archived_section": "已归档",
+      "archiving": "正在归档",
+      "empty": "暂无工作项类型。",
+      "archive_confirmation": {
+        "title": "归档 {name}？",
+        "description": "现有工作项将保留此类型，但无法再为新工作项选择该类型。您可以随时恢复。"
+      },
+      "toast": {
+        "archive_success": "已归档 {name}。",
+        "restore_success": "已恢复 {name}。",
+        "default_success": "{name} 现在是默认类型。",
+        "error": "出现问题，请重试。"
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "升级"
         }
       }
-    }
+    },
+    "type": "类型"
   },
   "work_item_type_hierarchy": {
     "settings": {

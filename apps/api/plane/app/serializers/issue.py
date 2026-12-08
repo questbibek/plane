@@ -43,7 +43,9 @@ from plane.db.models import (
     IssueDescriptionVersion,
     ProjectMember,
     EstimatePoint,
+    IssueType,
 )
+from plane.utils.work_item_types import get_project_default_type_id, is_valid_project_type
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
@@ -87,6 +89,9 @@ class IssueCreateSerializer(BaseSerializer):
     )
     parent_id = serializers.PrimaryKeyRelatedField(
         source="parent", queryset=Issue.objects.all(), required=False, allow_null=True
+    )
+    type_id = serializers.PrimaryKeyRelatedField(
+        source="type", queryset=IssueType.objects.all(), required=False, allow_null=True
     )
     label_ids = serializers.ListField(
         child=serializers.PrimaryKeyRelatedField(queryset=Label.objects.all()),
@@ -205,6 +210,14 @@ class IssueCreateSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
 
+        # Work item type must be an active type of this project
+        if attrs.get("type") is not None:
+            project_id = self.context.get("project_id") or getattr(self.instance, "project_id", None)
+            current_type_id = getattr(self.instance, "type_id", None)
+            # keeping an (archived) type the item already has is fine
+            if attrs["type"].id != current_type_id and not is_valid_project_type(project_id, attrs["type"].id):
+                raise serializers.ValidationError({"type_id": "Work item type is not valid for this project."})
+
         return attrs
 
     def create(self, validated_data):
@@ -214,6 +227,13 @@ class IssueCreateSerializer(BaseSerializer):
         project_id = self.context["project_id"]
         workspace_id = self.context["workspace_id"]
         default_assignee_id = self.context["default_assignee_id"]
+
+        # Default to the project's default work item type
+        if validated_data.get("type") is None:
+            validated_data.pop("type", None)
+            default_type_id = get_project_default_type_id(project_id)
+            if default_type_id:
+                validated_data["type_id"] = default_type_id
 
         # Create Issue
         issue = Issue.objects.create(**validated_data, project_id=project_id)
@@ -801,6 +821,7 @@ class IssueSerializer(DynamicBaseSerializer):
             "id",
             "name",
             "state_id",
+            "type_id",
             "sort_order",
             "completed_at",
             "estimate_point",

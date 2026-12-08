@@ -140,3 +140,4 @@ from .draft import (
 )
 
 from .custom_field import CustomFieldSerializer, CustomFieldValueSerializer
+from .work_item_type import WorkItemTypeSerializer

@@ -11,6 +11,7 @@ import type { TIssueIdentifierProps } from "@plane/types";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
 import { IdentifierText } from "@/components/issues/issue-detail/identifier-text";
+import { WorkItemTypeIndicator } from "@/components/work-item-types/type-indicator";
 
 export const IssueIdentifier = observer(function IssueIdentifier(props: TIssueIdentifierProps) {
   const { projectId, variant, size, displayProperties, enableClickToCopyIdentifier = false } = props;
@@ -26,17 +27,23 @@ export const IssueIdentifier = observer(function IssueIdentifier(props: TIssueId
   const projectIdentifier = isUsingStoreData ? getProjectIdentifierById(projectId) : props.projectIdentifier;
   const issueSequenceId = isUsingStoreData ? issue?.sequence_id : props.issueSequenceId;
   const shouldRenderIssueID = displayProperties ? displayProperties.key : true;
+  // layouts pass their display properties; show the work item type icon there when enabled
+  const issueTypeId = isUsingStoreData ? issue?.type_id : props.issueTypeId;
+  const shouldRenderIssueType = !!displayProperties?.issue_type && !!issueTypeId;
 
-  if (!shouldRenderIssueID) return null;
+  if (!shouldRenderIssueID && !shouldRenderIssueType) return null;
 
   return (
     <div className="flex shrink-0 items-center space-x-2">
-      <IdentifierText
-        identifier={`${projectIdentifier}-${issueSequenceId}`}
-        enableClickToCopyIdentifier={enableClickToCopyIdentifier}
-        variant={variant}
-        size={size}
-      />
+      {shouldRenderIssueType && <WorkItemTypeIndicator projectId={projectId} typeId={issueTypeId} />}
+      {shouldRenderIssueID && (
+        <IdentifierText
+          identifier={`${projectIdentifier}-${issueSequenceId}`}
+          enableClickToCopyIdentifier={enableClickToCopyIdentifier}
+          variant={variant}
+          size={size}
+        />
+      )}
     </div>
   );
 });

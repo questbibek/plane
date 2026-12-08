@@ -24,6 +24,8 @@ import { TimeLineStore } from "./timeline/timeline.store";
 // stores
 import type { ICustomFieldStore } from "./custom-field.store";
 import { CustomFieldStore } from "./custom-field.store";
+import type { IWorkItemTypeStore } from "./work-item-type.store";
+import { WorkItemTypeStore } from "./work-item-type.store";
 import type { ICycleStore } from "./cycle.store";
 import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
@@ -81,6 +83,7 @@ export class CoreRootStore {
   projectRoot: IProjectRootStore;
   memberRoot: IMemberRootStore;
   customField: ICustomFieldStore;
+  workItemType: IWorkItemTypeStore;
   cycle: ICycleStore;
   cycleFilter: ICycleFilterStore;
   module: IModuleStore;
@@ -120,6 +123,7 @@ export class CoreRootStore {
     this.projectRoot = new ProjectRootStore(this);
     this.memberRoot = new MemberRootStore(this);
     this.customField = new CustomFieldStore(this);
+    this.workItemType = new WorkItemTypeStore(this);
     this.cycle = new CycleStore(this);
     this.cycleFilter = new CycleFilterStore(this);
     this.module = new ModulesStore(this);
@@ -157,6 +161,7 @@ export class CoreRootStore {
     this.projectRoot = new ProjectRootStore(this);
     this.memberRoot = new MemberRootStore(this);
     this.customField = new CustomFieldStore(this);
+    this.workItemType = new WorkItemTypeStore(this);
     this.cycle = new CycleStore(this);
     this.cycleFilter = new CycleFilterStore(this);
     this.module = new ModulesStore(this);

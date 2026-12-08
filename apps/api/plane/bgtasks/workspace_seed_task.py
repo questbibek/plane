@@ -43,6 +43,7 @@ from plane.db.models import (
     User,
     BotTypeEnum,
 )
+from plane.utils.work_item_types import seed_default_work_item_types
 
 logger = logging.getLogger("plane.worker")
 
@@ -111,6 +112,9 @@ def create_project_and_member(workspace: Workspace, bot_user: User) -> Dict[int,
             issue_views_view=True,
         )
         project.save(created_by_id=bot_user.id, disable_auto_set_user=True)
+
+        # Seed the default work item types
+        seed_default_work_item_types(project, created_by_id=bot_user.id)
 
         # Create project members
         ProjectMember.objects.bulk_create(
