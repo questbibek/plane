@@ -15,6 +15,7 @@ from typing import List, Optional, Dict, Any, Union
 from plane.db.models import (
     Cycle,
     Issue,
+    IssueType,
     Label,
     Module,
     Project,
@@ -84,6 +85,7 @@ def issue_on_results(
         "id",
         "name",
         "state_id",
+        "type_id",
         "sort_order",
         "estimate_point",
         "priority",
@@ -192,6 +194,17 @@ def issue_group_values(
     if field == "state_id":
         queryset = State.objects.filter(is_triage=False, workspace__slug=slug, project_id=project_id)
         return list(queryset.values_list("id", flat=True))
+    if field == "type_id":
+        queryset = (
+            IssueType.objects.filter(
+                workspace__slug=slug,
+                project_issue_types__project_id=project_id,
+                project_issue_types__deleted_at__isnull=True,
+            )
+            .distinct()
+            .values_list("id", flat=True)
+        )
+        return list(queryset) + ["None"]
     if field == "labels__id":
         queryset = Label.objects.filter(workspace__slug=slug, project_id=project_id).values_list("id", flat=True)
         return list(queryset) + ["None"]
