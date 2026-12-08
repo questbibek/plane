@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# hlas dole} few {# hlasy dole} many {# hlasu dole} other {# hlasov dole}}",
       "no_upvotes": "Zatiaľ žiadne hlasy hore",
       "no_downvotes": "Zatiaľ žiadne hlasy dole"
+    },
+    "board_columns": {
+      "add_column": "Pridať stĺpec",
+      "name_placeholder": "Názov stĺpca",
+      "state_group": "Skupina stavu",
+      "rename": "Premenovať stĺpec",
+      "name_exists": "Stav s týmto názvom už existuje.",
+      "create_error": "Stĺpec sa nepodarilo pridať. Skúste to prosím znova.",
+      "rename_error": "Stĺpec sa nepodarilo premenovať. Skúste to prosím znova."
     }
   },
   "sub_work_item": {

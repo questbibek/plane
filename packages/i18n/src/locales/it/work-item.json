@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# voto contro} many {# voti contro} other {# voti contro}}",
       "no_upvotes": "Ancora nessun voto a favore",
       "no_downvotes": "Ancora nessun voto contro"
+    },
+    "board_columns": {
+      "add_column": "Aggiungi colonna",
+      "name_placeholder": "Nome colonna",
+      "state_group": "Gruppo di stato",
+      "rename": "Rinomina colonna",
+      "name_exists": "Esiste già uno stato con questo nome.",
+      "create_error": "Impossibile aggiungere la colonna. Riprovi.",
+      "rename_error": "Impossibile rinominare la colonna. Riprovi."
     }
   },
   "sub_work_item": {

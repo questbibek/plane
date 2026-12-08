@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# Runterstimme} other {# Runterstimmen}}",
       "no_upvotes": "Noch keine Hochstimmen",
       "no_downvotes": "Noch keine Runterstimmen"
+    },
+    "board_columns": {
+      "add_column": "Spalte hinzufügen",
+      "name_placeholder": "Spaltenname",
+      "state_group": "Statusgruppe",
+      "rename": "Spalte umbenennen",
+      "name_exists": "Ein Status mit diesem Namen existiert bereits.",
+      "create_error": "Die Spalte konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",
+      "rename_error": "Die Spalte konnte nicht umbenannt werden. Bitte versuchen Sie es erneut."
     }
   },
   "sub_work_item": {

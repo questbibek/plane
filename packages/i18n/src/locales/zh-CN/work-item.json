@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# 张反对票} other {# 张反对票}}",
       "no_upvotes": "暂无赞成票",
       "no_downvotes": "暂无反对票"
+    },
+    "board_columns": {
+      "add_column": "添加列",
+      "name_placeholder": "列名称",
+      "state_group": "状态组",
+      "rename": "重命名列",
+      "name_exists": "已存在同名状态。",
+      "create_error": "无法添加列，请重试。",
+      "rename_error": "无法重命名列，请重试。"
     }
   },
   "sub_work_item": {

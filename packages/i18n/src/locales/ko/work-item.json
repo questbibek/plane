@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {비추천 #개} other {비추천 #개}}",
       "no_upvotes": "아직 추천이 없습니다",
       "no_downvotes": "아직 비추천이 없습니다"
+    },
+    "board_columns": {
+      "add_column": "열 추가",
+      "name_placeholder": "열 이름",
+      "state_group": "상태 그룹",
+      "rename": "열 이름 변경",
+      "name_exists": "같은 이름의 상태가 이미 있습니다.",
+      "create_error": "열을 추가할 수 없습니다. 다시 시도해 주세요.",
+      "rename_error": "열 이름을 변경할 수 없습니다. 다시 시도해 주세요."
     }
   },
   "sub_work_item": {

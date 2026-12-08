@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# hlas dolů} few {# hlasy dolů} many {# hlasu dolů} other {# hlasů dolů}}",
       "no_upvotes": "Zatím žádné hlasy nahoru",
       "no_downvotes": "Zatím žádné hlasy dolů"
+    },
+    "board_columns": {
+      "add_column": "Přidat sloupec",
+      "name_placeholder": "Název sloupce",
+      "state_group": "Skupina stavu",
+      "rename": "Přejmenovat sloupec",
+      "name_exists": "Stav s tímto názvem již existuje.",
+      "create_error": "Sloupec se nepodařilo přidat. Zkuste to prosím znovu.",
+      "rename_error": "Sloupec se nepodařilo přejmenovat. Zkuste to prosím znovu."
     }
   },
   "sub_work_item": {

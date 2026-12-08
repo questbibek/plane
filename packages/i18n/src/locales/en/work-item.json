@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# downvote} other {# downvotes}}",
       "no_upvotes": "No upvotes yet",
       "no_downvotes": "No downvotes yet"
+    },
+    "board_columns": {
+      "add_column": "Add column",
+      "name_placeholder": "Column name",
+      "state_group": "State group",
+      "rename": "Rename column",
+      "name_exists": "A state with that name already exists.",
+      "create_error": "The column could not be added. Please try again.",
+      "rename_error": "The column could not be renamed. Please try again."
     }
   },
   "sub_work_item": {

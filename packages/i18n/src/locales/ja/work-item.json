@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {反対票 #件} other {反対票 #件}}",
       "no_upvotes": "まだ賛成票はありません",
       "no_downvotes": "まだ反対票はありません"
+    },
+    "board_columns": {
+      "add_column": "列を追加",
+      "name_placeholder": "列名",
+      "state_group": "ステータスグループ",
+      "rename": "列名を変更",
+      "name_exists": "その名前のステータスはすでに存在します。",
+      "create_error": "列を追加できませんでした。もう一度お試しください。",
+      "rename_error": "列名を変更できませんでした。もう一度お試しください。"
     }
   },
   "sub_work_item": {

@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# olumsuz oy} other {# olumsuz oy}}",
       "no_upvotes": "Henüz olumlu oy yok",
       "no_downvotes": "Henüz olumsuz oy yok"
+    },
+    "board_columns": {
+      "add_column": "Sütun ekle",
+      "name_placeholder": "Sütun adı",
+      "state_group": "Durum grubu",
+      "rename": "Sütunu yeniden adlandır",
+      "name_exists": "Bu ada sahip bir durum zaten var.",
+      "create_error": "Sütun eklenemedi. Lütfen tekrar deneyin.",
+      "rename_error": "Sütun yeniden adlandırılamadı. Lütfen tekrar deneyin."
     }
   },
   "sub_work_item": {
