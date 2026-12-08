@@ -38,9 +38,9 @@ def backfill_work_item_types(apps, schema_editor):
 
     # 1. Seed defaults for projects that have no linked type yet
     linked_project_ids = set(
-        ProjectIssueType.objects.filter(deleted_at__isnull=True).values_list("project_id", flat=True)
+        ProjectIssueType._default_manager.filter(deleted_at__isnull=True).values_list("project_id", flat=True)
     )
-    projects = Project.objects.filter(deleted_at__isnull=True).values_list("id", "workspace_id")
+    projects = Project._default_manager.filter(deleted_at__isnull=True).values_list("id", "workspace_id")
 
     issue_types = []
     project_links = []
@@ -75,15 +75,15 @@ def backfill_work_item_types(apps, schema_editor):
                 )
             )
 
-    IssueType.objects.bulk_create(issue_types, batch_size=BATCH_SIZE)
-    ProjectIssueType.objects.bulk_create(project_links, batch_size=BATCH_SIZE)
+    IssueType._default_manager.bulk_create(issue_types, batch_size=BATCH_SIZE)
+    ProjectIssueType._default_manager.bulk_create(project_links, batch_size=BATCH_SIZE)
 
-    Project.objects.filter(deleted_at__isnull=True, is_issue_type_enabled=False).update(is_issue_type_enabled=True)
+    Project._default_manager.filter(deleted_at__isnull=True, is_issue_type_enabled=False).update(is_issue_type_enabled=True)
 
     # 2. Map each project to its default and its "Bug" type
     default_type_by_project = {}
     bug_type_by_project = {}
-    links = ProjectIssueType.objects.filter(
+    links = ProjectIssueType._default_manager.filter(
         deleted_at__isnull=True,
         issue_type__deleted_at__isnull=True,
     ).values_list("project_id", "issue_type_id", "issue_type__name", "issue_type__is_default")
@@ -95,17 +95,17 @@ def backfill_work_item_types(apps, schema_editor):
 
     # 3. Work items without a type -> project default (includes archived / draft / triage)
     for project_id, type_id in default_type_by_project.items():
-        Issue.objects.filter(project_id=project_id, type__isnull=True).update(type_id=type_id)
+        Issue._default_manager.filter(project_id=project_id, type__isnull=True).update(type_id=type_id)
 
     # 4. Work items labelled "Bug" -> type Bug (the label is kept)
     for project_id, type_id in bug_type_by_project.items():
-        bug_issue_ids = IssueLabel.objects.filter(
+        bug_issue_ids = IssueLabel._default_manager.filter(
             project_id=project_id,
             deleted_at__isnull=True,
             label__deleted_at__isnull=True,
             label__name__iexact="bug",
         ).values("issue_id")
-        Issue.objects.filter(project_id=project_id, id__in=bug_issue_ids).update(type_id=type_id)
+        Issue._default_manager.filter(project_id=project_id, id__in=bug_issue_ids).update(type_id=type_id)
 
 
 class Migration(migrations.Migration):
