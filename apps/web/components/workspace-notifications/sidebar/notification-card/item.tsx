@@ -10,12 +10,18 @@ import { ClockOutline } from "@makeplane/propel/icons";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Row } from "@plane/blocks/layout";
+import { useTranslation } from "@plane/i18n";
 import { cn, calculateTimeAgo, renderFormattedDate, renderFormattedTime, getFileURL } from "@plane/utils";
+// components
+import { getPagesFolderHref } from "@/components/pages/folders/helpers";
+import { PAGE_COMMENT_QUERY_PARAM, PAGE_COMMENTS_PANE_TAB } from "@/components/pages/comments/constants";
+import { PAGE_NAVIGATION_PANE_TABS_QUERY_PARAM } from "@/components/pages/navigation-pane";
 // hooks
 import { useWorkspaceNotifications } from "@/hooks/store/notifications";
 import { useNotification } from "@/hooks/store/notifications/use-notification";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useWorkspace } from "@/hooks/store/use-workspace";
+import { useAppRouter } from "@/hooks/use-app-router";
 // local imports
 import { NotificationContent } from "./content";
 import { NotificationOption } from "./options";
@@ -32,6 +38,8 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
   const { asJson: notification, markNotificationAsRead } = useNotification(notificationId);
   const { getIsIssuePeeked, setPeekIssue } = useIssueDetail();
   const { getWorkspaceBySlug } = useWorkspace();
+  const router = useAppRouter();
+  const { t } = useTranslation();
   // states
   const [isSnoozeStateModalOpen, setIsSnoozeStateModalOpen] = useState(false);
   const [customSnoozeModal, setCustomSnoozeModal] = useState(false);
@@ -42,8 +50,46 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
   const isUnread = notification.read_at === null;
   const workspace = getWorkspaceBySlug(workspaceSlug);
 
-  const notificationField = notification?.data?.issue_activity.field || undefined;
+  const notificationField = notification?.data?.issue_activity?.field || undefined;
   const notificationTriggeredBy = notification.triggered_by_details || undefined;
+  // page and page comment mentions
+  const pageData = notification?.entity_name === "page" ? notification.data?.page : undefined;
+  const pageComment = pageData ? notification.data?.page_comment : undefined;
+  const pageShare = notification.data?.page_share;
+  // folder shares have no page to open; they land on the folder in the pages list
+  const folderShare = notification?.entity_name === "page_folder" ? pageShare : undefined;
+  const isPageNotification = !!pageData || !!folderShare;
+  const pageActionLabel = folderShare
+    ? t("notification.page.shared_folder")
+    : pageShare
+      ? t("notification.page.shared_page")
+      : pageComment
+        ? t("notification.page.comment_mentioned")
+        : t("notification.page.mentioned");
+
+  const handlePageNotificationClick = async () => {
+    if (!isPageNotification || isSnoozeStateModalOpen || customSnoozeModal) return;
+    // pages open in their own route, so the inbox keeps no selection for them
+    if (notification.read_at === null) {
+      try {
+        await markNotificationAsRead(workspaceSlug);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    if (folderShare?.folder_id) {
+      router.push(
+        getPagesFolderHref(workspaceSlug, folderShare.project_id || projectId || "", "private", folderShare.folder_id)
+      );
+      return;
+    }
+    if (!pageData) return;
+    const pageProjectId = pageData.project_id || projectId;
+    const query = pageComment
+      ? `?${PAGE_NAVIGATION_PANE_TABS_QUERY_PARAM}=${PAGE_COMMENTS_PANE_TAB}&${PAGE_COMMENT_QUERY_PARAM}=${encodeURIComponent(pageComment.id)}`
+      : "";
+    router.push(`/${workspaceSlug}/projects/${pageProjectId}/pages/${pageData.id}${query}`);
+  };
 
   const handleNotificationIssuePeekOverview = async () => {
     if (workspaceSlug && projectId && issueId && !isSnoozeStateModalOpen && !customSnoozeModal) {
@@ -67,7 +113,14 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
     }
   };
 
-  if (!workspaceSlug || !notificationId || !notification?.id || !notificationField || !workspace?.id || !projectId)
+  if (
+    !workspaceSlug ||
+    !notificationId ||
+    !notification?.id ||
+    (!notificationField && !isPageNotification) ||
+    !workspace?.id ||
+    !projectId
+  )
     return <></>;
 
   return (
@@ -78,7 +131,7 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
           "bg-layer-1/30": currentSelectedNotificationId === notification?.id,
         }
       )}
-      onClick={handleNotificationIssuePeekOverview}
+      onClick={isPageNotification ? handlePageNotificationClick : handleNotificationIssuePeekOverview}
     >
       {isUnread && (
         <div className="absolute top-[50%] left-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent-primary" />
@@ -105,13 +158,22 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
                 isUnread ? "text-body-xs-semibold text-primary" : "text-body-xs-regular text-secondary"
               )}
             >
-              <NotificationContent
-                notification={notification}
-                workspaceId={workspace.id}
-                workspaceSlug={workspaceSlug}
-                projectId={projectId}
-                isUnread={isUnread}
-              />
+              {isPageNotification ? (
+                <>
+                  <span className={cn("text-primary", isUnread ? "font-semibold" : "font-medium")}>
+                    {notificationTriggeredBy?.display_name}{" "}
+                  </span>
+                  <span>{pageActionLabel}</span>
+                </>
+              ) : (
+                <NotificationContent
+                  notification={notification}
+                  workspaceId={workspace.id}
+                  workspaceSlug={workspaceSlug}
+                  projectId={projectId}
+                  isUnread={isUnread}
+                />
+              )}
             </div>
             <NotificationOption
               workspaceSlug={workspaceSlug}
@@ -125,8 +187,17 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
 
           <div className="relative flex items-center gap-3 text-caption-sm-regular text-secondary">
             <div className="line-clamp-1 w-full truncate overflow-hidden break-words whitespace-normal">
-              {notification?.data?.issue?.identifier}-{notification?.data?.issue?.sequence_id}&nbsp;
-              {notification?.data?.issue?.name}
+              {isPageNotification ? (
+                <>
+                  {pageData?.name || folderShare?.name || t("notification.page.untitled")}
+                  {pageComment?.comment_stripped && <>&nbsp;&middot;&nbsp;{pageComment.comment_stripped}</>}
+                </>
+              ) : (
+                <>
+                  {notification?.data?.issue?.identifier}-{notification?.data?.issue?.sequence_id}&nbsp;
+                  {notification?.data?.issue?.name}
+                </>
+              )}
             </div>
             <div className="flex-shrink-0">
               {notification?.snoozed_till ? (

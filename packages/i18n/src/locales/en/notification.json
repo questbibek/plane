@@ -62,6 +62,13 @@
         "select_time": "Select time",
         "no_available_time": "No available time for this date"
       }
+    },
+    "page": {
+      "mentioned": "mentioned you on a page",
+      "comment_mentioned": "mentioned you in a page comment",
+      "untitled": "Untitled page",
+      "shared_page": "shared a page with you",
+      "shared_folder": "shared a folder with you"
     }
   }
 }

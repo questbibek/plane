@@ -151,5 +151,34 @@
     "shared": "Zdieľané s ostatnými",
     "error_title": "Chyba!",
     "error": "Zdieľanie sa nepodarilo aktualizovať. Skúste to znova."
+  },
+  "page_comments": {
+    "title": "Komentáre",
+    "toggle_tooltip": "Zobraziť komentáre",
+    "toggle_aria_label": "Komentáre, otvorené: {count}",
+    "open_count": "Otvorené: {count}",
+    "placeholder": "Pridať komentár",
+    "reply_placeholder": "Napísať odpoveď",
+    "submit": "Komentovať",
+    "reply": "Odpovedať",
+    "save": "Uložiť",
+    "cancel": "Zrušiť",
+    "edit": "Upraviť komentár",
+    "delete": "Odstrániť komentár",
+    "resolve": "Vyriešiť",
+    "reopen": "Znovu otvoriť",
+    "edited": "(upravené)",
+    "resolved_by": "Vyriešil(a): {name}",
+    "resolved_section": "Vyriešené ({count})",
+    "empty_state": {
+      "title": "Žiadne otvorené komentáre",
+      "description": "Pridajte komentár nižšie alebo označte text na stránke, ktorý chcete okomentovať."
+    },
+    "toasts": {
+      "error": {
+        "title": "Chyba",
+        "message": "Niečo sa pokazilo. Skúste to znova."
+      }
+    }
   }
 }

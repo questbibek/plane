@@ -27,3 +27,11 @@ export * from "@/types";
 
 // additional exports
 export { TrailingNode } from "@/extensions/trailing-node";
+
+// page comment marks
+export { COMMENT_MARK_EVENTS } from "@/extensions/comment-mark/types";
+export type {
+  TCommentMarkClickEventDetail,
+  TCommentMarkCreateEventDetail,
+  TCommentMarkState,
+} from "@/extensions/comment-mark/types";

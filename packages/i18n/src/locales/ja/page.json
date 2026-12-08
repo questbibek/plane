@@ -151,5 +151,34 @@
     "shared": "他のユーザーと共有中",
     "error_title": "エラー！",
     "error": "共有を更新できませんでした。もう一度お試しください。"
+  },
+  "page_comments": {
+    "title": "コメント",
+    "toggle_tooltip": "コメントを表示",
+    "toggle_aria_label": "コメント、未解決: {count}",
+    "open_count": "未解決: {count}",
+    "placeholder": "コメントを追加",
+    "reply_placeholder": "返信を入力",
+    "submit": "コメントする",
+    "reply": "返信",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "edit": "コメントを編集",
+    "delete": "コメントを削除",
+    "resolve": "解決",
+    "reopen": "再度開く",
+    "edited": "（編集済み）",
+    "resolved_by": "{name}さんが解決しました",
+    "resolved_section": "解決済み（{count}）",
+    "empty_state": {
+      "title": "未解決のコメントはありません",
+      "description": "下にコメントを追加するか、ページ内のテキストを選択してコメントしてください。"
+    },
+    "toasts": {
+      "error": {
+        "title": "エラー",
+        "message": "問題が発生しました。もう一度お試しください。"
+      }
+    }
   }
 }

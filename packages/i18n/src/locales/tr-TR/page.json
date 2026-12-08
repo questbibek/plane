@@ -151,5 +151,34 @@
     "shared": "Başkalarıyla paylaşıldı",
     "error_title": "Hata!",
     "error": "Paylaşım güncellenemedi. Lütfen tekrar deneyin."
+  },
+  "page_comments": {
+    "title": "Yorumlar",
+    "toggle_tooltip": "Yorumları göster",
+    "toggle_aria_label": "Yorumlar, açık: {count}",
+    "open_count": "Açık: {count}",
+    "placeholder": "Yorum ekleyin",
+    "reply_placeholder": "Yanıt yazın",
+    "submit": "Yorum yap",
+    "reply": "Yanıtla",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "edit": "Yorumu düzenle",
+    "delete": "Yorumu sil",
+    "resolve": "Çözüldü olarak işaretle",
+    "reopen": "Yeniden aç",
+    "edited": "(düzenlendi)",
+    "resolved_by": "Çözen: {name}",
+    "resolved_section": "Çözülenler ({count})",
+    "empty_state": {
+      "title": "Açık yorum yok",
+      "description": "Aşağıya bir yorum ekleyin veya yorum yapmak için sayfada bir metin seçin."
+    },
+    "toasts": {
+      "error": {
+        "title": "Hata",
+        "message": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+      }
+    }
   }
 }

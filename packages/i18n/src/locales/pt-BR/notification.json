@@ -62,6 +62,13 @@
         "select_time": "Selecionar horário",
         "no_available_time": "Nenhum horário disponível para esta data"
       }
+    },
+    "page": {
+      "mentioned": "mencionou você em uma página",
+      "comment_mentioned": "mencionou você em um comentário de página",
+      "untitled": "Página sem título",
+      "shared_page": "compartilhou uma página com você",
+      "shared_folder": "compartilhou uma pasta com você"
     }
   }
 }

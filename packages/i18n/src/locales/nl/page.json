@@ -151,5 +151,34 @@
     "shared": "Gedeeld met anderen",
     "error_title": "Fout!",
     "error": "Het delen kon niet worden bijgewerkt. Probeer het opnieuw."
+  },
+  "page_comments": {
+    "title": "Opmerkingen",
+    "toggle_tooltip": "Opmerkingen weergeven",
+    "toggle_aria_label": "Opmerkingen, open: {count}",
+    "open_count": "Open: {count}",
+    "placeholder": "Opmerking toevoegen",
+    "reply_placeholder": "Antwoord schrijven",
+    "submit": "Opmerking plaatsen",
+    "reply": "Beantwoorden",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "Opmerking bewerken",
+    "delete": "Opmerking verwijderen",
+    "resolve": "Oplossen",
+    "reopen": "Heropenen",
+    "edited": "(bewerkt)",
+    "resolved_by": "Opgelost door {name}",
+    "resolved_section": "Opgelost ({count})",
+    "empty_state": {
+      "title": "Geen open opmerkingen",
+      "description": "Voeg hieronder een opmerking toe of selecteer tekst op de pagina om erop te reageren."
+    },
+    "toasts": {
+      "error": {
+        "title": "Fout",
+        "message": "Er is iets misgegaan. Probeer het opnieuw."
+      }
+    }
   }
 }

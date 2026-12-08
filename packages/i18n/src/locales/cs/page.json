@@ -151,5 +151,34 @@
     "shared": "Sdíleno s ostatními",
     "error_title": "Chyba!",
     "error": "Sdílení se nepodařilo aktualizovat. Zkuste to prosím znovu."
+  },
+  "page_comments": {
+    "title": "Komentáře",
+    "toggle_tooltip": "Zobrazit komentáře",
+    "toggle_aria_label": "Komentáře, otevřené: {count}",
+    "open_count": "Otevřené: {count}",
+    "placeholder": "Přidat komentář",
+    "reply_placeholder": "Napsat odpověď",
+    "submit": "Komentovat",
+    "reply": "Odpovědět",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "edit": "Upravit komentář",
+    "delete": "Smazat komentář",
+    "resolve": "Vyřešit",
+    "reopen": "Znovu otevřít",
+    "edited": "(upraveno)",
+    "resolved_by": "Vyřešil(a): {name}",
+    "resolved_section": "Vyřešené ({count})",
+    "empty_state": {
+      "title": "Žádné otevřené komentáře",
+      "description": "Přidejte komentář níže nebo označte text na stránce, který chcete okomentovat."
+    },
+    "toasts": {
+      "error": {
+        "title": "Chyba",
+        "message": "Něco se pokazilo. Zkuste to prosím znovu."
+      }
+    }
   }
 }

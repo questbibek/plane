@@ -151,5 +151,34 @@
     "shared": "Compartida con otros",
     "error_title": "¡Error!",
     "error": "No se pudo actualizar el uso compartido. Inténtelo de nuevo."
+  },
+  "page_comments": {
+    "title": "Comentarios",
+    "toggle_tooltip": "Mostrar comentarios",
+    "toggle_aria_label": "Comentarios, abiertos: {count}",
+    "open_count": "Abiertos: {count}",
+    "placeholder": "Añadir un comentario",
+    "reply_placeholder": "Escribir una respuesta",
+    "submit": "Comentar",
+    "reply": "Responder",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar comentario",
+    "delete": "Eliminar comentario",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "edited": "(editado)",
+    "resolved_by": "Resuelto por {name}",
+    "resolved_section": "Resueltos ({count})",
+    "empty_state": {
+      "title": "No hay comentarios abiertos",
+      "description": "Añada un comentario abajo o seleccione texto en la página para comentarlo."
+    },
+    "toasts": {
+      "error": {
+        "title": "Error",
+        "message": "Algo salió mal. Inténtelo de nuevo."
+      }
+    }
   }
 }

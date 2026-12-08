@@ -62,6 +62,13 @@
         "select_time": "Pilih waktu",
         "no_available_time": "Tidak ada waktu yang tersedia untuk tanggal ini"
       }
+    },
+    "page": {
+      "mentioned": "menyebut Anda di sebuah halaman",
+      "comment_mentioned": "menyebut Anda di komentar halaman",
+      "untitled": "Halaman tanpa judul",
+      "shared_page": "membagikan halaman kepada Anda",
+      "shared_folder": "membagikan folder kepada Anda"
     }
   }
 }

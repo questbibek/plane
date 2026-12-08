@@ -62,6 +62,13 @@
         "select_time": "Vyberte čas",
         "no_available_time": "Pre tento dátum nie je k dispozícii žiadny čas"
       }
+    },
+    "page": {
+      "mentioned": "vás spomenul(a) na stránke",
+      "comment_mentioned": "vás spomenul(a) v komentári k stránke",
+      "untitled": "Stránka bez názvu",
+      "shared_page": "s vami zdieľal(a) stránku",
+      "shared_folder": "s vami zdieľal(a) priečinok"
     }
   }
 }

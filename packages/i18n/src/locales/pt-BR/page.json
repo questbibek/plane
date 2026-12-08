@@ -151,5 +151,34 @@
     "shared": "Compartilhada com outras pessoas",
     "error_title": "Erro!",
     "error": "Não foi possível atualizar o compartilhamento. Tente novamente."
+  },
+  "page_comments": {
+    "title": "Comentários",
+    "toggle_tooltip": "Mostrar comentários",
+    "toggle_aria_label": "Comentários, abertos: {count}",
+    "open_count": "Abertos: {count}",
+    "placeholder": "Adicionar um comentário",
+    "reply_placeholder": "Escrever uma resposta",
+    "submit": "Comentar",
+    "reply": "Responder",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "edit": "Editar comentário",
+    "delete": "Excluir comentário",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "edited": "(editado)",
+    "resolved_by": "Resolvido por {name}",
+    "resolved_section": "Resolvidos ({count})",
+    "empty_state": {
+      "title": "Nenhum comentário aberto",
+      "description": "Adicione um comentário abaixo ou selecione um texto na página para comentar."
+    },
+    "toasts": {
+      "error": {
+        "title": "Erro",
+        "message": "Algo deu errado. Tente novamente."
+      }
+    }
   }
 }

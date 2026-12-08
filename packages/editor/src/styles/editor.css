@@ -511,3 +511,15 @@ span[data-name][data-type="emoji"] img {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* page comments: the page highlights the anchors of open threads only */
+.ProseMirror .page-comment-mark--open {
+  background-color: var(--background-color-warning-subtle, rgb(250 204 21 / 25%));
+  border-bottom: 2px solid rgb(234 179 8 / 60%);
+  cursor: pointer;
+}
+
+.ProseMirror .page-comment-mark--active {
+  background-color: rgb(250 204 21 / 45%);
+  border-bottom-color: rgb(202 138 4);
+}

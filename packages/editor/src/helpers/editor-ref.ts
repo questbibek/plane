@@ -15,6 +15,8 @@ import { getEditorMenuItems } from "@/components/menus";
 // constants
 import { CORE_EXTENSIONS } from "@/constants/extension";
 import { CORE_EDITOR_META } from "@/constants/meta";
+// extensions
+import { findCommentMarkRanges } from "@/extensions/comment-mark/extension-config";
 // types
 import type { EditorRefApi, IEditorProps, TEditorCommands } from "@/types";
 // local imports
@@ -26,6 +28,9 @@ type TArgs = Pick<IEditorProps, "getEditorMetaData"> & {
   editor: Editor | null;
   provider: HocuspocusProvider | undefined;
 };
+
+const hasCommentMarkExtension = (editor: Editor) =>
+  editor.extensionManager.extensions.some((extension) => extension.name === CORE_EXTENSIONS.COMMENT_MARK);
 
 export const getEditorRefHelpers = (args: TArgs): EditorRefApi => {
   const { editor, getEditorMetaData, provider } = args;
@@ -249,6 +254,24 @@ export const getEditorRefHelpers = (args: TArgs): EditorRefApi => {
       };
     },
     redo: () => editor?.commands.redo(),
+    hasCommentMarks: () => !!editor && hasCommentMarkExtension(editor),
+    setCommentMarkState: (state) => {
+      if (!editor || editor.isDestroyed || !hasCommentMarkExtension(editor)) return;
+      editor.commands.setCommentMarkState(state);
+    },
+    removeCommentMark: (commentId) => {
+      if (!editor || editor.isDestroyed || !editor.isEditable || !hasCommentMarkExtension(editor)) return;
+      editor.commands.unsetCommentMark(commentId);
+    },
+    scrollToCommentMark: (commentId) => {
+      if (!editor || editor.isDestroyed || !hasCommentMarkExtension(editor)) return false;
+      const [range] = findCommentMarkRanges(editor.state.doc, commentId);
+      if (!range) return false;
+      const { node } = editor.view.domAtPos(range.from + 1);
+      const element = node instanceof HTMLElement ? node : node.parentElement;
+      element?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return true;
+    },
     scrollToNodeViaDOMCoordinates({ pos, behavior = "smooth" }) {
       const resolvedPos = pos ?? editor?.state.selection.from;
       if (!editor || !resolvedPos) return;

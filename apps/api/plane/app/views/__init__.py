@@ -180,6 +180,12 @@ from .page.folder import PageFolderViewSet
 from .page.tag import PageTagEndpoint
 from .page.live import PageLiveAccessEndpoint
 from .page.share import PageShareEndpoint, PageFolderShareEndpoint
+from .page.comment import (
+    PageCommentEndpoint,
+    PageCommentDetailEndpoint,
+    PageCommentResolveEndpoint,
+    PageMentionEndpoint,
+)
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint

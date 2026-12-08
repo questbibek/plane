@@ -182,3 +182,21 @@ def can_manage_page_shares(user, project_id, owner_id):
     if owner_id and owner_id == user.id:
         return True
     return ProjectMember.objects.filter(project_id=project_id, member=user, role=ADMIN, is_active=True).exists()
+
+
+def user_can_view_page(page, user_id, project_id) -> bool:
+    """Whether a user (by id) can see a page in a project: owner, public to members, or shared.
+
+    Comment permissions and page mention notifications go through here, so they follow the same
+    rule as the page views, including folder-inherited shares.
+    """
+    if not user_id or not project_id:
+        return False
+    if Project.objects.filter(pk=project_id, archived_at__isnull=False).exists():
+        return False
+    from plane.db.models import User
+
+    user = User.objects.filter(pk=user_id).first()
+    if user is None:
+        return False
+    return get_page_role(page, user, project_id) is not None

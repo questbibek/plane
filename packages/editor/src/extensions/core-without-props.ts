@@ -13,6 +13,7 @@ import { CoreEditorAdditionalExtensionsWithoutProps } from "@/extensions/core/wi
 import { CustomCalloutExtensionConfig } from "./callout/extension-config";
 import { CustomCodeBlockExtensionWithoutProps } from "./code/without-props";
 import { CustomCodeInlineExtension } from "./code-inline";
+import { CommentMarkExtensionConfig } from "./comment-mark/extension-config";
 import { CustomColorExtension } from "./custom-color";
 import { CustomImageExtensionConfig } from "./custom-image/extension-config";
 import { CustomLinkExtension } from "./custom-link";
@@ -64,4 +65,8 @@ export const CoreEditorExtensionsWithoutProps = [
   ...CoreEditorAdditionalExtensionsWithoutProps,
 ];
 
-export const DocumentEditorExtensionsWithoutProps = [WorkItemEmbedExtensionConfig, VoiceNoteExtensionConfig];
+export const DocumentEditorExtensionsWithoutProps = [
+  WorkItemEmbedExtensionConfig,
+  VoiceNoteExtensionConfig,
+  CommentMarkExtensionConfig,
+];

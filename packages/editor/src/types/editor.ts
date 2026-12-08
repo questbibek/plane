@@ -13,6 +13,7 @@ import type { NodeViewProps as TNodeViewProps } from "@tiptap/react";
 import type { TCustomComponentsMetaData } from "@plane/utils";
 // extension types
 import type { TTextAlign } from "@/extensions";
+import type { TCommentMarkState } from "@/extensions/comment-mark/types";
 // plane editor imports
 import type {
   IEditorPropsExtended,
@@ -138,6 +139,14 @@ export type CoreEditorRefApi = {
   onHeadingChange: (callback: (headings: IMarking[]) => void) => () => void;
   onStateChange: (callback: () => void) => () => void;
   redo: () => void;
+  /** whether the editor supports inline comment marks (page editors only) */
+  hasCommentMarks: () => boolean;
+  /** highlight the comment marks of open threads; others stay invisible */
+  setCommentMarkState: (state: TCommentMarkState) => void;
+  /** remove every comment mark with this id from the document */
+  removeCommentMark: (commentId: string) => void;
+  /** scroll the first comment mark with this id into view; false when the mark is not in the document */
+  scrollToCommentMark: (commentId: string) => boolean;
   scrollSummary: (marking: IMarking) => void;
 
   scrollToNodeViaDOMCoordinates: ({ pos, behavior }: { pos?: number; behavior?: ScrollBehavior }) => void;

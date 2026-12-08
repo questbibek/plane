@@ -151,5 +151,34 @@
     "shared": "Mit anderen geteilt",
     "error_title": "Fehler!",
     "error": "Die Freigabe konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+  },
+  "page_comments": {
+    "title": "Kommentare",
+    "toggle_tooltip": "Kommentare anzeigen",
+    "toggle_aria_label": "Kommentare, offen: {count}",
+    "open_count": "Offen: {count}",
+    "placeholder": "Kommentar hinzufügen",
+    "reply_placeholder": "Antwort schreiben",
+    "submit": "Kommentieren",
+    "reply": "Antworten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "edit": "Kommentar bearbeiten",
+    "delete": "Kommentar löschen",
+    "resolve": "Als erledigt markieren",
+    "reopen": "Erneut öffnen",
+    "edited": "(bearbeitet)",
+    "resolved_by": "Erledigt von {name}",
+    "resolved_section": "Erledigt ({count})",
+    "empty_state": {
+      "title": "Keine offenen Kommentare",
+      "description": "Fügen Sie unten einen Kommentar hinzu oder markieren Sie Text auf der Seite, um ihn zu kommentieren."
+    },
+    "toasts": {
+      "error": {
+        "title": "Fehler",
+        "message": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      }
+    }
   }
 }

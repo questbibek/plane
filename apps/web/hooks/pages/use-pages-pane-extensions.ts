@@ -8,6 +8,8 @@ import { useCallback, useMemo } from "react";
 import type { RefObject } from "react";
 import { useSearchParams } from "next/navigation";
 import type { EditorRefApi } from "@plane/editor";
+import { PageCommentsPanel } from "@/components/pages/comments/panel";
+import { PAGE_COMMENTS_PANE_TAB, PAGE_COMMENTS_PANE_WIDTH } from "@/components/pages/comments/constants";
 import {
   PAGE_NAVIGATION_PANE_TAB_KEYS,
   PAGE_NAVIGATION_PANE_TABS_QUERY_PARAM,
@@ -34,8 +36,22 @@ export const usePagesPaneExtensions = (_params: TPageExtensionHookParams) => {
     PAGE_NAVIGATION_PANE_TABS_QUERY_PARAM
   ) as TPageNavigationPaneTab | null;
 
+  const navigationPaneExtensions: INavigationPaneExtension[] = useMemo(
+    () => [
+      {
+        id: "page-comments",
+        triggerParam: PAGE_COMMENTS_PANE_TAB,
+        component: PageCommentsPanel,
+        width: PAGE_COMMENTS_PANE_WIDTH,
+      },
+    ],
+    []
+  );
+
   const isNavigationPaneOpen =
-    !!navigationPaneQueryParam && PAGE_NAVIGATION_PANE_TAB_KEYS.includes(navigationPaneQueryParam);
+    !!navigationPaneQueryParam &&
+    (PAGE_NAVIGATION_PANE_TAB_KEYS.includes(navigationPaneQueryParam) ||
+      navigationPaneExtensions.some((extension) => extension.triggerParam === navigationPaneQueryParam));
 
   const handleOpenNavigationPane = useCallback(() => {
     const updatedRoute = updateQueryParams({
@@ -48,8 +64,6 @@ export const usePagesPaneExtensions = (_params: TPageExtensionHookParams) => {
     const map: Map<string, unknown> = new Map();
     return map;
   }, []);
-
-  const navigationPaneExtensions: INavigationPaneExtension[] = [];
 
   const handleCloseNavigationPane = useCallback(() => {
     const updatedRoute = updateQueryParams({

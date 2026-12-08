@@ -151,5 +151,34 @@
     "shared": "Được chia sẻ với người khác",
     "error_title": "Lỗi!",
     "error": "Không thể cập nhật chia sẻ. Vui lòng thử lại."
+  },
+  "page_comments": {
+    "title": "Bình luận",
+    "toggle_tooltip": "Hiển thị bình luận",
+    "toggle_aria_label": "Bình luận, đang mở: {count}",
+    "open_count": "Đang mở: {count}",
+    "placeholder": "Thêm bình luận",
+    "reply_placeholder": "Viết trả lời",
+    "submit": "Bình luận",
+    "reply": "Trả lời",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "edit": "Chỉnh sửa bình luận",
+    "delete": "Xóa bình luận",
+    "resolve": "Giải quyết",
+    "reopen": "Mở lại",
+    "edited": "(đã chỉnh sửa)",
+    "resolved_by": "Đã được {name} giải quyết",
+    "resolved_section": "Đã giải quyết ({count})",
+    "empty_state": {
+      "title": "Không có bình luận đang mở",
+      "description": "Thêm bình luận bên dưới hoặc chọn văn bản trong trang để bình luận."
+    },
+    "toasts": {
+      "error": {
+        "title": "Lỗi",
+        "message": "Đã xảy ra lỗi. Vui lòng thử lại."
+      }
+    }
   }
 }

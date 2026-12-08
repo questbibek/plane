@@ -48,7 +48,17 @@ from .issue import (
 )
 from .module import Module, ModuleIssue, ModuleLink, ModuleMember, ModuleUserProperties
 from .notification import EmailNotificationLog, Notification, UserNotificationPreference
-from .page import Page, PageFolder, PageLabel, PageLog, PageShare, PageShareLog, ProjectPage, PageVersion
+from .page import (
+    Page,
+    PageComment,
+    PageFolder,
+    PageLabel,
+    PageLog,
+    PageShare,
+    PageShareLog,
+    ProjectPage,
+    PageVersion,
+)
 from .project import (
     Project,
     ProjectBaseModel,

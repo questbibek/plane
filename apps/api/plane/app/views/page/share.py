@@ -105,6 +105,12 @@ class _ShareEndpointBase(BaseAPIView):
             entity_identifier=target.id,
             title=f"{request.user.display_name} shared the {kind} {name} with you",
             data={
+                # `page` is the shape the inbox card reads for page notifications
+                **(
+                    {"page": {"id": str(page_id), "name": name, "project_id": str(share.project_id)}}
+                    if page_id
+                    else {}
+                ),
                 "page_share": {
                     "kind": kind,
                     "page_id": str(page_id) if page_id else None,

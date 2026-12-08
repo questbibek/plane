@@ -50,6 +50,7 @@ export enum CORE_EXTENSIONS {
   EMOJI = "emoji",
   UNIQUE_ID = "uniqueID",
   VOICE_NOTE = "voiceNote",
+  COMMENT_MARK = "pageCommentMark",
 }
 
 export const BLOCK_NODE_TYPES = [

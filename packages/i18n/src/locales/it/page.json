@@ -151,5 +151,34 @@
     "shared": "Condivisa con altri",
     "error_title": "Errore!",
     "error": "Non è stato possibile aggiornare la condivisione. Riprovi."
+  },
+  "page_comments": {
+    "title": "Commenti",
+    "toggle_tooltip": "Mostra commenti",
+    "toggle_aria_label": "Commenti, aperti: {count}",
+    "open_count": "Aperti: {count}",
+    "placeholder": "Aggiungi un commento",
+    "reply_placeholder": "Scrivi una risposta",
+    "submit": "Commenta",
+    "reply": "Rispondi",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "edit": "Modifica commento",
+    "delete": "Elimina commento",
+    "resolve": "Risolvi",
+    "reopen": "Riapri",
+    "edited": "(modificato)",
+    "resolved_by": "Risolto da {name}",
+    "resolved_section": "Risolti ({count})",
+    "empty_state": {
+      "title": "Nessun commento aperto",
+      "description": "Aggiunga un commento qui sotto oppure selezioni del testo nella pagina per commentarlo."
+    },
+    "toasts": {
+      "error": {
+        "title": "Errore",
+        "message": "Si è verificato un errore. Riprovi."
+      }
+    }
   }
 }

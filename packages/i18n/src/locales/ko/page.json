@@ -151,5 +151,34 @@
     "shared": "다른 사용자와 공유됨",
     "error_title": "오류!",
     "error": "공유를 업데이트할 수 없습니다. 다시 시도해 주십시오."
+  },
+  "page_comments": {
+    "title": "댓글",
+    "toggle_tooltip": "댓글 보기",
+    "toggle_aria_label": "댓글, 열림: {count}",
+    "open_count": "열림: {count}",
+    "placeholder": "댓글 추가",
+    "reply_placeholder": "답글 작성",
+    "submit": "댓글 달기",
+    "reply": "답글",
+    "save": "저장",
+    "cancel": "취소",
+    "edit": "댓글 편집",
+    "delete": "댓글 삭제",
+    "resolve": "해결",
+    "reopen": "다시 열기",
+    "edited": "(편집됨)",
+    "resolved_by": "{name}님이 해결함",
+    "resolved_section": "해결됨 ({count})",
+    "empty_state": {
+      "title": "열린 댓글이 없습니다",
+      "description": "아래에 댓글을 추가하거나 페이지에서 텍스트를 선택해 댓글을 남기세요."
+    },
+    "toasts": {
+      "error": {
+        "title": "오류",
+        "message": "문제가 발생했습니다. 다시 시도해 주세요."
+      }
+    }
   }
 }

@@ -62,6 +62,13 @@
         "select_time": "Chọn giờ",
         "no_available_time": "Không có giờ khả dụng cho ngày này"
       }
+    },
+    "page": {
+      "mentioned": "đã nhắc đến bạn trong một trang",
+      "comment_mentioned": "đã nhắc đến bạn trong một bình luận của trang",
+      "untitled": "Trang chưa có tiêu đề",
+      "shared_page": "đã chia sẻ một trang với bạn",
+      "shared_folder": "đã chia sẻ một thư mục với bạn"
     }
   }
 }

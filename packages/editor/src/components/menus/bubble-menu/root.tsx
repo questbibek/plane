@@ -11,8 +11,10 @@ import { useEditorState } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import type { BubbleMenuProps } from "@tiptap/react/menus";
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
+import { v4 as uuidv4 } from "uuid";
 // plane imports
 import { Icon } from "@makeplane/propel/components/icon";
+import { ChatOutline } from "@makeplane/propel/icons";
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@makeplane/propel/elements/toolbar";
 // components
 import type { EditorMenuItem } from "@/components/menus";
@@ -32,6 +34,8 @@ import {
 import { COLORS_LIST } from "@/constants/common";
 import { CORE_EXTENSIONS } from "@/constants/extension";
 // extensions
+import { COMMENT_MARK_EVENTS } from "@/extensions/comment-mark/types";
+import type { TCommentMarkCreateEventDetail } from "@/extensions/comment-mark/types";
 import { isCellSelection } from "@/extensions/table/table/utilities/helpers";
 // types
 import type { IEditorPropsExtended, TEditorCommands, TExtensions } from "@/types";
@@ -115,6 +119,23 @@ export function EditorBubbleMenu(props: Props) {
       backgroundColor: COLORS_LIST.find((c) => BackgroundColorItem(currentEditor).isActive({ color: c.key })),
     }),
   });
+
+  // inline comments: only page editors register the comment mark
+  const canComment = editor.extensionManager.extensions.some(
+    (extension) => extension.name === CORE_EXTENSIONS.COMMENT_MARK
+  );
+
+  const handleAddComment = useCallback(() => {
+    const { from, to, empty } = editor.state.selection;
+    if (empty) return;
+    const commentId = uuidv4();
+    const text = editor.state.doc.textBetween(from, to, " ", " ");
+    if (!editor.chain().focus().setCommentMark(commentId).run()) return;
+    // collapse the selection so the menu closes while the thread is written in the comments panel
+    editor.commands.setTextSelection(to);
+    const detail: TCommentMarkCreateEventDetail = { commentId, text };
+    window.dispatchEvent(new CustomEvent(COMMENT_MARK_EVENTS.CREATE, { detail }));
+  }, [editor]);
 
   const basicFormattingOptions = editorState.code
     ? [formattingItems.code]
@@ -266,6 +287,24 @@ export function EditorBubbleMenu(props: Props) {
             </ToolbarGroup>
             {!editorState.code && <ToolbarSeparator aria-hidden="true" />}
             <TextAlignmentSelector editor={editor} editorState={editorState} />
+            {canComment && (
+              <>
+                <ToolbarSeparator aria-hidden="true" />
+                <ToolbarButton
+                  type="button"
+                  size="sm"
+                  labeled={false}
+                  aria-label="Add comment"
+                  title="Add comment"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAddComment();
+                  }}
+                >
+                  <Icon icon={ChatOutline} />
+                </ToolbarButton>
+              </>
+            )}
           </Toolbar>
         </div>
       )}

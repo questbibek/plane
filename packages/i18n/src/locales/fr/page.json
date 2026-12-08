@@ -151,5 +151,34 @@
     "shared": "Partagé avec d’autres",
     "error_title": "Erreur !",
     "error": "Le partage n’a pas pu être mis à jour. Veuillez réessayer."
+  },
+  "page_comments": {
+    "title": "Commentaires",
+    "toggle_tooltip": "Afficher les commentaires",
+    "toggle_aria_label": "Commentaires, ouverts : {count}",
+    "open_count": "Ouverts : {count}",
+    "placeholder": "Ajouter un commentaire",
+    "reply_placeholder": "Rédiger une réponse",
+    "submit": "Commenter",
+    "reply": "Répondre",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier le commentaire",
+    "delete": "Supprimer le commentaire",
+    "resolve": "Résoudre",
+    "reopen": "Rouvrir",
+    "edited": "(modifié)",
+    "resolved_by": "Résolu par {name}",
+    "resolved_section": "Résolus ({count})",
+    "empty_state": {
+      "title": "Aucun commentaire ouvert",
+      "description": "Ajoutez un commentaire ci-dessous ou sélectionnez du texte dans la page pour le commenter."
+    },
+    "toasts": {
+      "error": {
+        "title": "Erreur",
+        "message": "Une erreur s'est produite. Veuillez réessayer."
+      }
+    }
   }
 }
