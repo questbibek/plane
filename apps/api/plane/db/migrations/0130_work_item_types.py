@@ -110,7 +110,7 @@ def backfill_work_item_types(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0126_merge_20261123_1719"),
+        ("db", "0129_page_comments"),
     ]
 
     operations = [
