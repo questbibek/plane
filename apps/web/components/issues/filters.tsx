@@ -13,6 +13,7 @@ import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
+import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { IIssueDisplayFilterOptions, IIssueDisplayProperties } from "@plane/types";
 import { EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
 // hooks
@@ -131,13 +132,15 @@ export const HeaderFilters = observer(function HeaderFilters(props: Props) {
         <>
           {/* icon-only below the header's @4xl container breakpoint, labelled at and above it */}
           <div className="hidden md:flex @4xl:hidden">
-            <IconButton
-              variant="secondary"
-              size="md"
-              icon={<Icon icon={AnalyticsOutline} />}
-              aria-label={t("common.analytics")}
-              onClick={() => setAnalyticsModal(true)}
-            />
+            <Tooltip label={t("common.analytics")}>
+              <IconButton
+                variant="secondary"
+                size="md"
+                icon={<Icon icon={AnalyticsOutline} />}
+                aria-label={t("common.analytics")}
+                onClick={() => setAnalyticsModal(true)}
+              />
+            </Tooltip>
           </div>
           <div className="hidden @4xl:flex">
             <Button
