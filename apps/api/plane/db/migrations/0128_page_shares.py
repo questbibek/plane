@@ -170,7 +170,7 @@ class Migration(migrations.Migration):
         migrations.AddConstraint(
             model_name="pageshare",
             constraint=models.CheckConstraint(
-                check=models.Q(
+                condition=models.Q(
                     models.Q(("folder__isnull", True), ("page__isnull", False)),
                     models.Q(("folder__isnull", False), ("page__isnull", True)),
                     _connector="OR",

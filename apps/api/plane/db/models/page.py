@@ -225,7 +225,7 @@ class PageShare(BaseModel):
         ordering = ("created_at",)
         constraints = [
             models.CheckConstraint(
-                check=(
+                condition=(
                     models.Q(page__isnull=False, folder__isnull=True)
                     | models.Q(page__isnull=True, folder__isnull=False)
                 ),
