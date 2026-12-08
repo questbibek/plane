@@ -17,6 +17,7 @@ from plane.db.models import (
     Page,
     PageFolder,
     PageLabel,
+    PageShare,
     Label,
     ProjectPage,
     Project,
@@ -175,6 +176,13 @@ class PageFolderSerializer(BaseSerializer):
             "updated_by",
         ]
         read_only_fields = ["workspace", "project"]
+
+
+class PageShareSerializer(BaseSerializer):
+    class Meta:
+        model = PageShare
+        fields = ["id", "page", "folder", "user", "role", "project", "workspace", "created_at", "created_by"]
+        read_only_fields = fields
 
 
 class PageDetailSerializer(PageSerializer):

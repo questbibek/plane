@@ -30,7 +30,27 @@ export type TPage = {
   deleted_at: Date | undefined;
   folder?: string | null;
   tags?: string[];
+  /** the current user's effective role: owner, or a share/public grant */
+  current_user_role?: TPageUserRole | null;
+  /** true when the page is shared with at least one person directly */
+  is_shared?: boolean;
 } & TPageExtended;
+
+export type TPageShareRole = "viewer" | "editor";
+
+export type TPageUserRole = TPageShareRole | "owner";
+
+export type TPageShare = {
+  id: string;
+  page: string | null;
+  folder: string | null;
+  user: string;
+  role: TPageShareRole;
+  project: string;
+  workspace: string;
+  created_at: string;
+  created_by: string | null;
+};
 
 export type TPageFolder = {
   id: string;

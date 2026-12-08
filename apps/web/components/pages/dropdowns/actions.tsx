@@ -19,6 +19,7 @@ import {
   MoreHorizontalOutline,
   NewTabOutline,
   RestoreOutline,
+  ShareOutline,
   UnlockedOutline,
 } from "@makeplane/propel/icons";
 // constants
@@ -32,6 +33,7 @@ import type { TContextMenuItem } from "@plane/blocks/context-menu";
 import { ContextMenu, getRenderableItems, resolveItemVariant } from "@plane/blocks/context-menu";
 // components
 import { DeletePageModal } from "@/components/pages/modals/delete-page-modal";
+import { PageShareModal } from "@/components/pages/share/share-modal";
 // hooks
 import { usePageOperations } from "@/hooks/use-page-operations";
 // plane web hooks
@@ -46,6 +48,7 @@ export type TPageActions =
   | "copy-markdown"
   | "toggle-lock"
   | "toggle-access"
+  | "share"
   | "open-in-new-tab"
   | "copy-link"
   | "make-a-copy"
@@ -70,7 +73,8 @@ export const PageActions = observer(function PageActions(props: Props) {
   const { t } = useTranslation();
   // states
   const [deletePageModal, setDeletePageModal] = useState(false);
-  const [movePageModal, setMovePageModal] = useState(false);
+  const [, setMovePageModal] = useState(false);
+  const [shareModal, setShareModal] = useState(false);
   // params
   const { workspaceSlug } = useParams();
   // page flag
@@ -86,6 +90,8 @@ export const PageActions = observer(function PageActions(props: Props) {
     access,
     archived_at,
     is_locked,
+    project_ids,
+    canCurrentUserAccessPage,
     canCurrentUserArchivePage,
     canCurrentUserChangeAccess,
     canCurrentUserDeletePage,
@@ -93,6 +99,7 @@ export const PageActions = observer(function PageActions(props: Props) {
     canCurrentUserLockPage,
     canCurrentUserMovePage,
   } = page;
+  const projectId = project_ids?.[0];
   // menu items
   const MENU_ITEMS = useMemo(
     function MENU_ITEMS() {
@@ -114,6 +121,13 @@ export const PageActions = observer(function PageActions(props: Props) {
           title: access === EPageAccess.PUBLIC ? "Make private" : "Make public",
           icon: access === EPageAccess.PUBLIC ? LockOutline : GlobeOutline,
           shouldRender: canCurrentUserChangeAccess && !archived_at,
+        },
+        {
+          key: "share",
+          action: () => setShareModal(true),
+          title: t("page_share.share"),
+          icon: ShareOutline,
+          shouldRender: canCurrentUserAccessPage && !!projectId,
         },
         {
           key: "open-in-new-tab",
@@ -175,6 +189,9 @@ export const PageActions = observer(function PageActions(props: Props) {
       canCurrentUserLockPage,
       access,
       canCurrentUserChangeAccess,
+      canCurrentUserAccessPage,
+      projectId,
+      t,
       archived_at,
       canCurrentUserDuplicatePage,
       canCurrentUserArchivePage,
@@ -201,6 +218,16 @@ export const PageActions = observer(function PageActions(props: Props) {
         page={page}
         storeType={storeType}
       />
+      {projectId && (
+        <PageShareModal
+          kind="page"
+          page={page}
+          isOpen={shareModal}
+          onClose={() => setShareModal(false)}
+          projectId={projectId}
+          storeType={storeType}
+        />
+      )}
       {parentRef && <ContextMenu parentRef={parentRef} items={arrangedOptions} />}
       <Menu>
         <MenuTrigger

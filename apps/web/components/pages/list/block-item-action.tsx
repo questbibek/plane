@@ -7,12 +7,13 @@
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { FolderInput } from "lucide-react";
-import { GlobeOutline, LockOutline } from "@makeplane/propel/icons";
+import { GlobeOutline, LockOutline, MembersOutline } from "@makeplane/propel/icons";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { FavoriteStar } from "@plane/blocks/common";
+import { useTranslation } from "@plane/i18n";
 import { renderFormattedDate, renderFormattedTime, getFileURL } from "@plane/utils";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
@@ -33,6 +34,7 @@ export const PAGE_LIST_ACTIONS_ORDER: TPageActions[] = [
   "move-to-folder",
   "toggle-lock",
   "toggle-access",
+  "share",
   "archive-restore",
   "delete",
 ];
@@ -50,6 +52,7 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
   const { projectId } = useParams();
   // store hooks
   const { getUserDetails } = useMember();
+  const { t } = useTranslation();
   // page operations
   const { pageOperations } = usePageOperations({
     page,
@@ -61,9 +64,11 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
     updated_at,
     updated_by,
     is_favorite,
+    is_shared,
     owned_by,
     canCurrentUserFavoritePage,
     canCurrentUserEditPage,
+    isSharedWithCurrentUser,
   } = page;
   const ownerDetails = owned_by ? getUserDetails(owned_by) : undefined;
   const updatedByDetails = updated_by ? getUserDetails(updated_by) : undefined;
@@ -74,6 +79,14 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
     <>
       {/* tags */}
       <PageTags page={page} projectId={projectId?.toString() ?? ""} storeType={storeType} />
+      {/* sharing: pages shared with the current user, or that the owner shared with others */}
+      {(isSharedWithCurrentUser || (access !== 0 && is_shared)) && (
+        <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
+          <Tooltip label={isSharedWithCurrentUser ? t("page_share.shared_with_you") : t("page_share.shared")}>
+            <Icon icon={MembersOutline} />
+          </Tooltip>
+        </div>
+      )}
       {/* page access */}
       <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
         <Tooltip label={access === 0 ? "Public" : "Private"}>

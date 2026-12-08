@@ -71,6 +71,8 @@ export class ProjectPage extends BasePage implements TProjectPage {
       canCurrentUserDeletePage: computed,
       canCurrentUserFavoritePage: computed,
       canCurrentUserMovePage: computed,
+      canCurrentUserManageShares: computed,
+      isSharedWithCurrentUser: computed,
       isContentEditable: computed,
     });
   }
@@ -97,7 +99,15 @@ export class ProjectPage extends BasePage implements TProjectPage {
    */
   get canCurrentUserAccessPage() {
     const isPagePublic = this.access === EPageAccess.PUBLIC;
-    return isPagePublic || this.isCurrentUserOwner;
+    // a share (direct or through a folder) shows up as a role from the API
+    return isPagePublic || this.isCurrentUserOwner || !!this.current_user_role;
+  }
+
+  /**
+   * @description true when the page reaches the current user only because it was shared with them
+   */
+  get isSharedWithCurrentUser() {
+    return this.access === EPageAccess.PRIVATE && !this.isCurrentUserOwner && !!this.current_user_role;
   }
 
   /**
@@ -108,7 +118,8 @@ export class ProjectPage extends BasePage implements TProjectPage {
     const isPagePublic = this.access === EPageAccess.PUBLIC;
     return (
       (isPagePublic && !!highestRole && highestRole >= EUserPermissions.MEMBER) ||
-      (!isPagePublic && this.isCurrentUserOwner)
+      this.isCurrentUserOwner ||
+      this.current_user_role === "editor"
     );
   }
 
@@ -117,7 +128,17 @@ export class ProjectPage extends BasePage implements TProjectPage {
    */
   get canCurrentUserDuplicatePage() {
     const highestRole = this.getHighestRoleAcrossProjects();
+    // share viewers only read the page
+    if (this.isSharedWithCurrentUser && this.current_user_role !== "editor") return false;
     return !!highestRole && highestRole >= EUserPermissions.MEMBER;
+  }
+
+  /**
+   * @description returns true if the current logged in user can add, re-role or remove people the page is shared with
+   */
+  get canCurrentUserManageShares() {
+    const highestRole = this.getHighestRoleAcrossProjects();
+    return this.isCurrentUserOwner || highestRole === EUserPermissions.ADMIN;
   }
 
   /**
@@ -179,7 +200,11 @@ export class ProjectPage extends BasePage implements TProjectPage {
     const isLocked = this.is_locked;
 
     return (
-      !isArchived && !isLocked && (isOwner || (isPublic && !!highestRole && highestRole >= EUserPermissions.MEMBER))
+      !isArchived &&
+      !isLocked &&
+      (isOwner ||
+        this.current_user_role === "editor" ||
+        (isPublic && !!highestRole && highestRole >= EUserPermissions.MEMBER))
     );
   }
 

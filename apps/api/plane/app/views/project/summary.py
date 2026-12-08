@@ -27,6 +27,7 @@ from plane.db.models import (
     State,
     User,
 )
+from plane.utils.page_access import visible_pages_q
 
 from ..base import BaseAPIView
 
@@ -95,9 +96,7 @@ class ProjectSummaryEndpoint(BaseAPIView):
             .order_by("-count")
         )
         unlabeled = issues.exclude(
-            id__in=IssueLabel.objects.filter(deleted_at__isnull=True, label__deleted_at__isnull=True).values(
-                "issue_id"
-            )
+            id__in=IssueLabel.objects.filter(deleted_at__isnull=True, label__deleted_at__isnull=True).values("issue_id")
         ).count()
 
         workload = list(
@@ -199,7 +198,7 @@ class ProjectSummaryEndpoint(BaseAPIView):
         )
 
     def _page_activity(self, request, project, is_restricted_guest):
-        """Most recently touched pages, one row each; private pages only show up for their owner."""
+        """Most recently touched pages, one row each; private pages only for their owner and people shared on them."""
         if not project.page_view:
             return []
         pages = (
@@ -208,13 +207,11 @@ class ProjectSummaryEndpoint(BaseAPIView):
                 project_pages__deleted_at__isnull=True,
                 archived_at__isnull=True,
             )
-            .filter(Q(access=Page.PUBLIC_ACCESS) | Q(owned_by=request.user))
+            .filter(visible_pages_q(request.user, restricted_guest=is_restricted_guest))
             .select_related("owned_by", "updated_by", "folder")
             .distinct()
             .order_by("-updated_at")
         )
-        if is_restricted_guest:
-            pages = pages.filter(owned_by=request.user)
 
         rows = []
         for page in pages[:PAGE_ACTIVITY_LIMIT]:

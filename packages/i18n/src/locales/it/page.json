@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Limite di contenuto raggiunto e la sincronizzazione in tempo reale è disattivata. Crea una nuova pagina o usa pagine annidate per continuare la sincronizzazione."
+  },
+  "page_share": {
+    "share": "Condividi",
+    "title": "Condividi \"{name}\"",
+    "untitled": "Senza titolo",
+    "general_access": "Accesso generale",
+    "public": "Pubblica",
+    "public_description": "Tutti i membri del progetto possono aprirla",
+    "private": "Privata",
+    "private_description": "Solo il proprietario e le persone aggiunte qui sotto possono aprirla",
+    "folder_description": "Le persone aggiunte qui possono aprire ogni pagina privata in questa cartella e nelle sue sottocartelle.",
+    "add_people": "Aggiungi persone",
+    "select_member": "Selezioni un membro del progetto",
+    "add": "Aggiungi",
+    "people_with_access": "Persone con accesso",
+    "owner": "Proprietario",
+    "roles": {
+      "viewer": "Può visualizzare",
+      "editor": "Può modificare"
+    },
+    "remove_access": "Rimuovi accesso",
+    "empty": "Nessun altro ha ancora ricevuto l'accesso.",
+    "done": "Fatto",
+    "shared_with_you": "Condivisa con Lei",
+    "shared": "Condivisa con altri",
+    "error_title": "Errore!",
+    "error": "Non è stato possibile aggiornare la condivisione. Riprovi."
   }
 }

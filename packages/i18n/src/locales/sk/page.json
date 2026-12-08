@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Bol dosiahnutý limit obsahu a živá synchronizácia je vypnutá. Vytvorte novú stránku alebo použite vnorené stránky na pokračovanie synchronizácie."
+  },
+  "page_share": {
+    "share": "Zdieľať",
+    "title": "Zdieľať „{name}“",
+    "untitled": "Bez názvu",
+    "general_access": "Všeobecný prístup",
+    "public": "Verejná",
+    "public_description": "Otvoriť ju môže ktokoľvek v projekte",
+    "private": "Súkromná",
+    "private_description": "Otvoriť ju môže len vlastník a ľudia pridaní nižšie",
+    "folder_description": "Ľudia pridaní sem môžu otvoriť každú súkromnú stránku v tomto priečinku a jeho podpriečinkoch.",
+    "add_people": "Pridať ľudí",
+    "select_member": "Vyberte člena projektu",
+    "add": "Pridať",
+    "people_with_access": "Ľudia s prístupom",
+    "owner": "Vlastník",
+    "roles": {
+      "viewer": "Môže zobraziť",
+      "editor": "Môže upravovať"
+    },
+    "remove_access": "Odobrať prístup",
+    "empty": "Zatiaľ nikto ďalší prístup nezískal.",
+    "done": "Hotovo",
+    "shared_with_you": "Zdieľané s vami",
+    "shared": "Zdieľané s ostatnými",
+    "error_title": "Chyba!",
+    "error": "Zdieľanie sa nepodarilo aktualizovať. Skúste to znova."
   }
 }

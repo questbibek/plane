@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
+  },
+  "page_share": {
+    "share": "共用",
+    "title": "共用「{name}」",
+    "untitled": "未命名",
+    "general_access": "一般存取權",
+    "public": "公開",
+    "public_description": "專案中的所有人都可以開啟",
+    "private": "私人",
+    "private_description": "只有擁有者和下方新增的人員可以開啟",
+    "folder_description": "在此新增的人員可以開啟此資料夾及其子資料夾中的所有私人頁面。",
+    "add_people": "新增人員",
+    "select_member": "選取專案成員",
+    "add": "新增",
+    "people_with_access": "具有存取權的人員",
+    "owner": "擁有者",
+    "roles": {
+      "viewer": "可檢視",
+      "editor": "可編輯"
+    },
+    "remove_access": "移除存取權",
+    "empty": "尚未授予其他人存取權。",
+    "done": "完成",
+    "shared_with_you": "與您共用",
+    "shared": "已與他人共用",
+    "error_title": "錯誤！",
+    "error": "無法更新共用設定，請再試一次。"
   }
 }

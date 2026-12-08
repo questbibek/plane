@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj zagnieżdżonych stron, aby kontynuować synchronizację."
+  },
+  "page_share": {
+    "share": "Udostępnij",
+    "title": "Udostępnij „{name}”",
+    "untitled": "Bez tytułu",
+    "general_access": "Dostęp ogólny",
+    "public": "Publiczna",
+    "public_description": "Każdy w projekcie może ją otworzyć",
+    "private": "Prywatna",
+    "private_description": "Tylko właściciel i osoby dodane poniżej mogą ją otworzyć",
+    "folder_description": "Osoby dodane tutaj mogą otworzyć każdą prywatną stronę w tym folderze i jego podfolderach.",
+    "add_people": "Dodaj osoby",
+    "select_member": "Wybierz członka projektu",
+    "add": "Dodaj",
+    "people_with_access": "Osoby z dostępem",
+    "owner": "Właściciel",
+    "roles": {
+      "viewer": "Może wyświetlać",
+      "editor": "Może edytować"
+    },
+    "remove_access": "Usuń dostęp",
+    "empty": "Nikt inny nie otrzymał jeszcze dostępu.",
+    "done": "Gotowe",
+    "shared_with_you": "Udostępnione dla Ciebie",
+    "shared": "Udostępnione innym",
+    "error_title": "Błąd!",
+    "error": "Nie udało się zaktualizować udostępniania. Spróbuj ponownie."
   }
 }

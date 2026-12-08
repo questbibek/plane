@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Limita de conținut a fost atinsă, iar sincronizarea live este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
+  },
+  "page_share": {
+    "share": "Partajează",
+    "title": "Partajează „{name}”",
+    "untitled": "Fără titlu",
+    "general_access": "Acces general",
+    "public": "Publică",
+    "public_description": "Oricine din proiect o poate deschide",
+    "private": "Privată",
+    "private_description": "Doar proprietarul și persoanele adăugate mai jos o pot deschide",
+    "folder_description": "Persoanele adăugate aici pot deschide fiecare pagină privată din acest dosar și din subdosarele sale.",
+    "add_people": "Adăugați persoane",
+    "select_member": "Selectați un membru al proiectului",
+    "add": "Adaugă",
+    "people_with_access": "Persoane cu acces",
+    "owner": "Proprietar",
+    "roles": {
+      "viewer": "Poate vizualiza",
+      "editor": "Poate edita"
+    },
+    "remove_access": "Elimină accesul",
+    "empty": "Nimeni altcineva nu a primit încă acces.",
+    "done": "Gata",
+    "shared_with_you": "Partajată cu dumneavoastră",
+    "shared": "Partajată cu alții",
+    "error_title": "Eroare!",
+    "error": "Partajarea nu a putut fi actualizată. Încercați din nou."
   }
 }

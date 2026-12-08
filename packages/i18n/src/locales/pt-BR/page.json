@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Limite de conteúdo atingido e a sincronização em tempo real está desativada. Crie uma nova página ou use páginas aninhadas para continuar sincronizando."
+  },
+  "page_share": {
+    "share": "Compartilhar",
+    "title": "Compartilhar \"{name}\"",
+    "untitled": "Sem título",
+    "general_access": "Acesso geral",
+    "public": "Pública",
+    "public_description": "Todos no projeto podem abri-la",
+    "private": "Privada",
+    "private_description": "Somente o proprietário e as pessoas adicionadas abaixo podem abri-la",
+    "folder_description": "As pessoas adicionadas aqui podem abrir todas as páginas privadas desta pasta e de suas subpastas.",
+    "add_people": "Adicionar pessoas",
+    "select_member": "Selecione um membro do projeto",
+    "add": "Adicionar",
+    "people_with_access": "Pessoas com acesso",
+    "owner": "Proprietário",
+    "roles": {
+      "viewer": "Pode ver",
+      "editor": "Pode editar"
+    },
+    "remove_access": "Remover acesso",
+    "empty": "Ninguém mais recebeu acesso ainda.",
+    "done": "Concluído",
+    "shared_with_you": "Compartilhada com você",
+    "shared": "Compartilhada com outras pessoas",
+    "error_title": "Erro!",
+    "error": "Não foi possível atualizar o compartilhamento. Tente novamente."
   }
 }

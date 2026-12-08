@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "콘텐츠 한도에 도달하여 실시간 동기화가 꺼졌습니다. 동기화를 계속하려면 새 페이지를 만들거나 중첩 페이지를 사용하세요."
+  },
+  "page_share": {
+    "share": "공유",
+    "title": "\"{name}\" 공유",
+    "untitled": "제목 없음",
+    "general_access": "일반 액세스",
+    "public": "공개",
+    "public_description": "프로젝트의 모든 사용자가 열 수 있습니다",
+    "private": "비공개",
+    "private_description": "소유자와 아래에 추가된 사용자만 열 수 있습니다",
+    "folder_description": "여기에 추가된 사용자는 이 폴더와 하위 폴더의 모든 비공개 페이지를 열 수 있습니다.",
+    "add_people": "사용자 추가",
+    "select_member": "프로젝트 멤버 선택",
+    "add": "추가",
+    "people_with_access": "액세스 권한이 있는 사용자",
+    "owner": "소유자",
+    "roles": {
+      "viewer": "보기 가능",
+      "editor": "편집 가능"
+    },
+    "remove_access": "액세스 제거",
+    "empty": "아직 다른 사용자에게 액세스 권한이 부여되지 않았습니다.",
+    "done": "완료",
+    "shared_with_you": "나와 공유됨",
+    "shared": "다른 사용자와 공유됨",
+    "error_title": "오류!",
+    "error": "공유를 업데이트할 수 없습니다. 다시 시도해 주십시오."
   }
 }

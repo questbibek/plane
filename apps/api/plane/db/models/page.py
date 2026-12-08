@@ -200,6 +200,86 @@ class PageFolder(BaseModel):
         return ids
 
 
+class PageShare(BaseModel):
+    """
+    Grants one project member access to a private page, or to every page inside a folder
+    and its sub folders. Exactly one of `page` / `folder` is set.
+    """
+
+    ROLE_VIEWER = "viewer"
+    ROLE_EDITOR = "editor"
+    ROLE_CHOICES = ((ROLE_VIEWER, "Viewer"), (ROLE_EDITOR, "Editor"))
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="page_shares")
+    project = models.ForeignKey("db.Project", on_delete=models.CASCADE, related_name="page_shares")
+    page = models.ForeignKey("db.Page", on_delete=models.CASCADE, null=True, blank=True, related_name="shares")
+    folder = models.ForeignKey("db.PageFolder", on_delete=models.CASCADE, null=True, blank=True, related_name="shares")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="page_shares")
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default=ROLE_VIEWER)
+
+    class Meta:
+        verbose_name = "Page Share"
+        verbose_name_plural = "Page Shares"
+        db_table = "page_shares"
+        ordering = ("created_at",)
+        constraints = [
+            models.CheckConstraint(
+                check=(
+                    models.Q(page__isnull=False, folder__isnull=True)
+                    | models.Q(page__isnull=True, folder__isnull=False)
+                ),
+                name="page_share_page_xor_folder",
+            ),
+            models.UniqueConstraint(
+                fields=["page", "user"],
+                condition=models.Q(page__isnull=False, deleted_at__isnull=True),
+                name="page_share_unique_page_user_when_deleted_at_null",
+            ),
+            models.UniqueConstraint(
+                fields=["folder", "user"],
+                condition=models.Q(folder__isnull=False, deleted_at__isnull=True),
+                name="page_share_unique_folder_user_when_deleted_at_null",
+            ),
+        ]
+        indexes = [models.Index(fields=["user", "page"], name="page_share_user_page_idx")]
+
+    def __str__(self):
+        return f"{self.user_id} {self.role} <{self.page_id or self.folder_id}>"
+
+
+class PageShareLog(BaseModel):
+    """Audit trail of share changes: who (created_by) granted, changed or revoked whose access, and when."""
+
+    ACTION_GRANTED = "granted"
+    ACTION_ROLE_CHANGED = "role_changed"
+    ACTION_REVOKED = "revoked"
+    ACTION_CHOICES = (
+        (ACTION_GRANTED, "Granted"),
+        (ACTION_ROLE_CHANGED, "Role changed"),
+        (ACTION_REVOKED, "Revoked"),
+    )
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="page_share_logs")
+    project = models.ForeignKey("db.Project", on_delete=models.CASCADE, related_name="page_share_logs")
+    page = models.ForeignKey("db.Page", on_delete=models.CASCADE, null=True, blank=True, related_name="share_logs")
+    folder = models.ForeignKey(
+        "db.PageFolder", on_delete=models.CASCADE, null=True, blank=True, related_name="share_logs"
+    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="page_share_logs")
+    action = models.CharField(max_length=20, choices=ACTION_CHOICES)
+    old_role = models.CharField(max_length=20, null=True, blank=True)
+    new_role = models.CharField(max_length=20, null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Page Share Log"
+        verbose_name_plural = "Page Share Logs"
+        db_table = "page_share_logs"
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.action} {self.user_id} <{self.page_id or self.folder_id}>"
+
+
 class ProjectPage(BaseModel):
     project = models.ForeignKey("db.Project", on_delete=models.CASCADE, related_name="project_pages")
     page = models.ForeignKey("db.Page", on_delete=models.CASCADE, related_name="project_pages")

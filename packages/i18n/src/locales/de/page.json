@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Inhaltslimit erreicht, Live-Synchronisierung ist deaktiviert. Neue Seite erstellen oder verschachtelte Seiten verwenden, um die Synchronisierung fortzusetzen."
+  },
+  "page_share": {
+    "share": "Teilen",
+    "title": "„{name}“ teilen",
+    "untitled": "Ohne Titel",
+    "general_access": "Allgemeiner Zugriff",
+    "public": "Öffentlich",
+    "public_description": "Alle im Projekt können sie öffnen",
+    "private": "Privat",
+    "private_description": "Nur der Eigentümer und die unten hinzugefügten Personen können sie öffnen",
+    "folder_description": "Hier hinzugefügte Personen können jede private Seite in diesem Ordner und seinen Unterordnern öffnen.",
+    "add_people": "Personen hinzufügen",
+    "select_member": "Projektmitglied auswählen",
+    "add": "Hinzufügen",
+    "people_with_access": "Personen mit Zugriff",
+    "owner": "Eigentümer",
+    "roles": {
+      "viewer": "Kann ansehen",
+      "editor": "Kann bearbeiten"
+    },
+    "remove_access": "Zugriff entfernen",
+    "empty": "Bisher hat niemand sonst Zugriff erhalten.",
+    "done": "Fertig",
+    "shared_with_you": "Mit Ihnen geteilt",
+    "shared": "Mit anderen geteilt",
+    "error_title": "Fehler!",
+    "error": "Die Freigabe konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
   }
 }

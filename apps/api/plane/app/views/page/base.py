@@ -40,13 +40,20 @@ from plane.app.serializers.favorite import get_favorite_entities
 from plane.db.models import (
     Page,
     PageLog,
+    PageShare,
     UserFavorite,
     ProjectMember,
     ProjectPage,
-    Project,
     UserRecentVisit,
 )
 from plane.utils.error_codes import ERROR_CODES
+from plane.utils.page_access import (
+    ROLE_OWNER,
+    get_page_role,
+    get_page_roles,
+    is_restricted_guest,
+    visible_pages_q,
+)
 from plane.utils.page_folders import validate_page_folder
 from plane.utils.page_assets import schedule_page_asset_cleanup
 from plane.utils.order_queryset import PAGE_ORDER_BY_ALLOWLIST, sanitize_order_by
@@ -99,11 +106,12 @@ class PageViewSet(BaseViewSet):
                 projects__archived_at__isnull=True,
             )
             .filter(parent__isnull=True)
-            .filter(Q(owned_by=self.request.user) | Q(access=0))
+            .filter(visible_pages_q(self.request.user))
             .prefetch_related("projects")
             .select_related("workspace")
             .select_related("owned_by")
             .annotate(is_favorite=Exists(subquery))
+            .annotate(is_shared=Exists(PageShare.objects.filter(page_id=OuterRef("pk"))))
             .prefetch_related("labels")
             # Sanitize the user-supplied order_by against an allowlist: Django
             # resolves the field at call time, so an unknown field raises
@@ -169,8 +177,10 @@ class PageViewSet(BaseViewSet):
                 page_id=serializer.data["id"],
             )
             page = self.get_queryset().get(pk=serializer.data["id"])
-            serializer = PageDetailSerializer(page)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            data = PageDetailSerializer(page).data
+            data["current_user_role"] = ROLE_OWNER
+            data["is_shared"] = False
+            return Response(data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def partial_update(self, request, slug, project_id, page_id):
@@ -239,6 +249,8 @@ class PageViewSet(BaseViewSet):
             )
             data = PageDetailSerializer(page).data
             data["issue_ids"] = issue_ids
+            data["current_user_role"] = get_page_role(page, request.user, project_id)
+            data["is_shared"] = page.is_shared
             if track_visit:
                 recent_visited_task.delay(
                     slug=slug,
@@ -296,20 +308,16 @@ class PageViewSet(BaseViewSet):
 
     def list(self, request, slug, project_id):
         queryset = self.get_queryset()
-        project = Project.objects.get(pk=project_id)
-        if (
-            ProjectMember.objects.filter(
-                workspace__slug=slug,
-                project_id=project_id,
-                member=request.user,
-                role=5,
-                is_active=True,
-            ).exists()
-            and not project.guest_view_all_features
-        ):
-            queryset = queryset.filter(owned_by=request.user)
-        pages = PageSerializer(queryset, many=True).data
-        return Response(pages, status=status.HTTP_200_OK)
+        # guests without guest_view_all_features keep only their own and shared pages
+        if is_restricted_guest(request.user, project_id):
+            queryset = queryset.filter(visible_pages_q(request.user, restricted_guest=True))
+        pages = list(queryset)
+        data = PageSerializer(pages, many=True).data
+        roles = get_page_roles(request.user, project_id, pages)
+        for item, page in zip(data, pages):
+            item["current_user_role"] = roles.get(page.id)
+            item["is_shared"] = page.is_shared
+        return Response(data, status=status.HTTP_200_OK)
 
     def archive(self, request, slug, project_id, page_id):
         page = Page.objects.get(
@@ -435,7 +443,7 @@ class PageViewSet(BaseViewSet):
                 projects__archived_at__isnull=True,
             )
             .filter(parent__isnull=True)
-            .filter(Q(owned_by=request.user) | Q(access=0))
+            .filter(visible_pages_q(request.user, restricted_guest=is_restricted_guest(request.user, project_id)))
             .annotate(
                 project=Exists(
                     ProjectPage.objects.filter(page_id=OuterRef("id"), project_id=self.kwargs.get("project_id"))
@@ -444,19 +452,6 @@ class PageViewSet(BaseViewSet):
             .filter(project=True)
             .distinct()
         )
-
-        project = Project.objects.get(pk=project_id)
-        if (
-            ProjectMember.objects.filter(
-                workspace__slug=slug,
-                project_id=project_id,
-                member=request.user,
-                role=ROLE.GUEST.value,
-                is_active=True,
-            ).exists()
-            and not project.guest_view_all_features
-        ):
-            queryset = queryset.filter(owned_by=request.user)
 
         stats = queryset.aggregate(
             public_pages=Count(
@@ -510,7 +505,7 @@ class PagesDescriptionViewSet(BaseViewSet):
 
     def retrieve(self, request, slug, project_id, page_id):
         page = Page.objects.get(
-            Q(owned_by=self.request.user) | Q(access=0),
+            visible_pages_q(self.request.user),
             pk=page_id,
             workspace__slug=slug,
             projects__id=project_id,
@@ -530,7 +525,7 @@ class PagesDescriptionViewSet(BaseViewSet):
 
     def partial_update(self, request, slug, project_id, page_id):
         page = Page.objects.get(
-            Q(owned_by=self.request.user) | Q(access=0),
+            visible_pages_q(self.request.user),
             pk=page_id,
             workspace__slug=slug,
             projects__id=project_id,
@@ -596,8 +591,8 @@ class PageDuplicateEndpoint(BaseAPIView):
             project_pages__deleted_at__isnull=True,
         )
 
-        # check for permission
-        if page.access == Page.PRIVATE_ACCESS and page.owned_by_id != request.user.id:
+        # check for permission: anyone who may open the page (owner, public, shared)
+        if get_page_role(page, request.user, project_id) is None:
             return Response({"error": "Permission denied"}, status=status.HTTP_403_FORBIDDEN)
 
         # get all the project ids where page is present

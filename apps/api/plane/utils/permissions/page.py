@@ -4,6 +4,7 @@
 
 from plane.db.models import ProjectMember, Page, Project
 from plane.app.permissions import ROLE
+from plane.utils.page_access import ROLE_EDITOR, get_page_share_role
 
 
 from rest_framework.permissions import BasePermission, SAFE_METHODS
@@ -58,14 +59,14 @@ class ProjectPagePermission(BasePermission):
             if page.owned_by_id == user_id:
                 return True
 
-            # Guests can only access pages they own unless the project enables
-            # guest_view_all_features.
-            if role == GUEST and not Project.objects.filter(pk=project_id, guest_view_all_features=True).exists():
-                return False
-
-            # Handle private page access
+            # Handle private page access: only people it is shared with (directly or via a folder)
             if page.access == Page.PRIVATE_ACCESS:
-                return self._has_private_page_action_access(request, slug, page, project_id)
+                return self._has_private_page_action_access(request, slug, page, project_id, role)
+
+            # Guests can only access pages they own unless the project enables
+            # guest_view_all_features, or the page is shared with them.
+            if role == GUEST and not Project.objects.filter(pk=project_id, guest_view_all_features=True).exists():
+                return self._has_private_page_action_access(request, slug, page, project_id, role)
 
         # Handle public page access
         return self._has_public_page_action_access(request, role)
@@ -95,12 +96,18 @@ class ProjectPagePermission(BasePermission):
             return False, None
         return True, role
 
-    def _has_private_page_action_access(self, request, slug, page, project_id):
+    def _has_private_page_action_access(self, request, slug, page, project_id, role=None):
         """
-        Check access to private pages. Override for feature flag logic.
+        Check access to a page the user does not own and cannot reach as a public page:
+        it must be shared with them. Viewers only read; editors act like a project member
+        on a public page (guests stay read-only).
         """
-        # Base implementation: only owner can access private pages
-        return False
+        share_role = get_page_share_role(page, request.user)
+        if share_role is None:
+            return False
+        if share_role == ROLE_EDITOR and role in [ADMIN, MEMBER]:
+            return self._check_project_action_access(request, role)
+        return request.method in SAFE_METHODS
 
     def _check_project_action_access(self, request, role):
         method = request.method

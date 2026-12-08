@@ -19,6 +19,8 @@ import { filterPagesByPageType, getPageName, orderPages, shouldFilterPage } from
 import { ProjectPageFolderService, ProjectPageService } from "@/services/page";
 // store
 import type { CoreRootStore } from "../root.store";
+import { PageShareStore } from "./page-share.store";
+import type { IPageShareStore } from "./page-share.store";
 import type { TProjectPage } from "./project-page";
 import { ProjectPage } from "./project-page";
 
@@ -41,6 +43,8 @@ export interface IProjectPageStore {
   filters: TPageFilters;
   folders: Record<string, TPageFolder>; // folderId => Folder
   layout: TPageListLayout;
+  // sub-stores
+  shares: IPageShareStore;
   // computed
   isAnyPageAvailable: boolean;
   canCurrentUserCreatePage: boolean;
@@ -110,6 +114,8 @@ export class ProjectPageStore implements IProjectPageStore {
   // service
   service: ProjectPageService;
   folderService: ProjectPageFolderService;
+  // sub-stores
+  shares: IPageShareStore;
   rootStore: CoreRootStore;
 
   constructor(private store: CoreRootStore) {
@@ -147,6 +153,7 @@ export class ProjectPageStore implements IProjectPageStore {
     // service
     this.service = new ProjectPageService();
     this.folderService = new ProjectPageFolderService();
+    this.shares = new PageShareStore();
     // initialize display filters of the current project
     reaction(
       () => this.store.router.projectId,
