@@ -5,6 +5,7 @@
  */
 
 import { useState } from "react";
+import { sortBy } from "lodash-es";
 import { observer } from "mobx-react";
 import { useParams, useSearchParams } from "next/navigation";
 import { FolderOpen, FolderPlus } from "lucide-react";
@@ -83,14 +84,13 @@ export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRo
   // searching also matches folder names (not on the archive tab, which never shows folders)
   const matchingFolders =
     searchQuery && pageType !== "archived"
-      ? getProjectFolders(projectIdStr)
-          .filter(
+      ? sortBy(
+          getProjectFolders(projectIdStr).filter(
             (folder) =>
-              folder.id !== currentFolderId &&
-              isInScope(folder.id) &&
-              folder.name.toLowerCase().includes(searchQuery)
-          )
-          .toSorted((a, b) => a.name.localeCompare(b.name))
+              folder.id !== currentFolderId && isInScope(folder.id) && folder.name.toLowerCase().includes(searchQuery)
+          ),
+          [(folder) => folder.name.toLowerCase()]
+        )
       : [];
   const visibleFolders = isFlat ? matchingFolders : getChildFolders(projectIdStr, currentFolderId);
   const visiblePageIds = (filteredPageIds ?? []).filter((pageId) =>
@@ -141,7 +141,9 @@ export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRo
               ? currentFolderId
                 ? "No pages or folders in this folder match."
                 : "No pages or folders match."
-              : currentFolderId ? "This folder is empty." : "No pages here yet."}
+              : currentFolderId
+                ? "This folder is empty."
+                : "No pages here yet."}
           </p>
           {canCurrentUserCreatePage && !isFlat && (
             <div className="flex items-center gap-2">
