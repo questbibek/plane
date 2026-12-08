@@ -107,9 +107,7 @@ class _ShareEndpointBase(BaseAPIView):
             data={
                 # `page` is the shape the inbox card reads for page notifications
                 **(
-                    {"page": {"id": str(page_id), "name": name, "project_id": str(share.project_id)}}
-                    if page_id
-                    else {}
+                    {"page": {"id": str(page_id), "name": name, "project_id": str(share.project_id)}} if page_id else {}
                 ),
                 "page_share": {
                     "kind": kind,
@@ -119,7 +117,7 @@ class _ShareEndpointBase(BaseAPIView):
                     "role": share.role,
                     "project_id": str(share.project_id),
                     "actor": str(request.user.id),
-                }
+                },
             },
         )
 

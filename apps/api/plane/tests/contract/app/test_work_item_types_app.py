@@ -101,8 +101,7 @@ class TestWorkItemTypeEndpoints:
             == status.HTTP_403_FORBIDDEN
         )
         assert (
-            member_client.delete(types_url(workspace.slug, project.id, bug.id)).status_code
-            == status.HTTP_403_FORBIDDEN
+            member_client.delete(types_url(workspace.slug, project.id, bug.id)).status_code == status.HTTP_403_FORBIDDEN
         )
 
     @pytest.mark.django_db
@@ -243,9 +242,7 @@ class TestWorkItemTypeOnIssues:
         assert task_issue.type_id == task.id  # model-level default
 
         with mock.patch("plane.app.views.issue.base.recent_visited_task"):
-            response = session_client.get(
-                self.issues_url(workspace.slug, project.id), {"issue_type": str(bug.id)}
-            )
+            response = session_client.get(self.issues_url(workspace.slug, project.id), {"issue_type": str(bug.id)})
             assert response.status_code == status.HTTP_200_OK, response.data
             ids = [row["id"] for row in response.data["results"]]
             assert str(bug_issue.id) in [str(i) for i in ids]

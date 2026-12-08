@@ -78,10 +78,7 @@ def seed_default_work_item_types(project: Project, created_by_id=None) -> None:
 
 def get_project_default_type_id(project_id) -> Optional[str]:
     return (
-        project_work_item_types(project_id)
-        .filter(is_default=True, is_active=True)
-        .values_list("id", flat=True)
-        .first()
+        project_work_item_types(project_id).filter(is_default=True, is_active=True).values_list("id", flat=True).first()
     )
 
 
