@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "İçerik sınırına ulaşıldı ve canlı senkronizasyon kapalı. Senkronizasyona devam etmek için yeni bir sayfa oluşturun veya iç içe sayfalar kullanın."
+  },
+  "page_share": {
+    "share": "Paylaş",
+    "title": "\"{name}\" öğesini paylaş",
+    "untitled": "Başlıksız",
+    "general_access": "Genel erişim",
+    "public": "Herkese açık",
+    "public_description": "Projedeki herkes açabilir",
+    "private": "Özel",
+    "private_description": "Yalnızca sahibi ve aşağıda eklenen kişiler açabilir",
+    "folder_description": "Buraya eklenen kişiler bu klasördeki ve alt klasörlerindeki tüm özel sayfaları açabilir.",
+    "add_people": "Kişi ekle",
+    "select_member": "Bir proje üyesi seçin",
+    "add": "Ekle",
+    "people_with_access": "Erişimi olan kişiler",
+    "owner": "Sahip",
+    "roles": {
+      "viewer": "Görüntüleyebilir",
+      "editor": "Düzenleyebilir"
+    },
+    "remove_access": "Erişimi kaldır",
+    "empty": "Henüz başka kimseye erişim verilmedi.",
+    "done": "Bitti",
+    "shared_with_you": "Sizinle paylaşıldı",
+    "shared": "Başkalarıyla paylaşıldı",
+    "error_title": "Hata!",
+    "error": "Paylaşım güncellenemedi. Lütfen tekrar deneyin."
   }
 }

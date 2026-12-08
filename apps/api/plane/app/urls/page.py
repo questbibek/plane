@@ -14,6 +14,8 @@ from plane.app.views import (
     PageFolderViewSet,
     PageTagEndpoint,
     PageLiveAccessEndpoint,
+    PageShareEndpoint,
+    PageFolderShareEndpoint,
 )
 
 urlpatterns = [
@@ -96,5 +98,26 @@ urlpatterns = [
         "workspaces/<str:slug>/pages/<uuid:page_id>/live-access/",
         PageLiveAccessEndpoint.as_view(),
         name="page-live-access",
+    ),
+    # sharing private pages and folders with project members
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/shares/",
+        PageShareEndpoint.as_view(),
+        name="page-shares",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/pages/<uuid:page_id>/shares/<uuid:pk>/",
+        PageShareEndpoint.as_view(),
+        name="page-shares",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/page-folders/<uuid:folder_id>/shares/",
+        PageFolderShareEndpoint.as_view(),
+        name="page-folder-shares",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/page-folders/<uuid:folder_id>/shares/<uuid:pk>/",
+        PageFolderShareEndpoint.as_view(),
+        name="page-folder-shares",
     ),
 ]

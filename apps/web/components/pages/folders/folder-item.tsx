@@ -10,7 +10,14 @@ import { Folder } from "lucide-react";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
-import { DeleteOutline, EditOutline, MoreHorizontalOutline, MovePageOutline } from "@makeplane/propel/icons";
+import {
+  DeleteOutline,
+  EditOutline,
+  MoreHorizontalOutline,
+  MovePageOutline,
+  ShareOutline,
+} from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 import type { TPageFolder, TPageListLayout } from "@plane/types";
 import { cn } from "@plane/utils";
 // hooks
@@ -18,6 +25,8 @@ import { useAppRouter } from "@/hooks/use-app-router";
 // plane web hooks
 import type { EPageStoreType } from "@/hooks/store";
 import { usePageStore } from "@/hooks/store";
+// components
+import { PageShareModal } from "@/components/pages/share/share-modal";
 // local imports
 import { DeletePageFolderModal } from "./delete-folder-modal";
 import { PageFolderFormModal } from "./folder-form-modal";
@@ -36,7 +45,8 @@ type Props = {
 export const PageFolderItem = observer(function PageFolderItem(props: Props) {
   const { folder, href, layout, storeType, workspaceSlug } = props;
   // states
-  const [modal, setModal] = useState<"rename" | "move" | "delete" | null>(null);
+  const [modal, setModal] = useState<"rename" | "move" | "delete" | "share" | null>(null);
+  const { t } = useTranslation();
   // router
   const router = useAppRouter();
   // store hooks
@@ -70,6 +80,11 @@ export const PageFolderItem = observer(function PageFolderItem(props: Props) {
         <MenuContent side="bottom" align="end">
           <MenuItem icon={<Icon icon={EditOutline} />} label="Rename" onClick={() => setModal("rename")} />
           <MenuItem icon={<Icon icon={MovePageOutline} />} label="Move to" onClick={() => setModal("move")} />
+          <MenuItem
+            icon={<Icon icon={ShareOutline} />}
+            label={t("page_share.share")}
+            onClick={() => setModal("share")}
+          />
           <MenuItem
             variant="danger"
             icon={<Icon icon={DeleteOutline} />}
@@ -142,6 +157,14 @@ export const PageFolderItem = observer(function PageFolderItem(props: Props) {
         item={{ kind: "folder", id: folder.id }}
         itemName={folder.name}
         currentFolderId={folder.parent ?? null}
+      />
+      <PageShareModal
+        kind="folder"
+        folder={folder}
+        isOpen={modal === "share"}
+        onClose={() => setModal(null)}
+        projectId={folder.project}
+        storeType={storeType}
       />
       <DeletePageFolderModal
         isOpen={modal === "delete"}

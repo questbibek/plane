@@ -32,6 +32,7 @@ from plane.db.models import (
 )
 from plane.db.models.page import normalize_page_tags
 from plane.utils.page_tags import get_project_tag_counts, pages_with_tag, replace_project_tag
+from plane.utils.page_access import visible_pages_q
 from plane.utils.page_assets import schedule_page_asset_cleanup
 from plane.utils.page_folders import (
     delete_folder,
@@ -69,9 +70,7 @@ def _is_restricted_guest(slug, project_id, user):
 def _validate_page_parent(page, parent_id, project_id):
     if not parent_id:
         return None
-    parent = Page.objects.filter(
-        pk=parent_id, projects__id=project_id, project_pages__deleted_at__isnull=True
-    ).first()
+    parent = Page.objects.filter(pk=parent_id, projects__id=project_id, project_pages__deleted_at__isnull=True).first()
     if parent is None:
         return "Parent page does not exist in this project"
     if page is not None and parent.id in get_descendant_page_ids([page.id]):
@@ -90,12 +89,17 @@ class ProjectPageQuerysetMixin:
                 projects__project_projectmember__is_active=True,
                 projects__archived_at__isnull=True,
             )
-            .filter(Q(owned_by=self.request.user) | Q(access=Page.PUBLIC_ACCESS))
+            .filter(
+                visible_pages_q(
+                    self.request.user,
+                    restricted_guest=_is_restricted_guest(
+                        self.kwargs.get("slug"), self.kwargs.get("project_id"), self.request.user
+                    ),
+                )
+            )
             .select_related("workspace", "owned_by")
             .distinct()
         )
-        if _is_restricted_guest(self.kwargs.get("slug"), self.kwargs.get("project_id"), self.request.user):
-            queryset = queryset.filter(owned_by=self.request.user)
         return queryset
 
 
@@ -289,9 +293,7 @@ class PageArchiveUnarchiveAPIEndpoint(ProjectPageQuerysetMixin, BaseAPIView):
     def post(self, request, slug, project_id, page_id):
         page = self.get_queryset().get(pk=page_id)
         if not self._can_change(slug, project_id, page, request.user):
-            return Response(
-                {"error": "Only the owner or admin can archive the page"}, status=status.HTTP_403_FORBIDDEN
-            )
+            return Response({"error": "Only the owner or admin can archive the page"}, status=status.HTTP_403_FORBIDDEN)
         UserFavorite.objects.filter(
             entity_type="page", entity_identifier=page_id, project_id=project_id, workspace__slug=slug
         ).delete()
@@ -382,8 +384,9 @@ class PageFolderDetailAPIEndpoint(PageFolderListCreateAPIEndpoint):
     def delete(self, request, slug, project_id, folder_id):
         """Deletes the folder, its sub folders and every page inside them."""
         folder = self.get_queryset().get(pk=folder_id)
-        if not _is_project_admin(slug, project_id, request.user) and (
-            get_folder_deletion_scope(folder, request.user)["others_page_count"]
+        if (
+            not _is_project_admin(slug, project_id, request.user)
+            and (get_folder_deletion_scope(folder, request.user)["others_page_count"])
         ):
             return Response(
                 {"error": "This folder contains pages owned by other members. Only a project admin can delete it."},

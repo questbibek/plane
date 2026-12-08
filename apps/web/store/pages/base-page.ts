@@ -9,7 +9,7 @@ import { action, computed, makeObservable, observable, reaction, runInAction } f
 // plane imports
 import { EPageAccess } from "@plane/constants";
 import type { ChangeHandlerPayload } from "@plane/blocks/emoji-icon-picker";
-import type { TDocumentPayload, TLogoProps, TNameDescriptionLoader, TPage } from "@plane/types";
+import type { TDocumentPayload, TLogoProps, TNameDescriptionLoader, TPage, TPageUserRole } from "@plane/types";
 // plane web store
 import { ExtendedBasePage } from "@/store/pages/extended-base-page";
 import type { RootStore } from "@/store/root.store";
@@ -57,6 +57,8 @@ export type TBasePagePermissions = {
   canCurrentUserDeletePage: boolean;
   canCurrentUserFavoritePage: boolean;
   canCurrentUserMovePage: boolean;
+  canCurrentUserManageShares: boolean;
+  isSharedWithCurrentUser: boolean;
   isContentEditable: boolean;
 };
 
@@ -104,6 +106,8 @@ export class BasePage extends ExtendedBasePage implements TBasePage {
   deleted_at: Date | undefined;
   folder: string | null;
   tags: string[];
+  current_user_role: TPageUserRole | null | undefined;
+  is_shared: boolean;
   // helpers
   oldName: string = "";
   // services
@@ -144,6 +148,8 @@ export class BasePage extends ExtendedBasePage implements TBasePage {
     this.deleted_at = page?.deleted_at || undefined;
     this.folder = page?.folder ?? null;
     this.tags = page?.tags ?? [];
+    this.current_user_role = page?.current_user_role;
+    this.is_shared = page?.is_shared ?? false;
 
     makeObservable(this, {
       // loaders
@@ -170,6 +176,8 @@ export class BasePage extends ExtendedBasePage implements TBasePage {
       deleted_at: observable.ref,
       folder: observable.ref,
       tags: observable.ref,
+      current_user_role: observable.ref,
+      is_shared: observable.ref,
       isSyncingWithServer: observable.ref,
       // helpers
       oldName: observable.ref,
@@ -248,6 +256,8 @@ export class BasePage extends ExtendedBasePage implements TBasePage {
       deleted_at: this.deleted_at,
       folder: this.folder,
       tags: this.tags,
+      current_user_role: this.current_user_role,
+      is_shared: this.is_shared,
       ...this.asJSONExtended,
     };
   }

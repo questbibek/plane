@@ -16,6 +16,7 @@ from plane.db.models import (
     ProjectMember,
     WorkspaceMember,
 )
+from plane.utils.page_access import shared_page_ids
 
 
 class ProjectFavoriteLiteSerializer(serializers.ModelSerializer):
@@ -95,7 +96,11 @@ def get_favorite_entities(entity_type, user_id, project_id):
     public_access = {"page": Page.PUBLIC_ACCESS, "view": 1}.get(entity_type)
     if public_access is not None:
         restricted_guest = member.filter(role=5, project__guest_view_all_features=False)
-        entities = entities.filter(Q(owned_by_id=user_id) | (Q(access=public_access) & ~Exists(restricted_guest)))
+        visible = Q(owned_by_id=user_id) | (Q(access=public_access) & ~Exists(restricted_guest))
+        if entity_type == "page":
+            # pages shared with the user, directly or through a folder
+            visible |= Q(id__in=shared_page_ids(user_id))
+        entities = entities.filter(visible)
     return entities
 
 

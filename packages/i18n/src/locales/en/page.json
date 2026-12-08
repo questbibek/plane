@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
+  },
+  "page_share": {
+    "share": "Share",
+    "title": "Share \"{name}\"",
+    "untitled": "Untitled",
+    "general_access": "General access",
+    "public": "Public",
+    "public_description": "Everyone in the project can open it",
+    "private": "Private",
+    "private_description": "Only the owner and people added below can open it",
+    "folder_description": "People added here can open every private page in this folder and its subfolders.",
+    "add_people": "Add people",
+    "select_member": "Select a project member",
+    "add": "Add",
+    "people_with_access": "People with access",
+    "owner": "Owner",
+    "roles": {
+      "viewer": "Can view",
+      "editor": "Can edit"
+    },
+    "remove_access": "Remove access",
+    "empty": "No one else has been given access yet.",
+    "done": "Done",
+    "shared_with_you": "Shared with you",
+    "shared": "Shared with others",
+    "error_title": "Error!",
+    "error": "Sharing could not be updated. Please try again."
   }
 }

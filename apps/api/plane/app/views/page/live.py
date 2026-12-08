@@ -7,9 +7,9 @@ from rest_framework import status
 from rest_framework.response import Response
 
 # Module imports
-from plane.app.permissions import ROLE
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Page, Project, ProjectPage
+from plane.db.models import Page, ProjectPage
+from plane.utils.page_access import ROLE_VIEWER, get_page_share_role, resolve_page_role
 
 
 class PageLiveAccessEndpoint(BaseAPIView):
@@ -17,9 +17,10 @@ class PageLiveAccessEndpoint(BaseAPIView):
 
     Hocuspocus loads a document once and hands it to every later connection without fetching
     it again, so the live server asks here on every connection with the user's own cookie.
-    The rules mirror ProjectPagePermission: an active project member, only the owner for a
-    private page, and guests only reach their own pages unless the project enables
-    guest_view_all_features. A denial is always a 404 so it never confirms the page exists.
+    The rules mirror ProjectPagePermission: an active project member, only the owner or people
+    it is shared with (directly or via a folder) for a private page, and guests only reach their
+    own or shared pages unless the project enables guest_view_all_features. Share viewers are
+    read-only. A denial is always a 404 so it never confirms the page exists.
 
     `?action=view` answers {project_id, read_only}; `?action=edit` answers {project_id} only for a
     user who may change the page. Lock and archive are left to the editor: a read-only flag
@@ -32,30 +33,34 @@ class PageLiveAccessEndpoint(BaseAPIView):
         if action not in ("view", "edit"):
             return Response({"error": "action must be view or edit"}, status=status.HTTP_400_BAD_REQUEST)
 
+        page = (
+            Page.objects.filter(pk=page_id, workspace__slug=slug)
+            .only("id", "owned_by_id", "access", "folder_id")
+            .first()
+        )
+        if page is None:
+            return Response({"error": "Page not found"}, status=status.HTTP_404_NOT_FOUND)
+
         links = ProjectPage.objects.filter(
             page_id=page_id,
             workspace__slug=slug,
             deleted_at__isnull=True,
-            page__deleted_at__isnull=True,
             project__deleted_at__isnull=True,
             project__project_projectmember__member=request.user,
             project__project_projectmember__is_active=True,
             project__project_projectmember__deleted_at__isnull=True,
-        ).values_list("project_id", "project__project_projectmember__role", "page__owned_by_id", "page__access")
+        ).values_list("project_id", "project__project_projectmember__role", "project__guest_view_all_features")
+
+        # shares belong to the page (or its folders), not to one project link
+        share_role = get_page_share_role(page, request.user) if links else None
 
         read_only_link = None
-        for project_id, role, owner_id, access in links:
-            is_owner = owner_id == request.user.id
-            if not is_owner:
-                if access == Page.PRIVATE_ACCESS:
-                    continue
-                if (
-                    role == ROLE.GUEST.value
-                    and not Project.objects.filter(pk=project_id, guest_view_all_features=True).exists()
-                ):
-                    continue
-            # Guests may view pages they do not own but, like PATCH on the page, never edit them.
-            read_only = not is_owner and role == ROLE.GUEST.value
+        for project_id, role, guest_view_all_features in links:
+            page_role = resolve_page_role(page, request.user.id, role, guest_view_all_features, share_role)
+            if page_role is None:
+                continue
+            # Viewers (and guests on pages they do not own) may only read
+            read_only = page_role == ROLE_VIEWER
             if action == "edit":
                 if read_only:
                     continue

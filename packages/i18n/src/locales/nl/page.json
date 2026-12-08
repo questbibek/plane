@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Inhoudslimiet bereikt en live-synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
+  },
+  "page_share": {
+    "share": "Delen",
+    "title": "\"{name}\" delen",
+    "untitled": "Zonder titel",
+    "general_access": "Algemene toegang",
+    "public": "Openbaar",
+    "public_description": "Iedereen in het project kan het openen",
+    "private": "Privé",
+    "private_description": "Alleen de eigenaar en de hieronder toegevoegde personen kunnen het openen",
+    "folder_description": "Personen die hier worden toegevoegd, kunnen elke privépagina in deze map en de submappen openen.",
+    "add_people": "Personen toevoegen",
+    "select_member": "Selecteer een projectlid",
+    "add": "Toevoegen",
+    "people_with_access": "Personen met toegang",
+    "owner": "Eigenaar",
+    "roles": {
+      "viewer": "Kan bekijken",
+      "editor": "Kan bewerken"
+    },
+    "remove_access": "Toegang verwijderen",
+    "empty": "Nog niemand anders heeft toegang gekregen.",
+    "done": "Gereed",
+    "shared_with_you": "Met u gedeeld",
+    "shared": "Gedeeld met anderen",
+    "error_title": "Fout!",
+    "error": "Het delen kon niet worden bijgewerkt. Probeer het opnieuw."
   }
 }

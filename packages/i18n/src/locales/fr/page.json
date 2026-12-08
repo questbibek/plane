@@ -107,7 +107,7 @@
           "message": "Page déplacée avec succès."
         },
         "error": {
-          "title": "Erreur !",
+          "title": "Erreur !",
           "message": "La page n’a pas pu être déplacée. Veuillez réessayer plus tard."
         },
         "collection_error": {
@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Limite de contenu atteinte et la synchronisation en direct est désactivée. Créez une nouvelle page ou utilisez des pages imbriquées pour continuer la synchronisation."
+  },
+  "page_share": {
+    "share": "Partager",
+    "title": "Partager « {name} »",
+    "untitled": "Sans titre",
+    "general_access": "Accès général",
+    "public": "Public",
+    "public_description": "Tous les membres du projet peuvent l’ouvrir",
+    "private": "Privé",
+    "private_description": "Seuls le propriétaire et les personnes ajoutées ci-dessous peuvent l’ouvrir",
+    "folder_description": "Les personnes ajoutées ici peuvent ouvrir chaque page privée de ce dossier et de ses sous-dossiers.",
+    "add_people": "Ajouter des personnes",
+    "select_member": "Sélectionnez un membre du projet",
+    "add": "Ajouter",
+    "people_with_access": "Personnes ayant accès",
+    "owner": "Propriétaire",
+    "roles": {
+      "viewer": "Peut consulter",
+      "editor": "Peut modifier"
+    },
+    "remove_access": "Retirer l’accès",
+    "empty": "Personne d’autre n’a encore reçu l’accès.",
+    "done": "Terminé",
+    "shared_with_you": "Partagé avec vous",
+    "shared": "Partagé avec d’autres",
+    "error_title": "Erreur !",
+    "error": "Le partage n’a pas pu être mis à jour. Veuillez réessayer."
   }
 }

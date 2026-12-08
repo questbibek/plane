@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
+  },
+  "page_share": {
+    "share": "Chia sẻ",
+    "title": "Chia sẻ \"{name}\"",
+    "untitled": "Không có tiêu đề",
+    "general_access": "Quyền truy cập chung",
+    "public": "Công khai",
+    "public_description": "Mọi người trong dự án đều có thể mở",
+    "private": "Riêng tư",
+    "private_description": "Chỉ chủ sở hữu và những người được thêm bên dưới mới có thể mở",
+    "folder_description": "Những người được thêm ở đây có thể mở mọi trang riêng tư trong thư mục này và các thư mục con.",
+    "add_people": "Thêm người",
+    "select_member": "Chọn một thành viên dự án",
+    "add": "Thêm",
+    "people_with_access": "Những người có quyền truy cập",
+    "owner": "Chủ sở hữu",
+    "roles": {
+      "viewer": "Có thể xem",
+      "editor": "Có thể chỉnh sửa"
+    },
+    "remove_access": "Xóa quyền truy cập",
+    "empty": "Chưa có ai khác được cấp quyền truy cập.",
+    "done": "Xong",
+    "shared_with_you": "Được chia sẻ với bạn",
+    "shared": "Được chia sẻ với người khác",
+    "error_title": "Lỗi!",
+    "error": "Không thể cập nhật chia sẻ. Vui lòng thử lại."
   }
 }

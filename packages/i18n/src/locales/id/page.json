@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "Batas konten tercapai dan sinkronisasi langsung nonaktif. Buat halaman baru atau gunakan halaman bertingkat untuk melanjutkan sinkronisasi."
+  },
+  "page_share": {
+    "share": "Bagikan",
+    "title": "Bagikan \"{name}\"",
+    "untitled": "Tanpa judul",
+    "general_access": "Akses umum",
+    "public": "Publik",
+    "public_description": "Semua orang di proyek dapat membukanya",
+    "private": "Pribadi",
+    "private_description": "Hanya pemilik dan orang yang ditambahkan di bawah yang dapat membukanya",
+    "folder_description": "Orang yang ditambahkan di sini dapat membuka setiap halaman pribadi di folder ini dan subfoldernya.",
+    "add_people": "Tambahkan orang",
+    "select_member": "Pilih anggota proyek",
+    "add": "Tambah",
+    "people_with_access": "Orang dengan akses",
+    "owner": "Pemilik",
+    "roles": {
+      "viewer": "Dapat melihat",
+      "editor": "Dapat mengedit"
+    },
+    "remove_access": "Hapus akses",
+    "empty": "Belum ada orang lain yang diberi akses.",
+    "done": "Selesai",
+    "shared_with_you": "Dibagikan dengan Anda",
+    "shared": "Dibagikan dengan orang lain",
+    "error_title": "Kesalahan!",
+    "error": "Berbagi tidak dapat diperbarui. Silakan coba lagi."
   }
 }

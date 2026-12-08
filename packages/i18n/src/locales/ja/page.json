@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "コンテンツの上限に達したため、リアルタイム同期がオフになっています。新しいページを作成するか、ネストされたページを使用して同期を続けてください。"
+  },
+  "page_share": {
+    "share": "共有",
+    "title": "「{name}」を共有",
+    "untitled": "無題",
+    "general_access": "一般アクセス",
+    "public": "公開",
+    "public_description": "プロジェクトの全員が開けます",
+    "private": "非公開",
+    "private_description": "オーナーと以下で追加したユーザーのみが開けます",
+    "folder_description": "ここで追加したユーザーは、このフォルダーとそのサブフォルダー内のすべての非公開ページを開けます。",
+    "add_people": "ユーザーを追加",
+    "select_member": "プロジェクトメンバーを選択",
+    "add": "追加",
+    "people_with_access": "アクセスできるユーザー",
+    "owner": "オーナー",
+    "roles": {
+      "viewer": "閲覧可",
+      "editor": "編集可"
+    },
+    "remove_access": "アクセスを削除",
+    "empty": "まだ他のユーザーにはアクセス権が付与されていません。",
+    "done": "完了",
+    "shared_with_you": "あなたと共有",
+    "shared": "他のユーザーと共有中",
+    "error_title": "エラー！",
+    "error": "共有を更新できませんでした。もう一度お試しください。"
   }
 }

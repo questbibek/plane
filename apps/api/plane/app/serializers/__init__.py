@@ -101,6 +101,7 @@ from .page import (
     PageSerializer,
     PageDetailSerializer,
     PageFolderSerializer,
+    PageShareSerializer,
     PageVersionSerializer,
     PageBinaryUpdateSerializer,
     PageVersionDetailSerializer,

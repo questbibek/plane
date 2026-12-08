@@ -124,5 +124,32 @@
   },
   "page_content_limit_banner": {
     "message": "已达到内容上限，实时同步已关闭。请创建新页面或使用嵌套页面以继续同步。"
+  },
+  "page_share": {
+    "share": "共享",
+    "title": "共享“{name}”",
+    "untitled": "无标题",
+    "general_access": "常规访问权限",
+    "public": "公开",
+    "public_description": "项目中的所有人都可以打开",
+    "private": "私有",
+    "private_description": "只有所有者和下方添加的人员可以打开",
+    "folder_description": "在此添加的人员可以打开此文件夹及其子文件夹中的所有私有页面。",
+    "add_people": "添加人员",
+    "select_member": "选择项目成员",
+    "add": "添加",
+    "people_with_access": "有访问权限的人员",
+    "owner": "所有者",
+    "roles": {
+      "viewer": "可查看",
+      "editor": "可编辑"
+    },
+    "remove_access": "移除访问权限",
+    "empty": "尚未向其他人授予访问权限。",
+    "done": "完成",
+    "shared_with_you": "与您共享",
+    "shared": "已与他人共享",
+    "error_title": "错误！",
+    "error": "无法更新共享设置，请重试。"
   }
 }

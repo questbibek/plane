@@ -30,6 +30,7 @@ from rest_framework.response import Response
 # Module imports
 from plane.app.views.base import BaseAPIView
 from plane.app.permissions import ROLE, WorkspaceUserPermission
+from plane.utils.page_access import shared_page_ids
 from plane.db.models import (
     Workspace,
     Project,
@@ -176,13 +177,18 @@ class GlobalSearchEndpoint(BaseAPIView):
 
         pages = (
             # Guests only see pages they own unless guest_view_all_features;
-            # private pages are owner-only, as in PageViewSet
+            # private pages are owner-only unless shared with the user, as in PageViewSet
             Page.objects.filter(
                 q,
-                Q(projects__project_projectmember__role__gt=ROLE.GUEST.value)
-                | Q(projects__guest_view_all_features=True)
-                | Q(owned_by=self.request.user),
-                Q(owned_by=self.request.user) | Q(access=Page.PUBLIC_ACCESS),
+                (
+                    (
+                        Q(projects__project_projectmember__role__gt=ROLE.GUEST.value)
+                        | Q(projects__guest_view_all_features=True)
+                        | Q(owned_by=self.request.user)
+                    )
+                    & (Q(owned_by=self.request.user) | Q(access=Page.PUBLIC_ACCESS))
+                )
+                | Q(id__in=shared_page_ids(self.request.user.id)),
                 projects__project_projectmember__member=self.request.user,
                 projects__project_projectmember__is_active=True,
                 projects__project_projectmember__deleted_at__isnull=True,
