@@ -182,6 +182,7 @@ class Issue(ChangeTrackerMixin, ProjectBaseModel):
         kwargs = self._sync_completed_at(kwargs)
 
         if self._state.adding:
+            self._ensure_default_type()
             with transaction.atomic():
                 # Create a lock for this specific project using a transaction-level advisory lock
                 # This ensures only one transaction per project can execute this code at a time
@@ -236,6 +237,23 @@ class Issue(ChangeTrackerMixin, ProjectBaseModel):
             self.state = default_state or State.objects.filter(~models.Q(is_triage=True), project=self.project).first()
         except ImportError as e:
             log_exception(e)
+
+    def _ensure_default_type(self):
+        """Assign the project's default work item type when none is set."""
+        if self.type_id is not None or self.project_id is None:
+            return
+        from plane.db.models import IssueType
+
+        self.type_id = (
+            IssueType.objects.filter(
+                project_issue_types__project_id=self.project_id,
+                project_issue_types__deleted_at__isnull=True,
+                is_default=True,
+                is_active=True,
+            )
+            .values_list("id", flat=True)
+            .first()
+        )
 
     def _sync_completed_at(self, kwargs):
         """Update completed_at when state changes. Returns kwargs."""

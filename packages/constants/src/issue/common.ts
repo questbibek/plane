@@ -33,8 +33,10 @@ export enum EIssueGroupByToServerOptions {
   "cycle" = "cycle_id",
   "module" = "issue_module__module_id",
   "target_date" = "target_date",
+  // oxlint-disable-next-line typescript-eslint/no-duplicate-enum-values -- team_project shares the server key
   "project" = "project_id",
   "created_by" = "created_by",
+  "issue_type" = "type_id",
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   "team_project" = "project_id",
 }
@@ -50,6 +52,7 @@ export enum EIssueGroupBYServerToProperty {
   "target_date" = "target_date",
   "project_id" = "project_id",
   "created_by" = "created_by",
+  "type_id" = "type_id",
 }
 
 export enum EIssueCommentAccessSpecifier {
@@ -97,6 +100,7 @@ export const DRAG_ALLOWED_GROUPS: TIssueGroupByOptions[] = [
   "labels",
   "module",
   "cycle",
+  "issue_type",
 ];
 
 export type TCreateModalStoreTypes =
@@ -124,6 +128,7 @@ export const ISSUE_GROUP_BY_OPTIONS: {
   { key: "labels", titleTranslationKey: "common.labels" },
   { key: "assignees", titleTranslationKey: "common.assignees" },
   { key: "created_by", titleTranslationKey: "common.created_by" },
+  { key: "issue_type", titleTranslationKey: "work_item_types.type" },
   { key: null, titleTranslationKey: "common.none" },
 ];
 
@@ -175,6 +180,7 @@ export const ISSUE_DISPLAY_PROPERTIES: {
     key: "key",
     titleTranslationKey: "issue.display.properties.id",
   },
+  { key: "issue_type", titleTranslationKey: "work_item_types.type" },
   {
     key: "assignee",
     titleTranslationKey: "common.assignee",

@@ -119,7 +119,11 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
                   </span>
                 </>
               )}
-              <IssueTypeSwitcher issueId={issueId} disabled={isArchived || !isEditable} />
+              <IssueTypeSwitcher
+                issueId={issueId}
+                disabled={isArchived || !isEditable}
+                issueOperations={issueOperations}
+              />
             </div>
             <div className="flex shrink-0 items-center gap-3">
               <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />

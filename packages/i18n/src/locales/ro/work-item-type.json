@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Nu se poate șterge tipul implicit de element de lucru",
           "cannot_delete_work_item_type_with_associated_work_items": "Nu se poate șterge tipul de element de lucru cu elemente de lucru asociate"
         }
+      },
+      "heading": "Tipuri de elemente de lucru",
+      "page_description": "Clasificați elementele de lucru ca sarcini, erori, îmbunătățiri sau funcționalități noi. Tipurile arhivate rămân pe elementele de lucru existente, dar nu pot fi alese pentru cele noi.",
+      "name_required": "Numele este obligatoriu",
+      "icon_and_color": "Pictogramă și culoare",
+      "icon": "Pictogramă",
+      "color": "Culoare",
+      "cant_archive_default": "Tipul implicit nu poate fi arhivat. Setați mai întâi alt tip ca implicit.",
+      "archived_section": "Arhivate",
+      "archiving": "Se arhivează",
+      "empty": "Încă nu există tipuri de elemente de lucru.",
+      "archive_confirmation": {
+        "title": "Arhivați {name}?",
+        "description": "Elementele de lucru existente păstrează acest tip, dar nu mai poate fi ales pentru elemente de lucru noi. Îl puteți restaura oricând."
+      },
+      "toast": {
+        "archive_success": "{name} a fost arhivat.",
+        "restore_success": "{name} a fost restaurat.",
+        "default_success": "{name} este acum tipul implicit.",
+        "error": "Ceva nu a funcționat. Vă rugăm să încercați din nou."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Actualizează"
         }
       }
-    }
+    },
+    "type": "Tip"
   },
   "work_item_type_hierarchy": {
     "settings": {

@@ -5,7 +5,7 @@
  */
 
 import { useCallback, useMemo } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { Shapes, SlidersHorizontal } from "lucide-react";
 import useSWR from "swr";
 import {
   AtOutline,
@@ -56,6 +56,7 @@ import {
   getSubscriberFilterConfig,
   getTargetDateFilterConfig,
   getUpdatedAtFilterConfig,
+  getWorkItemTypeFilterConfig,
   isLoaderReady,
 } from "@plane/utils";
 // store hooks
@@ -66,6 +67,9 @@ import { useMember } from "@/hooks/store/use-member";
 import { useModule } from "@/hooks/store/use-module";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
+import { useProjectWorkItemTypes } from "@/hooks/use-project-work-item-types";
+// components
+import { WorkItemTypeIcon } from "@/components/work-item-types/type-icon";
 // plane web imports
 import { useFiltersOperatorConfigs } from "@/hooks/rich-filters/use-filters-operator-configs";
 
@@ -105,6 +109,8 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
   const { getStateById } = useProjectState();
   const { getUserDetails } = useMember();
   const { getProjectCustomFields, fetchProjectCustomFields } = useCustomField();
+  // work item types are project scoped, so the type filter is only offered inside a project
+  const { workItemTypes } = useProjectWorkItemTypes(projectId, true);
   // fetch the project's custom field definitions so they can be offered as filters
   useSWR(
     workspaceSlug && projectId ? `CUSTOM_FIELDS_${workspaceSlug}_${projectId}` : null,
@@ -155,6 +161,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
   const filterLabels = {
     state_group: t("common.state_group"),
     state_id: t("common.state"),
+    type_id: t("work_item_types.type"),
     label_id: t("common.label"),
     cycle_id: t("common.cycle"),
     module_id: t("common.module"),
@@ -203,6 +210,20 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
         ...operatorConfigs,
       }),
     [isFilterEnabled, workItemStates, operatorConfigs, filterLabels.state_id]
+  );
+
+  // work item type filter config
+  const workItemTypeFilterConfig = useMemo(
+    () =>
+      getWorkItemTypeFilterConfig<TWorkItemFilterProperty>("type_id")({
+        label: filterLabels.type_id,
+        isEnabled: isFilterEnabled("type_id") && !!projectId && workItemTypes !== undefined,
+        filterIcon: Shapes,
+        getOptionIcon: (type) => <WorkItemTypeIcon type={type} size="xs" />,
+        workItemTypes: workItemTypes ?? [],
+        ...operatorConfigs,
+      }),
+    [isFilterEnabled, projectId, workItemTypes, operatorConfigs, filterLabels.type_id]
   );
 
   // label filter config
@@ -450,6 +471,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
     areAllConfigsInitialized,
     configs: [
       ...customFieldConfigs,
+      workItemTypeFilterConfig,
       stateFilterConfig,
       stateGroupFilterConfig,
       assigneeFilterConfig,
@@ -477,6 +499,7 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
       project_id: projectFilterConfig,
       state_group: stateGroupFilterConfig,
       state_id: stateFilterConfig,
+      type_id: workItemTypeFilterConfig,
       label_id: labelFilterConfig,
       cycle_id: cycleFilterConfig,
       module_id: moduleFilterConfig,

@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Cannot delete default work item type",
           "cannot_delete_work_item_type_with_associated_work_items": "Cannot delete work item type with associated work items"
         }
+      },
+      "heading": "Work item types",
+      "page_description": "Classify work items as tasks, bugs, improvements or new features. Archived types stay on existing work items but can't be picked for new ones.",
+      "name_required": "Name is required",
+      "icon_and_color": "Icon and color",
+      "icon": "Icon",
+      "color": "Color",
+      "cant_archive_default": "The default type can't be archived. Set another type as default first.",
+      "archived_section": "Archived",
+      "archiving": "Archiving",
+      "empty": "No work item types yet.",
+      "archive_confirmation": {
+        "title": "Archive {name}?",
+        "description": "Existing work items keep this type, but it can no longer be chosen for new work items. You can restore it at any time."
+      },
+      "toast": {
+        "archive_success": "{name} archived.",
+        "restore_success": "{name} restored.",
+        "default_success": "{name} is now the default type.",
+        "error": "Something went wrong. Please try again."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Upgrade"
         }
       }
-    }
+    },
+    "type": "Type"
   },
   "work_item_type_hierarchy": {
     "settings": {

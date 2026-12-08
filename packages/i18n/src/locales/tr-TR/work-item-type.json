@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Varsayılan iş öğesi türü silinemez",
           "cannot_delete_work_item_type_with_associated_work_items": "İlişkili iş öğeleri olan iş öğesi türü silinemez"
         }
+      },
+      "heading": "İş öğesi tipleri",
+      "page_description": "İş öğelerini görev, hata, iyileştirme veya yeni özellik olarak sınıflandırın. Arşivlenen tipler mevcut iş öğelerinde kalır ancak yeni iş öğeleri için seçilemez.",
+      "name_required": "Ad zorunludur",
+      "icon_and_color": "Simge ve renk",
+      "icon": "Simge",
+      "color": "Renk",
+      "cant_archive_default": "Varsayılan tip arşivlenemez. Önce başka bir tipi varsayılan olarak ayarlayın.",
+      "archived_section": "Arşivlenenler",
+      "archiving": "Arşivleniyor",
+      "empty": "Henüz iş öğesi tipi yok.",
+      "archive_confirmation": {
+        "title": "{name} arşivlensin mi?",
+        "description": "Mevcut iş öğeleri bu tipi korur ancak tip artık yeni iş öğeleri için seçilemez. İstediğiniz zaman geri yükleyebilirsiniz."
+      },
+      "toast": {
+        "archive_success": "{name} arşivlendi.",
+        "restore_success": "{name} geri yüklendi.",
+        "default_success": "{name} artık varsayılan tip.",
+        "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Yükselt"
         }
       }
-    }
+    },
+    "type": "Tip"
   },
   "work_item_type_hierarchy": {
     "settings": {

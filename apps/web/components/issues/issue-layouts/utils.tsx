@@ -57,6 +57,7 @@ import { DEFAULT_DISPLAY_PROPERTIES } from "@/store/issue/issue-details/sub_issu
 // constants
 import { ISSUE_GROUP_BY_OPTIONS } from "@plane/constants";
 // components
+import { WorkItemTypeIcon } from "@/components/work-item-types/type-icon";
 import {
   SpreadsheetAssigneeColumn,
   SpreadsheetAttachmentColumn,
@@ -153,6 +154,7 @@ export const getGroupByColumns = ({
     assignees: getAssigneeColumns,
     created_by: getCreatedByColumns,
     team_project: getTeamProjectColumns,
+    issue_type: getWorkItemTypeColumns,
   };
 
   // Get and return the columns for the specified group by option
@@ -237,6 +239,29 @@ const getModuleColumns = (): IGroupByColumn[] | undefined => {
     payload: {},
   });
   return modules;
+};
+
+const getWorkItemTypeColumns = ({ projectId }: TGetColumns): IGroupByColumn[] | undefined => {
+  const { getProjectWorkItemTypes } = store.workItemType;
+  const currentProjectId = projectId ?? store.router.projectId;
+  // types are project scoped; there is nothing to group by at workspace level
+  const types = currentProjectId ? getProjectWorkItemTypes(currentProjectId, true) : undefined;
+  if (!types) return;
+  const columns: IGroupByColumn[] = types.map((type) => ({
+    id: type.id,
+    name: type.name,
+    icon: <WorkItemTypeIcon type={type} size="sm" />,
+    payload: { type_id: type.id },
+    isDropDisabled: !type.is_active,
+  }));
+  columns.push({
+    id: "None",
+    name: "None",
+    icon: <WorkItemTypeIcon type={undefined} size="sm" className="opacity-40" />,
+    payload: {},
+    isDropDisabled: true,
+  });
+  return columns;
 };
 
 const getStateColumns = ({ projectId }: TGetColumns): IGroupByColumn[] | undefined => {

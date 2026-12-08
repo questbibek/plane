@@ -218,6 +218,8 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
         preloadedData = { ...preloadedData, label_ids: [groupValue] };
       } else if (groupByKey === "assignees" && groupValue != "None") {
         preloadedData = { ...preloadedData, assignee_ids: [groupValue] };
+      } else if (groupByKey === "issue_type") {
+        if (groupValue !== "None") preloadedData = { ...preloadedData, type_id: groupValue };
       } else if (groupByKey === "created_by") {
         preloadedData = { ...preloadedData };
       } else {
@@ -238,6 +240,8 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
         preloadedData = { ...preloadedData, label_ids: [subGroupValue] };
       } else if (subGroupByKey === "assignees" && subGroupValue != "None") {
         preloadedData = { ...preloadedData, assignee_ids: [subGroupValue] };
+      } else if (subGroupByKey === "issue_type") {
+        if (subGroupValue !== "None") preloadedData = { ...preloadedData, type_id: subGroupValue };
       } else if (subGroupByKey === "created_by") {
         preloadedData = { ...preloadedData };
       } else {

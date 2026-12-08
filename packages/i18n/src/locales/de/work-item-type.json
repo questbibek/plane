@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Der Standard-Arbeitselementtyp kann nicht gelöscht werden",
           "cannot_delete_work_item_type_with_associated_work_items": "Arbeitselementtyp mit zugeordneten Arbeitselementen kann nicht gelöscht werden"
         }
+      },
+      "heading": "Arbeitsaufgabentypen",
+      "page_description": "Arbeitsaufgaben als Aufgaben, Fehler, Verbesserungen oder neue Funktionen einordnen. Archivierte Typen bleiben an bestehenden Arbeitsaufgaben erhalten, können aber nicht für neue ausgewählt werden.",
+      "name_required": "Name ist erforderlich",
+      "icon_and_color": "Symbol und Farbe",
+      "icon": "Symbol",
+      "color": "Farbe",
+      "cant_archive_default": "Der Standardtyp kann nicht archiviert werden. Zuerst einen anderen Typ als Standard festlegen.",
+      "archived_section": "Archiviert",
+      "archiving": "Wird archiviert",
+      "empty": "Noch keine Arbeitsaufgabentypen.",
+      "archive_confirmation": {
+        "title": "{name} archivieren?",
+        "description": "Bestehende Arbeitsaufgaben behalten diesen Typ, er kann jedoch nicht mehr für neue Arbeitsaufgaben ausgewählt werden. Eine Wiederherstellung ist jederzeit möglich."
+      },
+      "toast": {
+        "archive_success": "{name} archiviert.",
+        "restore_success": "{name} wiederhergestellt.",
+        "default_success": "{name} ist jetzt der Standardtyp.",
+        "error": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Upgrade"
         }
       }
-    }
+    },
+    "type": "Typ"
   },
   "work_item_type_hierarchy": {
     "settings": {

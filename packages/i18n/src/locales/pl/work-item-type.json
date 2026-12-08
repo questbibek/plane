@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Nie można usunąć domyślnego typu elementu pracy",
           "cannot_delete_work_item_type_with_associated_work_items": "Nie można usunąć typu elementu pracy z powiązanymi elementami pracy"
         }
+      },
+      "heading": "Typy elementów pracy",
+      "page_description": "Klasyfikuj elementy pracy jako zadania, błędy, ulepszenia lub nowe funkcje. Zarchiwizowane typy pozostają przy istniejących elementach pracy, ale nie można ich wybrać dla nowych.",
+      "name_required": "Nazwa jest wymagana",
+      "icon_and_color": "Ikona i kolor",
+      "icon": "Ikona",
+      "color": "Kolor",
+      "cant_archive_default": "Nie można zarchiwizować domyślnego typu. Najpierw ustaw inny typ jako domyślny.",
+      "archived_section": "Zarchiwizowane",
+      "archiving": "Archiwizowanie",
+      "empty": "Brak typów elementów pracy.",
+      "archive_confirmation": {
+        "title": "Zarchiwizować {name}?",
+        "description": "Istniejące elementy pracy zachowają ten typ, ale nie będzie można go już wybrać dla nowych elementów pracy. Można go przywrócić w dowolnym momencie."
+      },
+      "toast": {
+        "archive_success": "Zarchiwizowano {name}.",
+        "restore_success": "Przywrócono {name}.",
+        "default_success": "{name} jest teraz typem domyślnym.",
+        "error": "Coś poszło nie tak. Spróbuj ponownie."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Aktualizuj"
         }
       }
-    }
+    },
+    "type": "Typ"
   },
   "work_item_type_hierarchy": {
     "settings": {

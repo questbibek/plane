@@ -35,6 +35,7 @@ from plane.db.models import (
 )
 from plane.db.models.state import StateGroup
 from plane.utils.exception_logger import log_exception
+from plane.utils.work_item_types import project_work_item_types, seed_default_work_item_types
 
 
 # ── Static maps ─────────────────────────────────────────────────────────────
@@ -130,6 +131,7 @@ class JiraImporter:
         self._member_by_key = {}  # lookup token -> User
         self._state_by_name = {}  # lower name -> State
         self._label_by_name = {}  # lower name -> Label
+        self._type_by_name = {}  # lower name -> IssueType id
         self._accountable_field = None
         self._next_state_sequence = 75000
 
@@ -169,6 +171,17 @@ class JiraImporter:
     def _seed_states(self):
         for state in State.objects.filter(project=self.project):
             self._state_by_name.setdefault(state.name.lower(), state)
+
+    def _seed_work_item_types(self):
+        seed_default_work_item_types(self.project)
+        for type_id, name in project_work_item_types(self.project.id).filter(is_active=True).values_list("id", "name"):
+            self._type_by_name.setdefault(name.strip().lower(), type_id)
+
+    def _resolve_type_id(self, issue_type_name):
+        """Jira "Issue Type" -> matching project work item type (None = project default)."""
+        if not issue_type_name:
+            return None
+        return self._type_by_name.get(issue_type_name.strip().lower())
 
     def _resolve_state(self, status_name):
         if not status_name:
@@ -245,6 +258,7 @@ class JiraImporter:
             description_html=acc.one(row, "Description") or "<p></p>",
             priority=self._resolve_priority(acc.one(row, "Priority"), acc.one(row, "Custom field (Priorities)")),
             state=self._resolve_state(acc.one(row, "Status")),
+            type_id=self._resolve_type_id(acc.one(row, "Issue Type")),
             project=self.project,
             workspace=self.workspace,
             created_by=created_by,
@@ -336,6 +350,7 @@ class JiraImporter:
         acc = _RowAccessor(header)
         self._build_members()
         self._seed_states()
+        self._seed_work_item_types()
         self._seed_accountable_field()
 
         rows = list(reader)

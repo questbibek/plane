@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "デフォルトの作業項目タイプは削除できません",
           "cannot_delete_work_item_type_with_associated_work_items": "関連する作業項目がある作業項目タイプは削除できません"
         }
+      },
+      "heading": "作業項目タイプ",
+      "page_description": "作業項目をタスク、バグ、改善、新機能に分類します。アーカイブしたタイプは既存の作業項目に残りますが、新しい作業項目には選択できません。",
+      "name_required": "名前は必須です",
+      "icon_and_color": "アイコンと色",
+      "icon": "アイコン",
+      "color": "色",
+      "cant_archive_default": "デフォルトのタイプはアーカイブできません。先に別のタイプをデフォルトに設定してください。",
+      "archived_section": "アーカイブ済み",
+      "archiving": "アーカイブ中",
+      "empty": "作業項目タイプはまだありません。",
+      "archive_confirmation": {
+        "title": "{name}をアーカイブしますか？",
+        "description": "既存の作業項目はこのタイプのままですが、新しい作業項目には選択できなくなります。いつでも復元できます。"
+      },
+      "toast": {
+        "archive_success": "{name}をアーカイブしました。",
+        "restore_success": "{name}を復元しました。",
+        "default_success": "{name}がデフォルトのタイプになりました。",
+        "error": "問題が発生しました。もう一度お試しください。"
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "アップグレード"
         }
       }
-    }
+    },
+    "type": "タイプ"
   },
   "work_item_type_hierarchy": {
     "settings": {

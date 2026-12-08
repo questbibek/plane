@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Výchozí typ pracovní položky nelze odstranit",
           "cannot_delete_work_item_type_with_associated_work_items": "Typ pracovní položky s přidruženými pracovními položkami nelze odstranit"
         }
+      },
+      "heading": "Typy pracovních položek",
+      "page_description": "Rozdělte pracovní položky na úkoly, chyby, vylepšení nebo nové funkce. Archivované typy zůstávají u stávajících pracovních položek, ale nelze je vybrat pro nové.",
+      "name_required": "Název je povinný",
+      "icon_and_color": "Ikona a barva",
+      "icon": "Ikona",
+      "color": "Barva",
+      "cant_archive_default": "Výchozí typ nelze archivovat. Nejprve nastavte jako výchozí jiný typ.",
+      "archived_section": "Archivované",
+      "archiving": "Archivace",
+      "empty": "Zatím nejsou žádné typy pracovních položek.",
+      "archive_confirmation": {
+        "title": "Archivovat {name}?",
+        "description": "Stávající pracovní položky si tento typ ponechají, ale pro nové pracovní položky jej již nelze vybrat. Kdykoli jej můžete obnovit."
+      },
+      "toast": {
+        "archive_success": "{name} byl archivován.",
+        "restore_success": "{name} byl obnoven.",
+        "default_success": "{name} je nyní výchozím typem.",
+        "error": "Něco se pokazilo. Zkuste to prosím znovu."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Upgradovat"
         }
       }
-    }
+    },
+    "type": "Typ"
   },
   "work_item_type_hierarchy": {
     "settings": {

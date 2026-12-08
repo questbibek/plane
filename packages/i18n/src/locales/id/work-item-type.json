@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Tidak dapat menghapus jenis item kerja default",
           "cannot_delete_work_item_type_with_associated_work_items": "Tidak dapat menghapus jenis item kerja yang memiliki item kerja terkait"
         }
+      },
+      "heading": "Tipe item kerja",
+      "page_description": "Kelompokkan item kerja sebagai tugas, bug, peningkatan, atau fitur baru. Tipe yang diarsipkan tetap ada pada item kerja yang sudah ada, tetapi tidak dapat dipilih untuk item kerja baru.",
+      "name_required": "Nama wajib diisi",
+      "icon_and_color": "Ikon dan warna",
+      "icon": "Ikon",
+      "color": "Warna",
+      "cant_archive_default": "Tipe default tidak dapat diarsipkan. Atur tipe lain sebagai default terlebih dahulu.",
+      "archived_section": "Diarsipkan",
+      "archiving": "Mengarsipkan",
+      "empty": "Belum ada tipe item kerja.",
+      "archive_confirmation": {
+        "title": "Arsipkan {name}?",
+        "description": "Item kerja yang sudah ada tetap memakai tipe ini, tetapi tipe ini tidak dapat lagi dipilih untuk item kerja baru. Anda dapat memulihkannya kapan saja."
+      },
+      "toast": {
+        "archive_success": "{name} diarsipkan.",
+        "restore_success": "{name} dipulihkan.",
+        "default_success": "{name} sekarang menjadi tipe default.",
+        "error": "Terjadi kesalahan. Silakan coba lagi."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Tingkatkan"
         }
       }
-    }
+    },
+    "type": "Tipe"
   },
   "work_item_type_hierarchy": {
     "settings": {

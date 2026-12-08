@@ -5,7 +5,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
-import { SlidersHorizontal, Upload } from "lucide-react";
+import { Shapes, SlidersHorizontal, Upload } from "lucide-react";
 import type { IconGlyph } from "@makeplane/propel/components/icon";
 import {
   CyclesOutline,
@@ -35,6 +35,7 @@ export const PROJECT_SETTINGS_ICONS: Record<TProjectSettingsTabs, IconGlyph | Re
   features_intake: IntakeOutline,
   states: StateOutline,
   labels: LabelsOutline,
+  work_item_types: Shapes,
   custom_fields: SlidersHorizontal,
   estimates: EstimateOutline,
   automations: TriggerOutline,

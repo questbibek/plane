@@ -100,7 +100,7 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
               </span>
             </>
           )}
-          <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} />
+          <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} issueOperations={issueOperations} />
         </div>
       </div>
       <IssueTitleInput

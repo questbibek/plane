@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Não é possível excluir o tipo de item de trabalho padrão",
           "cannot_delete_work_item_type_with_associated_work_items": "Não é possível excluir o tipo de item de trabalho com itens de trabalho associados"
         }
+      },
+      "heading": "Tipos de item de trabalho",
+      "page_description": "Classifique os itens de trabalho como tarefas, bugs, melhorias ou novas funcionalidades. Tipos arquivados permanecem nos itens de trabalho existentes, mas não podem ser escolhidos para novos.",
+      "name_required": "O nome é obrigatório",
+      "icon_and_color": "Ícone e cor",
+      "icon": "Ícone",
+      "color": "Cor",
+      "cant_archive_default": "O tipo padrão não pode ser arquivado. Defina outro tipo como padrão primeiro.",
+      "archived_section": "Arquivados",
+      "archiving": "Arquivando",
+      "empty": "Ainda não há tipos de item de trabalho.",
+      "archive_confirmation": {
+        "title": "Arquivar {name}?",
+        "description": "Os itens de trabalho existentes mantêm este tipo, mas ele não poderá mais ser escolhido para novos itens de trabalho. Você pode restaurá-lo a qualquer momento."
+      },
+      "toast": {
+        "archive_success": "{name} arquivado.",
+        "restore_success": "{name} restaurado.",
+        "default_success": "{name} agora é o tipo padrão.",
+        "error": "Algo deu errado. Tente novamente."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Fazer upgrade"
         }
       }
-    }
+    },
+    "type": "Tipo"
   },
   "work_item_type_hierarchy": {
     "settings": {

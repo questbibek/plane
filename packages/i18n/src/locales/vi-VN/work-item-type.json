@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Không thể xóa loại mục công việc mặc định",
           "cannot_delete_work_item_type_with_associated_work_items": "Không thể xóa loại mục công việc có mục công việc liên quan"
         }
+      },
+      "heading": "Loại mục công việc",
+      "page_description": "Phân loại mục công việc thành nhiệm vụ, lỗi, cải tiến hoặc tính năng mới. Các loại đã lưu trữ vẫn giữ trên các mục công việc hiện có nhưng không thể chọn cho mục mới.",
+      "name_required": "Tên là bắt buộc",
+      "icon_and_color": "Biểu tượng và màu",
+      "icon": "Biểu tượng",
+      "color": "Màu",
+      "cant_archive_default": "Không thể lưu trữ loại mặc định. Hãy đặt một loại khác làm mặc định trước.",
+      "archived_section": "Đã lưu trữ",
+      "archiving": "Đang lưu trữ",
+      "empty": "Chưa có loại mục công việc nào.",
+      "archive_confirmation": {
+        "title": "Lưu trữ {name}?",
+        "description": "Các mục công việc hiện có vẫn giữ loại này, nhưng không thể chọn loại này cho mục công việc mới nữa. Bạn có thể khôi phục bất cứ lúc nào."
+      },
+      "toast": {
+        "archive_success": "Đã lưu trữ {name}.",
+        "restore_success": "Đã khôi phục {name}.",
+        "default_success": "{name} hiện là loại mặc định.",
+        "error": "Đã xảy ra lỗi. Vui lòng thử lại."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Nâng cấp"
         }
       }
-    }
+    },
+    "type": "Loại"
   },
   "work_item_type_hierarchy": {
     "settings": {

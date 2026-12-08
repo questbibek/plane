@@ -290,6 +290,26 @@
           "cannot_delete_default_work_item_type": "Predvolený typ pracovnej položky nie je možné odstrániť",
           "cannot_delete_work_item_type_with_associated_work_items": "Typ pracovnej položky s priradenými pracovnými položkami nie je možné odstrániť"
         }
+      },
+      "heading": "Typy pracovných položiek",
+      "page_description": "Rozdeľte pracovné položky na úlohy, chyby, vylepšenia alebo nové funkcie. Archivované typy zostávajú pri existujúcich pracovných položkách, ale nedajú sa vybrať pre nové.",
+      "name_required": "Názov je povinný",
+      "icon_and_color": "Ikona a farba",
+      "icon": "Ikona",
+      "color": "Farba",
+      "cant_archive_default": "Predvolený typ nie je možné archivovať. Najprv nastavte ako predvolený iný typ.",
+      "archived_section": "Archivované",
+      "archiving": "Archivuje sa",
+      "empty": "Zatiaľ nie sú žiadne typy pracovných položiek.",
+      "archive_confirmation": {
+        "title": "Archivovať {name}?",
+        "description": "Existujúce pracovné položky si tento typ ponechajú, ale pre nové pracovné položky ho už nebude možné vybrať. Kedykoľvek ho môžete obnoviť."
+      },
+      "toast": {
+        "archive_success": "{name} bol archivovaný.",
+        "restore_success": "{name} bol obnovený.",
+        "default_success": "{name} je teraz predvoleným typom.",
+        "error": "Niečo sa pokazilo. Skúste to znova."
       }
     },
     "create": {
@@ -388,7 +408,8 @@
           "text": "Inovovať"
         }
       }
-    }
+    },
+    "type": "Typ"
   },
   "work_item_type_hierarchy": {
     "settings": {
