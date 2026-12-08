@@ -21,8 +21,12 @@ type Props = {
   selectedLayout: EIssueLayoutTypes | undefined;
 };
 
-export function LayoutSelection(props: Props) {
-  const { layouts, onChange, selectedLayout } = props;
+type TLayoutTabsProps = Props & {
+  showLabels: boolean;
+};
+
+function LayoutTabs(props: TLayoutTabsProps) {
+  const { layouts, onChange, selectedLayout, showLabels } = props;
   const { isMobile } = usePlatformOS();
   const { t } = useTranslation();
   const handleOnChange = (layoutKey: EIssueLayoutTypes | null) => {
@@ -36,19 +40,33 @@ export function LayoutSelection(props: Props) {
       <TabsList aria-label={t("common.layout")}>
         {ISSUE_LAYOUTS.map((layout) => {
           if (!layouts.includes(layout.key)) return null;
-          const label = t(layout.i18n_title);
+          const icon = <IssueLayoutIcon layout={layout.key} size={16} />;
+          const label = t(layout.i18n_label);
+          if (showLabels) return <Tab key={layout.key} value={layout.key} icon={icon} label={label} />;
           return (
             <Tooltip key={layout.key} label={label} disabled={isMobile}>
-              <Tab
-                value={layout.key}
-                icon={<IssueLayoutIcon layout={layout.key} size={16} />}
-                label=""
-                aria-label={label}
-              />
+              <Tab value={layout.key} icon={icon} label="" aria-label={label} />
             </Tooltip>
           );
         })}
       </TabsList>
     </Tabs>
+  );
+}
+
+/**
+ * Segmented layout switcher. Wide headers (the header's `@6xl` container breakpoint) show icon + text tabs;
+ * narrower ones fall back to icon-only tabs with tooltips so the rest of the toolbar keeps its room.
+ */
+export function LayoutSelection(props: Props) {
+  return (
+    <>
+      <div className="hidden @6xl:flex">
+        <LayoutTabs {...props} showLabels />
+      </div>
+      <div className="flex @6xl:hidden">
+        <LayoutTabs {...props} showLabels={false} />
+      </div>
+    </>
   );
 }

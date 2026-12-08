@@ -22,6 +22,9 @@ import { CreateUpdateIssueModal } from "@/components/issues/issue-modal/modal";
 // constants
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 import { CreateUpdateEpicModal } from "@/components/epic-modal";
+// local imports
+import { useCanEditBoardStates } from "../use-can-edit-board-states";
+import { KanbanStateColumnTitle } from "./state-column-title";
 
 interface IHeaderGroupByCard {
   sub_group_by: TIssueGroupByOptions | undefined;
@@ -41,6 +44,7 @@ interface IHeaderGroupByCard {
 export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHeaderGroupByCard) {
   const {
     sub_group_by,
+    group_by,
     column_id,
     icon,
     title,
@@ -62,6 +66,10 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
   const storeType = useIssueStoreType();
   // router
   const { workspaceSlug, projectId, moduleId, cycleId } = useParams();
+
+  // A board grouped by state can rename its columns (states) for users who may edit project states.
+  const canEditProjectStates = useCanEditBoardStates(group_by);
+  const canRenameState = canEditProjectStates && column_id !== "None";
 
   const renderExistingIssueModal = moduleId || cycleId;
   const ExistingIssuesListModalPayload = moduleId ? { module: moduleId.toString() } : { cycle: true };
@@ -135,9 +143,18 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
         </div>
 
         <div className="relative flex w-full flex-row items-baseline gap-1 overflow-hidden">
-          <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
-            {title}
-          </div>
+          {canRenameState && workspaceSlug && projectId ? (
+            <KanbanStateColumnTitle
+              workspaceSlug={workspaceSlug.toString()}
+              projectId={projectId.toString()}
+              stateId={column_id}
+              title={title}
+            />
+          ) : (
+            <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
+              {title}
+            </div>
+          )}
           <div className="flex-shrink-0 pl-2 text-body-xs-medium text-tertiary">{count || 0}</div>
         </div>
 

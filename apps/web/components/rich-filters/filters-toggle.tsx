@@ -6,8 +6,8 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { Icon } from "@makeplane/propel/components/icon";
-import { IconButton } from "@makeplane/propel/components/icon-button";
+import { Badge } from "@makeplane/propel/components/badge";
+import { Button as ButtonElement } from "@makeplane/propel/elements/button";
 import { FilterOutline, SelectedFilterOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
@@ -27,11 +27,13 @@ export const FiltersToggle = observer(function FiltersToggle<P extends TFilterPr
   // plane hooks
   const { t } = useTranslation();
   // derived values
-  const hasAnyConditions = (filter?.allConditionsForDisplay.length ?? 0) > 0;
+  const activeConditionsCount = filter?.allConditionsForDisplay.length ?? 0;
+  const hasAnyConditions = activeConditionsCount > 0;
   const isFilterRowVisible = filter?.isVisible ?? false;
   const hasUpdates = filter?.canUpdateView === true && filter?.hasChanges === true;
-  const showFilterRowChangesPill = hasUpdates || hasAnyConditions === true;
+  const showFilterRowChangesPill = hasUpdates || hasAnyConditions;
   const showAddFilterButton = !hasAnyConditions && !isFilterRowVisible && !hasUpdates;
+  const label = t("common.filters");
 
   const handleToggleFilter = () => {
     if (!filter) {
@@ -41,10 +43,6 @@ export const FiltersToggle = observer(function FiltersToggle<P extends TFilterPr
     filter.toggleVisibility();
   };
 
-  const iconClassName = cn({
-    "text-accent-primary [&_path]:fill-current": showFilterRowChangesPill,
-  });
-
   // Show the add filter button when there are no active conditions, the filter row is hidden, and no unsaved changes exist
   if (filter && showAddFilterButton) {
     return (
@@ -53,7 +51,7 @@ export const FiltersToggle = observer(function FiltersToggle<P extends TFilterPr
         buttonConfig={{
           variant: "secondary",
           size: "md",
-          label: null,
+          label,
         }}
         onFilterSelect={() => filter?.toggleVisibility(true)}
       />
@@ -63,13 +61,14 @@ export const FiltersToggle = observer(function FiltersToggle<P extends TFilterPr
   const FilterIcon = showFilterRowChangesPill ? SelectedFilterOutline : FilterOutline;
 
   return (
-    <IconButton
-      size="md"
+    <ButtonElement
       variant="secondary"
-      icon={<Icon icon={<FilterIcon className={iconClassName} />} />}
+      size="md"
+      stretch="auto"
       onClick={handleToggleFilter}
-      aria-label={t("common.filters")}
       aria-pressed={isFilterRowVisible}
+      // The badge is decorative; the count is part of the accessible name instead.
+      aria-label={hasAnyConditions ? `${label} (${activeConditionsCount})` : undefined}
       // Accent chrome while the filter row is open or any filter is applied (Propel has no tinted variant).
       render={(buttonProps) => (
         <button
@@ -81,6 +80,18 @@ export const FiltersToggle = observer(function FiltersToggle<P extends TFilterPr
           })}
         />
       )}
-    />
+    >
+      <FilterIcon
+        className={cn("size-4 shrink-0", {
+          "text-accent-primary [&_path]:fill-current": showFilterRowChangesPill,
+        })}
+      />
+      {label}
+      {hasAnyConditions && (
+        <span aria-hidden className="flex">
+          <Badge variant="brand" size="xs" label={String(activeConditionsCount)} />
+        </span>
+      )}
+    </ButtonElement>
   );
 });

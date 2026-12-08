@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# suara turun} other {# suara turun}}",
       "no_upvotes": "Belum ada suara naik",
       "no_downvotes": "Belum ada suara turun"
+    },
+    "board_columns": {
+      "add_column": "Tambah kolom",
+      "name_placeholder": "Nama kolom",
+      "state_group": "Grup status",
+      "rename": "Ganti nama kolom",
+      "name_exists": "Status dengan nama tersebut sudah ada.",
+      "create_error": "Kolom tidak dapat ditambahkan. Silakan coba lagi.",
+      "rename_error": "Nama kolom tidak dapat diubah. Silakan coba lagi."
     }
   },
   "sub_work_item": {

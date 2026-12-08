@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# vot negativ} few {# voturi negative} other {# de voturi negative}}",
       "no_upvotes": "Încă nu există voturi pozitive",
       "no_downvotes": "Încă nu există voturi negative"
+    },
+    "board_columns": {
+      "add_column": "Adăugați coloană",
+      "name_placeholder": "Numele coloanei",
+      "state_group": "Grup de stări",
+      "rename": "Redenumiți coloana",
+      "name_exists": "Există deja o stare cu acest nume.",
+      "create_error": "Coloana nu a putut fi adăugată. Vă rugăm să încercați din nou.",
+      "rename_error": "Coloana nu a putut fi redenumită. Vă rugăm să încercați din nou."
     }
   },
   "sub_work_item": {

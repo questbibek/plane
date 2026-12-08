@@ -6,6 +6,7 @@
 
 import type { MutableRefObject } from "react";
 import { observer } from "mobx-react";
+import { useParams } from "next/navigation";
 import type {
   GroupByColumnTypes,
   IGroupByColumn,
@@ -39,8 +40,10 @@ import {
   KANBAN_SWIMLANE_COLLAPSED_COLUMN_WIDTH,
   KanbanCollapsedColumnTrigger,
 } from "./collapsed-column-trigger";
+import { KanbanAddStateColumn } from "./add-state-column";
 import { HeaderGroupByCard } from "./headers/group-by-card";
 import { KanbanGroup } from "./kanban-group";
+import { useCanEditBoardStates } from "./use-can-edit-board-states";
 
 export interface IKanBan {
   issuesMap: IIssueMap;
@@ -112,6 +115,8 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
   const issueKanBanView = useKanbanView();
   // derived values
   const isDragDisabled = !issueKanBanView?.getCanUserDragDrop(group_by, sub_group_by);
+  const { workspaceSlug, projectId } = useParams();
+  const canEditBoardStates = useCanEditBoardStates(group_by);
 
   const { getIsWorkflowWorkItemCreationDisabled } = useWorkFlowFDragNDrop(group_by, sub_group_by);
 
@@ -152,6 +157,8 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
   const isGroupByCreatedBy = group_by === "created_by";
   const approximateCardHeight = getApproximateCardHeight(displayProperties);
   const isSubGroup = !!sub_group_id && sub_group_id !== "null";
+  // Only the flat board (no swimlanes) gets the trailing "Add column" control.
+  const showAddStateColumn = canEditBoardStates && !sub_group_by;
 
   return (
     <ContentWrapper className={cn("relative flex-row gap-4", sub_group_by ? "!py-0" : "!p-4")}>
@@ -274,6 +281,9 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
             </div>
           );
         })}
+      {showAddStateColumn && workspaceSlug && projectId && (
+        <KanbanAddStateColumn workspaceSlug={workspaceSlug.toString()} projectId={projectId.toString()} />
+      )}
     </ContentWrapper>
   );
 });

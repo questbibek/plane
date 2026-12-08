@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# phiếu chống} other {# phiếu chống}}",
       "no_upvotes": "Chưa có phiếu thuận nào",
       "no_downvotes": "Chưa có phiếu chống nào"
+    },
+    "board_columns": {
+      "add_column": "Thêm cột",
+      "name_placeholder": "Tên cột",
+      "state_group": "Nhóm trạng thái",
+      "rename": "Đổi tên cột",
+      "name_exists": "Đã có trạng thái với tên này.",
+      "create_error": "Không thể thêm cột. Vui lòng thử lại.",
+      "rename_error": "Không thể đổi tên cột. Vui lòng thử lại."
     }
   },
   "sub_work_item": {

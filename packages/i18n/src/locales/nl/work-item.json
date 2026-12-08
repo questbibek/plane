@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# negatieve stem} other {# negatieve stemmen}}",
       "no_upvotes": "Nog geen positieve stemmen",
       "no_downvotes": "Nog geen negatieve stemmen"
+    },
+    "board_columns": {
+      "add_column": "Kolom toevoegen",
+      "name_placeholder": "Kolomnaam",
+      "state_group": "Statusgroep",
+      "rename": "Kolom hernoemen",
+      "name_exists": "Er bestaat al een status met die naam.",
+      "create_error": "De kolom kon niet worden toegevoegd. Probeer het opnieuw.",
+      "rename_error": "De kolom kon niet worden hernoemd. Probeer het opnieuw."
     }
   },
   "sub_work_item": {

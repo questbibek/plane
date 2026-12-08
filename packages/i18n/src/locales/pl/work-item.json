@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# głos przeciw} few {# głosy przeciw} many {# głosów przeciw} other {# głosu przeciw}}",
       "no_upvotes": "Brak głosów za",
       "no_downvotes": "Brak głosów przeciw"
+    },
+    "board_columns": {
+      "add_column": "Dodaj kolumnę",
+      "name_placeholder": "Nazwa kolumny",
+      "state_group": "Grupa stanu",
+      "rename": "Zmień nazwę kolumny",
+      "name_exists": "Stan o tej nazwie już istnieje.",
+      "create_error": "Nie udało się dodać kolumny. Prosimy spróbować ponownie.",
+      "rename_error": "Nie udało się zmienić nazwy kolumny. Prosimy spróbować ponownie."
     }
   },
   "sub_work_item": {

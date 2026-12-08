@@ -285,6 +285,15 @@
       "downvotes_count": "{count, plural, one {# 張反對票} other {# 張反對票}}",
       "no_upvotes": "尚無贊成票",
       "no_downvotes": "尚無反對票"
+    },
+    "board_columns": {
+      "add_column": "新增欄",
+      "name_placeholder": "欄名稱",
+      "state_group": "狀態群組",
+      "rename": "重新命名欄",
+      "name_exists": "已存在同名狀態。",
+      "create_error": "無法新增欄，請再試一次。",
+      "rename_error": "無法重新命名欄，請再試一次。"
     }
   },
   "sub_work_item": {
