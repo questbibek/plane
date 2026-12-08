@@ -42,7 +42,7 @@ def _audit_fields():
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("db", "0126_merge_20261123_1719"),
+        ("db", "0127_default_frontend_backend_labels"),
     ]
 
     operations = [

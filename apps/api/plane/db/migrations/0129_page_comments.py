@@ -9,7 +9,7 @@ import uuid
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('db', '0126_merge_20261123_1719'),
+        ('db', '0128_page_shares'),
     ]
 
     operations = [
