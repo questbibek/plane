@@ -10,6 +10,7 @@ import type { EPageStoreType } from "@/hooks/store";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
 // local imports
+import { PageCommentsControl } from "../comments/header-control";
 import { PageOptionsDropdown } from "../editor/toolbar";
 import { PageArchivedBadge } from "./archived-badge";
 import { PageCopyLinkControl } from "./copy-link-control";
@@ -30,6 +31,7 @@ export const PageHeaderActions = observer(function PageHeaderActions(props: Prop
       <PageArchivedBadge page={page} />
       <PageOfflineBadge page={page} />
       <PageLockControl page={page} />
+      <PageCommentsControl page={page} />
       <PageCopyLinkControl page={page} />
       <PageFavoriteControl page={page} />
       <PageOptionsDropdown page={page} storeType={storeType} />

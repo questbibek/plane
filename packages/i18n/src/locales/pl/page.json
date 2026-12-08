@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "Osiągnięto limit treści, a synchronizacja na żywo jest wyłączona. Utwórz nową stronę lub użyj zagnieżdżonych stron, aby kontynuować synchronizację."
+  },
+  "page_comments": {
+    "title": "Komentarze",
+    "toggle_tooltip": "Pokaż komentarze",
+    "toggle_aria_label": "Komentarze, otwarte: {count}",
+    "open_count": "Otwarte: {count}",
+    "placeholder": "Dodaj komentarz",
+    "reply_placeholder": "Napisz odpowiedź",
+    "submit": "Skomentuj",
+    "reply": "Odpowiedz",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "edit": "Edytuj komentarz",
+    "delete": "Usuń komentarz",
+    "resolve": "Rozwiąż",
+    "reopen": "Otwórz ponownie",
+    "edited": "(edytowano)",
+    "resolved_by": "Rozwiązane przez: {name}",
+    "resolved_section": "Rozwiązane ({count})",
+    "empty_state": {
+      "title": "Brak otwartych komentarzy",
+      "description": "Dodaj komentarz poniżej lub zaznacz tekst na stronie, aby go skomentować."
+    },
+    "toasts": {
+      "error": {
+        "title": "Błąd",
+        "message": "Coś poszło nie tak. Spróbuj ponownie."
+      }
+    }
   }
 }

@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing."
+  },
+  "page_comments": {
+    "title": "Comments",
+    "toggle_tooltip": "Show comments",
+    "toggle_aria_label": "Comments, {count} open",
+    "open_count": "{count} open",
+    "placeholder": "Add a comment",
+    "reply_placeholder": "Write a reply",
+    "submit": "Comment",
+    "reply": "Reply",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit comment",
+    "delete": "Delete comment",
+    "resolve": "Resolve",
+    "reopen": "Reopen",
+    "edited": "(edited)",
+    "resolved_by": "Resolved by {name}",
+    "resolved_section": "Resolved ({count})",
+    "empty_state": {
+      "title": "No open comments",
+      "description": "Add a comment below, or select text on the page to comment on it."
+    },
+    "toasts": {
+      "error": {
+        "title": "Error",
+        "message": "Something went wrong. Please try again."
+      }
+    }
   }
 }

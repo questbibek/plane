@@ -15,6 +15,7 @@ from django.db import models
 from plane.utils.html_processor import strip_tags
 
 from .base import BaseModel
+from .project import ProjectBaseModel
 
 
 def get_view_props():
@@ -248,3 +249,57 @@ class PageVersion(BaseModel):
             else strip_tags(self.description_html)
         )
         super(PageVersion, self).save(*args, **kwargs)
+
+
+class PageComment(ProjectBaseModel):
+    """A comment on a page. Root comments (parent is null) start a thread; replies point at the root.
+
+    A thread may be anchored to a range of the page: `anchor_id` is the id carried by the comment
+    mark in the collaborative document and `anchor_text` is a snapshot of the text it covered.
+    Resolution lives on the thread root.
+    """
+
+    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name="page_comments")
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="replies",
+    )
+    comment_html = models.TextField(blank=True, default="<p></p>")
+    comment_json = models.JSONField(blank=True, default=dict)
+    comment_stripped = models.TextField(blank=True, default="")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="page_comments",
+        null=True,
+    )
+    edited_at = models.DateTimeField(null=True, blank=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+    resolved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="resolved_page_comments",
+        null=True,
+        blank=True,
+    )
+    anchor_id = models.CharField(max_length=64, null=True, blank=True)
+    anchor_text = models.TextField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Page Comment"
+        verbose_name_plural = "Page Comments"
+        db_table = "page_comments"
+        ordering = ("created_at",)
+        indexes = [
+            models.Index(fields=["page", "parent"], name="page_comment_page_parent_idx"),
+        ]
+
+    def __str__(self):
+        return f"{self.page_id} <{self.id}>"
+
+    def save(self, *args, **kwargs):
+        self.comment_stripped = strip_tags(self.comment_html) if self.comment_html else ""
+        super(PageComment, self).save(*args, **kwargs)

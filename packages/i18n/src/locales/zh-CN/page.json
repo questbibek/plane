@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "已达到内容上限，实时同步已关闭。请创建新页面或使用嵌套页面以继续同步。"
+  },
+  "page_comments": {
+    "title": "评论",
+    "toggle_tooltip": "显示评论",
+    "toggle_aria_label": "评论，未解决：{count}",
+    "open_count": "未解决：{count}",
+    "placeholder": "添加评论",
+    "reply_placeholder": "撰写回复",
+    "submit": "评论",
+    "reply": "回复",
+    "save": "保存",
+    "cancel": "取消",
+    "edit": "编辑评论",
+    "delete": "删除评论",
+    "resolve": "解决",
+    "reopen": "重新打开",
+    "edited": "（已编辑）",
+    "resolved_by": "由 {name} 解决",
+    "resolved_section": "已解决（{count}）",
+    "empty_state": {
+      "title": "没有未解决的评论",
+      "description": "在下方添加评论，或在页面中选中文本进行评论。"
+    },
+    "toasts": {
+      "error": {
+        "title": "错误",
+        "message": "出现问题，请重试。"
+      }
+    }
   }
 }

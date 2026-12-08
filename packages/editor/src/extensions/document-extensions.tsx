@@ -8,6 +8,7 @@ import type { HocuspocusProvider } from "@hocuspocus/provider";
 import type { AnyExtension } from "@tiptap/core";
 import { Mic } from "lucide-react";
 import { SlashCommands } from "@/extensions";
+import { CommentMarkExtension } from "@/extensions/comment-mark/extension";
 import { VoiceNoteExtension } from "@/extensions/voice-note";
 // types
 import type { IEditorProps, TExtensions, TUserDetails } from "@/types";
@@ -52,6 +53,10 @@ const extensionRegistry: TDocumentEditorAdditionalExtensionsRegistry[] = [
   {
     isEnabled: () => true,
     getExtension: ({ fileHandler, userDetails }) => VoiceNoteExtension({ fileHandler, userName: userDetails.name }),
+  },
+  {
+    isEnabled: () => true,
+    getExtension: () => CommentMarkExtension,
   },
 ];
 

@@ -29,6 +29,9 @@ from plane.app.permissions import allow_permission, ROLE
 # Module imports
 from ..base import BaseAPIView, BaseViewSet
 
+# Notification entities listed in the inbox: work items, and pages (page and page comment mentions)
+NOTIFICATION_ENTITY_NAMES = ["issue", "page"]
+
 
 class NotificationViewSet(BaseViewSet, BasePaginator):
     model = Notification
@@ -63,7 +66,7 @@ class NotificationViewSet(BaseViewSet, BasePaginator):
 
         notifications = (
             Notification.objects.filter(workspace__slug=slug, receiver_id=request.user.id)
-            .filter(entity_name="issue")
+            .filter(entity_name__in=NOTIFICATION_ENTITY_NAMES)
             .annotate(is_inbox_issue=Exists(intake_issue))
             .annotate(is_intake_issue=Exists(intake_issue))
             .annotate(
@@ -133,6 +136,11 @@ class NotificationViewSet(BaseViewSet, BasePaginator):
                     "pk", flat=True
                 )
                 q_filters |= Q(entity_identifier__in=issue_ids)
+
+        # The type filters describe the user's relation to an issue; page notifications are
+        # mentions only, so they stay visible alongside whichever issue types are selected.
+        if q_filters:
+            q_filters |= Q(entity_name="page")
 
         # Apply the combined Q object filters
         notifications = notifications.filter(q_filters)

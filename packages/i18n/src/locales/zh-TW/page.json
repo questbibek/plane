@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "已達到內容上限，即時同步已關閉。請建立新頁面或使用巢狀頁面以繼續同步。"
+  },
+  "page_comments": {
+    "title": "留言",
+    "toggle_tooltip": "顯示留言",
+    "toggle_aria_label": "留言，未解決：{count}",
+    "open_count": "未解決：{count}",
+    "placeholder": "新增留言",
+    "reply_placeholder": "撰寫回覆",
+    "submit": "留言",
+    "reply": "回覆",
+    "save": "儲存",
+    "cancel": "取消",
+    "edit": "編輯留言",
+    "delete": "刪除留言",
+    "resolve": "解決",
+    "reopen": "重新開啟",
+    "edited": "（已編輯）",
+    "resolved_by": "由 {name} 解決",
+    "resolved_section": "已解決（{count}）",
+    "empty_state": {
+      "title": "沒有未解決的留言",
+      "description": "在下方新增留言，或在頁面中選取文字進行留言。"
+    },
+    "toasts": {
+      "error": {
+        "title": "錯誤",
+        "message": "發生問題，請重試。"
+      }
+    }
   }
 }

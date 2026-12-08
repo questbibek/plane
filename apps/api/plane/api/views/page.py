@@ -193,7 +193,12 @@ class PageListCreateAPIEndpoint(ProjectPageQuerysetMixin, BaseAPIView):
             created_by_id=page.created_by_id,
             updated_by_id=page.updated_by_id,
         )
-        page_transaction.delay(new_description_html=description_html, old_description_html=None, page_id=page.id)
+        page_transaction.delay(
+            new_description_html=description_html,
+            old_description_html=None,
+            page_id=page.id,
+            actor_id=request.user.id,
+        )
         return Response(PageAPISerializer(page).data, status=status.HTTP_201_CREATED)
 
 
@@ -245,6 +250,7 @@ class PageDetailAPIEndpoint(ProjectPageQuerysetMixin, BaseAPIView):
                 new_description_html=page.description_html,
                 old_description_html=old_description_html,
                 page_id=page.id,
+                actor_id=request.user.id,
             )
             track_page_version.delay(
                 page_id=page.id,

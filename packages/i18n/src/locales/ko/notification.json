@@ -62,6 +62,11 @@
         "select_time": "시간 선택",
         "no_available_time": "이 날짜에 사용 가능한 시간이 없습니다"
       }
+    },
+    "page": {
+      "mentioned": "님이 페이지에서 회원님을 멘션했습니다",
+      "comment_mentioned": "님이 페이지 댓글에서 회원님을 멘션했습니다",
+      "untitled": "제목 없는 페이지"
     }
   }
 }

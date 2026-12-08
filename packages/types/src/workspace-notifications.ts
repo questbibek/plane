@@ -27,8 +27,24 @@ export type TNotificationIssueLite = {
   state_group: string | undefined;
 };
 
+export type TNotificationPageLite = {
+  id: string;
+  name: string;
+  project_id: string;
+};
+
+export type TNotificationPageCommentLite = {
+  id: string;
+  thread_id: string;
+  comment_stripped: string;
+};
+
 export type TNotificationData = {
   issue: TNotificationIssueLite | undefined;
+  /** set on page notifications (entity_name === "page") */
+  page?: TNotificationPageLite;
+  /** set on page comment mention notifications */
+  page_comment?: TNotificationPageCommentLite;
   issue_activity: {
     id: string | undefined;
     actor: string | undefined;

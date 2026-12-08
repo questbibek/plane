@@ -14,6 +14,7 @@ import type { TDocumentPayload, TPage, TPageVersion, TWebhookConnectionQueryPara
 import { usePageFallback } from "@/hooks/use-page-fallback";
 import type { PageUpdateHandler, TCustomEventHandlers } from "@/hooks/use-realtime-page-events";
 import { usePagesPaneExtensions, useExtendedEditorProps } from "@/hooks/pages";
+import { usePageCommentsSync } from "@/hooks/pages/use-page-comments-sync";
 import type { EPageStoreType } from "@/hooks/store";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
@@ -108,6 +109,9 @@ export const PageRoot = observer(function PageRoot(props: TPageRootProps) {
     page,
     editorRef,
   });
+
+  // page comments: threads, inline highlights and panel routing
+  usePageCommentsSync({ page, workspaceSlug, projectId });
 
   // Type-safe error handler for content too large errors
   const errorHandler: PageUpdateHandler<"error"> = (params) => {

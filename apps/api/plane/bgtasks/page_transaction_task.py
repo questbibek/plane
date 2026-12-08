@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 
 # App imports
 from celery import shared_task
+from plane.bgtasks.page_notification_task import notify_page_description_mentions
 from plane.db.models import Page, PageLog
 from plane.utils.exception_logger import log_exception
 
@@ -82,10 +83,12 @@ def get_entity_details(component: str, mention: dict):
 
 
 @shared_task
-def page_transaction(new_description_html, old_description_html, page_id):
+def page_transaction(new_description_html, old_description_html, page_id, actor_id=None):
     """
     Tracks changes in page content (mentions, embeds, etc.)
     and logs them in PageLog for audit and reference.
+
+    When actor_id is given, users newly @mentioned by this change are notified.
     """
     try:
         page = Page.objects.get(pk=page_id)
@@ -134,6 +137,9 @@ def page_transaction(new_description_html, old_description_html, page_id):
 
         if deleted_transaction_ids:
             PageLog.objects.filter(transaction__in=deleted_transaction_ids).delete()
+
+        if actor_id:
+            notify_page_description_mentions(page_id, new_description_html, old_description_html, actor_id)
 
     except Page.DoesNotExist:
         return

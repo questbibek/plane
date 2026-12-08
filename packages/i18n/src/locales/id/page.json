@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "Batas konten tercapai dan sinkronisasi langsung nonaktif. Buat halaman baru atau gunakan halaman bertingkat untuk melanjutkan sinkronisasi."
+  },
+  "page_comments": {
+    "title": "Komentar",
+    "toggle_tooltip": "Tampilkan komentar",
+    "toggle_aria_label": "Komentar, terbuka: {count}",
+    "open_count": "Terbuka: {count}",
+    "placeholder": "Tambahkan komentar",
+    "reply_placeholder": "Tulis balasan",
+    "submit": "Kirim komentar",
+    "reply": "Balas",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "edit": "Edit komentar",
+    "delete": "Hapus komentar",
+    "resolve": "Selesaikan",
+    "reopen": "Buka kembali",
+    "edited": "(diedit)",
+    "resolved_by": "Diselesaikan oleh {name}",
+    "resolved_section": "Diselesaikan ({count})",
+    "empty_state": {
+      "title": "Tidak ada komentar terbuka",
+      "description": "Tambahkan komentar di bawah, atau pilih teks di halaman untuk mengomentarinya."
+    },
+    "toasts": {
+      "error": {
+        "title": "Kesalahan",
+        "message": "Terjadi kesalahan. Silakan coba lagi."
+      }
+    }
   }
 }

@@ -7,3 +7,4 @@
 export * from "./project-page-version.service";
 export * from "./project-page.service";
 export * from "./project-page-folder.service";
+export * from "./project-page-comment.service";

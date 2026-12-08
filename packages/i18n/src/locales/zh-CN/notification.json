@@ -62,6 +62,11 @@
         "select_time": "选择时间",
         "no_available_time": "此日期没有可用时间"
       }
+    },
+    "page": {
+      "mentioned": "在页面中提到了您",
+      "comment_mentioned": "在页面评论中提到了您",
+      "untitled": "无标题页面"
     }
   }
 }

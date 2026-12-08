@@ -124,5 +124,34 @@
   },
   "page_content_limit_banner": {
     "message": "Limita de conținut a fost atinsă, iar sincronizarea live este dezactivată. Creează o pagină nouă sau folosește pagini imbricate pentru a continua sincronizarea."
+  },
+  "page_comments": {
+    "title": "Comentarii",
+    "toggle_tooltip": "Afișează comentariile",
+    "toggle_aria_label": "Comentarii, deschise: {count}",
+    "open_count": "Deschise: {count}",
+    "placeholder": "Adăugați un comentariu",
+    "reply_placeholder": "Scrieți un răspuns",
+    "submit": "Comentează",
+    "reply": "Răspunde",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "edit": "Editează comentariul",
+    "delete": "Șterge comentariul",
+    "resolve": "Rezolvă",
+    "reopen": "Redeschide",
+    "edited": "(editat)",
+    "resolved_by": "Rezolvat de {name}",
+    "resolved_section": "Rezolvate ({count})",
+    "empty_state": {
+      "title": "Niciun comentariu deschis",
+      "description": "Adăugați un comentariu mai jos sau selectați text din pagină pentru a-l comenta."
+    },
+    "toasts": {
+      "error": {
+        "title": "Eroare",
+        "message": "Ceva nu a funcționat. Vă rugăm să încercați din nou."
+      }
+    }
   }
 }

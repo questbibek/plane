@@ -62,6 +62,11 @@
         "select_time": "Selecteer tijd",
         "no_available_time": "Geen beschikbare tijd voor deze datum"
       }
+    },
+    "page": {
+      "mentioned": "heeft u genoemd op een pagina",
+      "comment_mentioned": "heeft u genoemd in een opmerking bij een pagina",
+      "untitled": "Naamloze pagina"
     }
   }
 }

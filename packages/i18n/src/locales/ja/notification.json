@@ -62,6 +62,11 @@
         "select_time": "時間を選択",
         "no_available_time": "この日付に選択できる時間はありません"
       }
+    },
+    "page": {
+      "mentioned": "がページであなたをメンションしました",
+      "comment_mentioned": "がページのコメントであなたをメンションしました",
+      "untitled": "無題のページ"
     }
   }
 }
