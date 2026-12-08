@@ -25,7 +25,11 @@ type Props = {
 };
 
 const MEMBERS_FILTERS = new Set(["created_by"]);
-const DATE_FILTERS = new Set(["created_at"]);
+const DATE_FILTERS = new Set(["created_at", "updated_at"]);
+const FILTER_LABELS: Partial<Record<keyof TPageFilterProps, string>> = {
+  created_at: "Created",
+  updated_at: "Last modified",
+};
 const TAG_FILTERS = new Set(["tags"]);
 
 /**
@@ -52,7 +56,7 @@ export function PageAppliedFiltersList(props: Props) {
         if (!value) return;
         if (Array.isArray(value) && value.length === 0) return;
 
-        const filterLabel = replaceUnderscoreIfSnakeCase(filterKey);
+        const filterLabel = FILTER_LABELS[filterKey] ?? replaceUnderscoreIfSnakeCase(filterKey);
 
         return (
           <div key={filterKey} className={FILTER_GROUP_CLASSNAME}>

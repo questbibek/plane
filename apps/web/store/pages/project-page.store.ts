@@ -69,6 +69,7 @@ export interface IProjectPageStore {
   // folder helpers
   getProjectFolders: (projectId: string) => TPageFolder[];
   getChildFolders: (projectId: string, parentId: string | null) => TPageFolder[];
+  getFolderSubtreeIds: (projectId: string, folderId: string) => Set<string>;
   getFolderPath: (folderId: string | null) => TPageFolder[];
   setLayout: (layout: TPageListLayout) => void;
   // folder actions
@@ -428,6 +429,23 @@ export class ProjectPageStore implements IProjectPageStore {
       .filter((folder) => (folder.parent ?? null) === parentId)
       .sort((a, b) => a.name.localeCompare(b.name))
   );
+
+  /**
+   * @description get the ids of a folder and every folder nested under it (used to scope search and filters)
+   */
+  getFolderSubtreeIds = computedFn((projectId: string, folderId: string) => {
+    const ids = new Set<string>([folderId]);
+    const queue = [folderId];
+    while (queue.length) {
+      const parentId = queue.shift() ?? null;
+      for (const child of this.getChildFolders(projectId, parentId)) {
+        if (ids.has(child.id)) continue;
+        ids.add(child.id);
+        queue.push(child.id);
+      }
+    }
+    return ids;
+  });
 
   /**
    * @description get the folder chain from the root down to the given folder

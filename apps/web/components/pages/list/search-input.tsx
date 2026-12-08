@@ -23,7 +23,9 @@ export function PageSearchInput(props: Props) {
       aria-label={t("search")}
       clearLabel={t("common.clear")}
       size="md"
-      placeholder="Search pages"
+      placeholder="Search pages and folders"
+      // always open: a collapsed icon was easy to miss on the pages screen
+      expanded
       value={searchQuery}
       onValueChange={(value) => updateSearchQuery(value)}
     />

@@ -75,7 +75,8 @@ export const PageFolderToolbar = observer(function PageFolderToolbar(props: Prop
   return (
     <div className="flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-subtle px-page-x py-1.5">
       <nav className="flex min-w-0 items-center gap-0.5 text-13" aria-label="Folder path">
-        {showFolders &&
+        {/* the path stays visible while searching inside a folder so the search scope is clear */}
+        {(showFolders || !!currentFolderId) &&
           segments.map((folder, index) => (
             <Fragment key={folder?.id ?? "root"}>
               {index > 0 && <ChevronRight className="size-3.5 shrink-0 text-placeholder" />}

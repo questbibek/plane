@@ -69,6 +69,7 @@ export type TPageFiltersSortBy = "asc" | "desc";
 export type TPageFilterProps = {
   created_at?: string[] | null;
   created_by?: string[] | null;
+  updated_at?: string[] | null;
   favorites?: boolean;
   labels?: string[] | null;
   tags?: string[] | null;

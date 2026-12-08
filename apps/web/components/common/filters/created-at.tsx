@@ -13,14 +13,16 @@ import { DateFilterSubmenu, isCustomDateFilterValue } from "./date-filter-submen
 type Props = {
   appliedFilters: string[] | null;
   handleUpdate: (val: string | string[]) => void;
+  /** defaults to "Created date"; lets the same date picker drive other date fields (e.g. last modified) */
+  label?: string;
 };
 
 export const FilterCreatedDate = observer(function FilterCreatedDate(props: Props) {
-  const { appliedFilters, handleUpdate } = props;
+  const { appliedFilters, handleUpdate, label = "Created date" } = props;
 
   return (
     <DateFilterSubmenu
-      label="Created date"
+      label={label}
       options={DATE_BEFORE_FILTER_OPTIONS}
       appliedFilters={appliedFilters}
       onToggleOption={handleUpdate}

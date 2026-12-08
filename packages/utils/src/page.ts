@@ -80,6 +80,12 @@ export const shouldFilterPage = (page: TPage, filters: TPageFilterProps | undefi
         fallsInFilters = fallsInFilters && !!createdDate && satisfiesDateFilter(createdDate, dateFilter);
       });
     }
+    if (filterKey === "updated_at" && filters?.updated_at && filters.updated_at.length > 0) {
+      const updatedDate = getDate(page.updated_at);
+      filters.updated_at.forEach((dateFilter) => {
+        fallsInFilters = fallsInFilters && !!updatedDate && satisfiesDateFilter(updatedDate, dateFilter);
+      });
+    }
   });
   if (filters?.favorites && !page.is_favorite) fallsInFilters = false;
   // a page must carry every selected tag (case-insensitive)

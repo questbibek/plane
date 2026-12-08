@@ -54,7 +54,9 @@ export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRo
     getChildFolders,
     getCurrentProjectFilteredPageIdsByTab,
     getFolderPath,
+    getFolderSubtreeIds,
     getPageById,
+    getProjectFolders,
     layout,
   } = usePageStore(storeType);
   // derived values
@@ -74,9 +76,25 @@ export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRo
     const path = getFolderPath(getPageFolderId(pageId));
     return path.length ? path.map((folder) => folder.name).join(" / ") : undefined;
   };
-  const visibleFolders = isFlat ? [] : getChildFolders(projectIdStr, currentFolderId);
-  const visiblePageIds = (filteredPageIds ?? []).filter(
-    (pageId) => isFlat || getPageFolderId(pageId) === currentFolderId
+  // inside a folder, search and filters are scoped to that folder and everything nested under it
+  const scopeFolderIds = isFlat && currentFolderId ? getFolderSubtreeIds(projectIdStr, currentFolderId) : null;
+  const isInScope = (folderId: string | null) => !scopeFolderIds || (!!folderId && scopeFolderIds.has(folderId));
+  const searchQuery = filters.searchQuery.trim().toLowerCase();
+  // searching also matches folder names (not on the archive tab, which never shows folders)
+  const matchingFolders =
+    searchQuery && pageType !== "archived"
+      ? getProjectFolders(projectIdStr)
+          .filter(
+            (folder) =>
+              folder.id !== currentFolderId &&
+              isInScope(folder.id) &&
+              folder.name.toLowerCase().includes(searchQuery)
+          )
+          .toSorted((a, b) => a.name.localeCompare(b.name))
+      : [];
+  const visibleFolders = isFlat ? matchingFolders : getChildFolders(projectIdStr, currentFolderId);
+  const visiblePageIds = (filteredPageIds ?? []).filter((pageId) =>
+    isFlat ? isInScope(getPageFolderId(pageId)) : getPageFolderId(pageId) === currentFolderId
   );
   const movingPage = movingPageId ? getPageById(movingPageId) : undefined;
 
@@ -119,7 +137,11 @@ export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRo
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center text-tertiary">
           <FolderOpen className="size-10" strokeWidth={1.25} />
           <p className="text-13">
-            {isFlat ? "No pages match." : currentFolderId ? "This folder is empty." : "No pages here yet."}
+            {isFlat
+              ? currentFolderId
+                ? "No pages or folders in this folder match."
+                : "No pages or folders match."
+              : currentFolderId ? "This folder is empty." : "No pages here yet."}
           </p>
           {canCurrentUserCreatePage && !isFlat && (
             <div className="flex items-center gap-2">

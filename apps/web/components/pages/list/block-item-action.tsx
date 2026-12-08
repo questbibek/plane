@@ -7,13 +7,13 @@
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { FolderInput } from "lucide-react";
-import { GlobeOutline, InfoOutline, LockOutline } from "@makeplane/propel/icons";
+import { GlobeOutline, LockOutline } from "@makeplane/propel/icons";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { FavoriteStar } from "@plane/blocks/common";
-import { renderFormattedDate, getFileURL } from "@plane/utils";
+import { renderFormattedDate, renderFormattedTime, getFileURL } from "@plane/utils";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { usePageOperations } from "@/hooks/use-page-operations";
@@ -55,8 +55,20 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
     page,
   });
   // derived values
-  const { access, created_at, is_favorite, owned_by, canCurrentUserFavoritePage, canCurrentUserEditPage } = page;
+  const {
+    access,
+    created_at,
+    updated_at,
+    updated_by,
+    is_favorite,
+    owned_by,
+    canCurrentUserFavoritePage,
+    canCurrentUserEditPage,
+  } = page;
   const ownerDetails = owned_by ? getUserDetails(owned_by) : undefined;
+  const updatedByDetails = updated_by ? getUserDetails(updated_by) : undefined;
+  const formatDateTime = (date: string | Date | undefined | null) =>
+    date ? `${renderFormattedDate(date)} ${renderFormattedTime(date, "12-hour")}` : "";
 
   return (
     <>
@@ -79,12 +91,22 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
           />
         </Tooltip>
       </div>
-      {/* page info */}
-      <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
-        <Tooltip label={`Created on ${renderFormattedDate(created_at)}`} layout="stacked">
-          <Icon icon={InfoOutline} />
-        </Tooltip>
-      </div>
+      {/* created at / last modified columns (fixed width so they line up row to row) */}
+      <Tooltip label={`Created ${formatDateTime(created_at)} by ${ownerDetails?.display_name ?? ""}`} layout="stacked">
+        <span className="hidden w-36 shrink-0 cursor-default truncate text-caption-sm-regular text-tertiary md:block">
+          <span className="text-placeholder">Created </span>
+          {created_at ? renderFormattedDate(created_at) : "--"}
+        </span>
+      </Tooltip>
+      <Tooltip
+        label={`Last modified ${formatDateTime(updated_at)}${updatedByDetails ? ` by ${updatedByDetails.display_name}` : ""}`}
+        layout="stacked"
+      >
+        <span className="hidden w-36 shrink-0 cursor-default truncate text-caption-sm-regular text-tertiary md:block">
+          <span className="text-placeholder">Modified </span>
+          {updated_at ? renderFormattedDate(updated_at) : "--"}
+        </span>
+      </Tooltip>
 
       {/* favorite/unfavorite */}
       {canCurrentUserFavoritePage && (

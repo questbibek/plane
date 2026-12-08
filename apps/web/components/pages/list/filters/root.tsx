@@ -68,6 +68,13 @@ export const PageFiltersSelection = observer(function PageFiltersSelection(props
         handleUpdate={(val) => handleFilters("created_at", val)}
       />
 
+      {/* last modified date */}
+      <FilterCreatedDate
+        label="Last modified"
+        appliedFilters={filters.filters?.updated_at ?? null}
+        handleUpdate={(val) => handleFilters("updated_at", val)}
+      />
+
       {/* tags */}
       {tags.length > 0 && (
         <FilterSubmenu
