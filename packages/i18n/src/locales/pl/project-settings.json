@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Pola niestandardowe",
+      "description": "Zdefiniuj pola niestandardowe, aby zapisywać dodatkowe informacje o elementach pracy w tym projekcie.",
+      "add_field": "Dodaj pole",
+      "empty_state": "Brak pól niestandardowych. Dodaj pierwsze pole, aby rozpocząć.",
+      "name": "Nazwa",
+      "field_name_placeholder": "Nazwa pola",
+      "field_description_placeholder": "Opis (opcjonalnie)",
+      "type": "Typ",
+      "required": "Wymagane",
+      "options": "Opcje",
+      "add_option": "Dodaj opcję",
+      "option_placeholder": "Etykieta opcji",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "delete_confirm": "Czy na pewno chcesz usunąć to pole? Wszystkie zapisane dla niego wartości zostaną usunięte.",
+      "toast": {
+        "create_success": "Utworzono pole niestandardowe",
+        "create_error": "Nie udało się utworzyć pola niestandardowego",
+        "update_success": "Zaktualizowano pole niestandardowe",
+        "update_error": "Nie udało się zaktualizować pola niestandardowego",
+        "delete_success": "Usunięto pole niestandardowe",
+        "delete_error": "Nie udało się usunąć pola niestandardowego"
+      }
+    },
     "general": {
       "enter_project_id": "Wpisz ID projektu",
       "please_select_a_timezone": "Wybierz strefę czasową",

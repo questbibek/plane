@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Câmpuri personalizate",
+      "description": "Definiți câmpuri personalizate pentru a înregistra informații suplimentare despre elementele de lucru din acest proiect.",
+      "add_field": "Adaugă câmp",
+      "empty_state": "Nu există încă câmpuri personalizate. Adăugați primul câmp pentru a începe.",
+      "name": "Nume",
+      "field_name_placeholder": "Numele câmpului",
+      "field_description_placeholder": "Descriere (opțional)",
+      "type": "Tip",
+      "required": "Obligatoriu",
+      "options": "Opțiuni",
+      "add_option": "Adaugă opțiune",
+      "option_placeholder": "Eticheta opțiunii",
+      "save": "Salvează",
+      "cancel": "Anulează",
+      "delete_confirm": "Sigur doriți să ștergeți acest câmp? Toate valorile salvate pentru acesta vor fi eliminate.",
+      "toast": {
+        "create_success": "Câmp personalizat creat",
+        "create_error": "Câmpul personalizat nu a putut fi creat",
+        "update_success": "Câmp personalizat actualizat",
+        "update_error": "Câmpul personalizat nu a putut fi actualizat",
+        "delete_success": "Câmp personalizat șters",
+        "delete_error": "Câmpul personalizat nu a putut fi șters"
+      }
+    },
     "general": {
       "enter_project_id": "Introdu ID-ul proiectului",
       "please_select_a_timezone": "Te rugăm să selectezi un fus orar",

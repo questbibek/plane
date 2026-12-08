@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Benutzerdefinierte Felder",
+      "description": "Benutzerdefinierte Felder definieren, um zusätzliche Informationen zu Arbeitselementen in diesem Projekt zu erfassen.",
+      "add_field": "Feld hinzufügen",
+      "empty_state": "Noch keine benutzerdefinierten Felder. Fügen Sie Ihr erstes Feld hinzu, um zu beginnen.",
+      "name": "Name",
+      "field_name_placeholder": "Feldname",
+      "field_description_placeholder": "Beschreibung (optional)",
+      "type": "Typ",
+      "required": "Erforderlich",
+      "options": "Optionen",
+      "add_option": "Option hinzufügen",
+      "option_placeholder": "Optionsbezeichnung",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete_confirm": "Möchten Sie dieses Feld wirklich löschen? Alle dafür gespeicherten Werte werden entfernt.",
+      "toast": {
+        "create_success": "Benutzerdefiniertes Feld erstellt",
+        "create_error": "Benutzerdefiniertes Feld konnte nicht erstellt werden",
+        "update_success": "Benutzerdefiniertes Feld aktualisiert",
+        "update_error": "Benutzerdefiniertes Feld konnte nicht aktualisiert werden",
+        "delete_success": "Benutzerdefiniertes Feld gelöscht",
+        "delete_error": "Benutzerdefiniertes Feld konnte nicht gelöscht werden"
+      }
+    },
     "general": {
       "enter_project_id": "Geben Sie eine Projekt-ID ein",
       "please_select_a_timezone": "Bitte wählen Sie eine Zeitzone aus",

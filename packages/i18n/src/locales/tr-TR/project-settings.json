@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Özel alanlar",
+      "description": "Bu projedeki iş öğelerine ek bilgi kaydetmek için özel alanlar tanımlayın.",
+      "add_field": "Alan ekle",
+      "empty_state": "Henüz özel alan yok. Başlamak için ilk alanınızı ekleyin.",
+      "name": "Ad",
+      "field_name_placeholder": "Alan adı",
+      "field_description_placeholder": "Açıklama (isteğe bağlı)",
+      "type": "Tür",
+      "required": "Zorunlu",
+      "options": "Seçenekler",
+      "add_option": "Seçenek ekle",
+      "option_placeholder": "Seçenek etiketi",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "delete_confirm": "Bu alanı silmek istediğinizden emin misiniz? Bu alan için kaydedilen tüm değerler kaldırılacaktır.",
+      "toast": {
+        "create_success": "Özel alan oluşturuldu",
+        "create_error": "Özel alan oluşturulamadı",
+        "update_success": "Özel alan güncellendi",
+        "update_error": "Özel alan güncellenemedi",
+        "delete_success": "Özel alan silindi",
+        "delete_error": "Özel alan silinemedi"
+      }
+    },
     "general": {
       "enter_project_id": "Proje ID girin",
       "please_select_a_timezone": "Lütfen bir saat dilimi seçin",

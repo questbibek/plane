@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Trường tùy chỉnh",
+      "description": "Xác định các trường tùy chỉnh để ghi lại thông tin bổ sung cho các mục công việc trong dự án này.",
+      "add_field": "Thêm trường",
+      "empty_state": "Chưa có trường tùy chỉnh nào. Hãy thêm trường đầu tiên để bắt đầu.",
+      "name": "Tên",
+      "field_name_placeholder": "Tên trường",
+      "field_description_placeholder": "Mô tả (không bắt buộc)",
+      "type": "Loại",
+      "required": "Bắt buộc",
+      "options": "Tùy chọn",
+      "add_option": "Thêm tùy chọn",
+      "option_placeholder": "Nhãn tùy chọn",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "delete_confirm": "Bạn có chắc chắn muốn xóa trường này không? Tất cả các giá trị đã lưu cho trường này sẽ bị xóa.",
+      "toast": {
+        "create_success": "Đã tạo trường tùy chỉnh",
+        "create_error": "Không thể tạo trường tùy chỉnh",
+        "update_success": "Đã cập nhật trường tùy chỉnh",
+        "update_error": "Không thể cập nhật trường tùy chỉnh",
+        "delete_success": "Đã xóa trường tùy chỉnh",
+        "delete_error": "Không thể xóa trường tùy chỉnh"
+      }
+    },
     "general": {
       "enter_project_id": "Nhập ID dự án",
       "please_select_a_timezone": "Vui lòng chọn múi giờ",

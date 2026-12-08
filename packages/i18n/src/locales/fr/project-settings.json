@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Champs personnalisés",
+      "description": "Définissez des champs personnalisés pour saisir des informations supplémentaires sur les éléments de travail de ce projet.",
+      "add_field": "Ajouter un champ",
+      "empty_state": "Aucun champ personnalisé pour le moment. Ajoutez votre premier champ pour commencer.",
+      "name": "Nom",
+      "field_name_placeholder": "Nom du champ",
+      "field_description_placeholder": "Description (facultatif)",
+      "type": "Type",
+      "required": "Obligatoire",
+      "options": "Options",
+      "add_option": "Ajouter une option",
+      "option_placeholder": "Libellé de l’option",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "delete_confirm": "Voulez-vous vraiment supprimer ce champ ? Toutes les valeurs enregistrées pour ce champ seront supprimées.",
+      "toast": {
+        "create_success": "Champ personnalisé créé",
+        "create_error": "Impossible de créer le champ personnalisé",
+        "update_success": "Champ personnalisé mis à jour",
+        "update_error": "Impossible de mettre à jour le champ personnalisé",
+        "delete_success": "Champ personnalisé supprimé",
+        "delete_error": "Impossible de supprimer le champ personnalisé"
+      }
+    },
     "general": {
       "enter_project_id": "Saisissez l’ID du projet",
       "please_select_a_timezone": "Veuillez sélectionner un fuseau horaire",

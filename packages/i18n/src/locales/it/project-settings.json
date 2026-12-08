@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Campi personalizzati",
+      "description": "Definisca campi personalizzati per registrare informazioni aggiuntive sugli elementi di lavoro di questo progetto.",
+      "add_field": "Aggiungi campo",
+      "empty_state": "Nessun campo personalizzato. Aggiunga il primo campo per iniziare.",
+      "name": "Nome",
+      "field_name_placeholder": "Nome del campo",
+      "field_description_placeholder": "Descrizione (facoltativa)",
+      "type": "Tipo",
+      "required": "Obbligatorio",
+      "options": "Opzioni",
+      "add_option": "Aggiungi opzione",
+      "option_placeholder": "Etichetta dell'opzione",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "delete_confirm": "Eliminare questo campo? Tutti i valori salvati per questo campo verranno rimossi.",
+      "toast": {
+        "create_success": "Campo personalizzato creato",
+        "create_error": "Impossibile creare il campo personalizzato",
+        "update_success": "Campo personalizzato aggiornato",
+        "update_error": "Impossibile aggiornare il campo personalizzato",
+        "delete_success": "Campo personalizzato eliminato",
+        "delete_error": "Impossibile eliminare il campo personalizzato"
+      }
+    },
     "general": {
       "enter_project_id": "Inserisci l'ID del progetto",
       "please_select_a_timezone": "Seleziona un fuso orario",

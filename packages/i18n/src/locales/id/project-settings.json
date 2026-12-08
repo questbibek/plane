@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Bidang kustom",
+      "description": "Tentukan bidang kustom untuk mencatat informasi tambahan pada item kerja di proyek ini.",
+      "add_field": "Tambah bidang",
+      "empty_state": "Belum ada bidang kustom. Tambahkan bidang pertama Anda untuk memulai.",
+      "name": "Nama",
+      "field_name_placeholder": "Nama bidang",
+      "field_description_placeholder": "Deskripsi (opsional)",
+      "type": "Tipe",
+      "required": "Wajib",
+      "options": "Opsi",
+      "add_option": "Tambah opsi",
+      "option_placeholder": "Label opsi",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete_confirm": "Apakah Anda yakin ingin menghapus bidang ini? Semua nilai yang tersimpan untuk bidang ini akan dihapus.",
+      "toast": {
+        "create_success": "Bidang kustom dibuat",
+        "create_error": "Bidang kustom tidak dapat dibuat",
+        "update_success": "Bidang kustom diperbarui",
+        "update_error": "Bidang kustom tidak dapat diperbarui",
+        "delete_success": "Bidang kustom dihapus",
+        "delete_error": "Bidang kustom tidak dapat dihapus"
+      }
+    },
     "general": {
       "enter_project_id": "Masukkan ID proyek",
       "please_select_a_timezone": "Silakan pilih zona waktu",

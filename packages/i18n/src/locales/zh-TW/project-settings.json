@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "自訂欄位",
+      "description": "定義自訂欄位，以記錄此專案中工作項目的額外資訊。",
+      "add_field": "新增欄位",
+      "empty_state": "尚無自訂欄位。新增第一個欄位以開始使用。",
+      "name": "名稱",
+      "field_name_placeholder": "欄位名稱",
+      "field_description_placeholder": "描述（選填）",
+      "type": "類型",
+      "required": "必填",
+      "options": "選項",
+      "add_option": "新增選項",
+      "option_placeholder": "選項標籤",
+      "save": "儲存",
+      "cancel": "取消",
+      "delete_confirm": "確定要刪除此欄位嗎？為此欄位儲存的所有值都將被移除。",
+      "toast": {
+        "create_success": "已建立自訂欄位",
+        "create_error": "無法建立自訂欄位",
+        "update_success": "已更新自訂欄位",
+        "update_error": "無法更新自訂欄位",
+        "delete_success": "已刪除自訂欄位",
+        "delete_error": "無法刪除自訂欄位"
+      }
+    },
     "general": {
       "enter_project_id": "輸入專案 ID",
       "please_select_a_timezone": "請選擇時區",

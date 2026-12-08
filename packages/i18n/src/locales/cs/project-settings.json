@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Vlastní pole",
+      "description": "Definujte vlastní pole pro zaznamenání dalších informací o pracovních položkách v tomto projektu.",
+      "add_field": "Přidat pole",
+      "empty_state": "Zatím žádná vlastní pole. Začněte přidáním prvního pole.",
+      "name": "Název",
+      "field_name_placeholder": "Název pole",
+      "field_description_placeholder": "Popis (volitelné)",
+      "type": "Typ",
+      "required": "Povinné",
+      "options": "Možnosti",
+      "add_option": "Přidat možnost",
+      "option_placeholder": "Popisek možnosti",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "delete_confirm": "Opravdu chcete toto pole odstranit? Všechny hodnoty, které jsou pro něj uložené, budou odstraněny.",
+      "toast": {
+        "create_success": "Vlastní pole bylo vytvořeno",
+        "create_error": "Vlastní pole se nepodařilo vytvořit",
+        "update_success": "Vlastní pole bylo aktualizováno",
+        "update_error": "Vlastní pole se nepodařilo aktualizovat",
+        "delete_success": "Vlastní pole bylo odstraněno",
+        "delete_error": "Vlastní pole se nepodařilo odstranit"
+      }
+    },
     "general": {
       "enter_project_id": "Zadejte ID projektu",
       "please_select_a_timezone": "Vyberte časové pásmo",

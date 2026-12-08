@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "自定义字段",
+      "description": "定义自定义字段，以记录此项目中工作项的额外信息。",
+      "add_field": "添加字段",
+      "empty_state": "暂无自定义字段。添加第一个字段以开始使用。",
+      "name": "名称",
+      "field_name_placeholder": "字段名称",
+      "field_description_placeholder": "描述（可选）",
+      "type": "类型",
+      "required": "必填",
+      "options": "选项",
+      "add_option": "添加选项",
+      "option_placeholder": "选项标签",
+      "save": "保存",
+      "cancel": "取消",
+      "delete_confirm": "确定要删除此字段吗？为此字段保存的所有值都将被删除。",
+      "toast": {
+        "create_success": "已创建自定义字段",
+        "create_error": "无法创建自定义字段",
+        "update_success": "已更新自定义字段",
+        "update_error": "无法更新自定义字段",
+        "delete_success": "已删除自定义字段",
+        "delete_error": "无法删除自定义字段"
+      }
+    },
     "general": {
       "enter_project_id": "输入项目 ID",
       "please_select_a_timezone": "请选择时区",

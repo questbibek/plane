@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "Aangepaste velden",
+      "description": "Definieer aangepaste velden om extra informatie over werkitems in dit project vast te leggen.",
+      "add_field": "Veld toevoegen",
+      "empty_state": "Nog geen aangepaste velden. Voeg uw eerste veld toe om te beginnen.",
+      "name": "Naam",
+      "field_name_placeholder": "Veldnaam",
+      "field_description_placeholder": "Beschrijving (optioneel)",
+      "type": "Type",
+      "required": "Verplicht",
+      "options": "Opties",
+      "add_option": "Optie toevoegen",
+      "option_placeholder": "Optielabel",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "delete_confirm": "Weet u zeker dat u dit veld wilt verwijderen? Alle opgeslagen waarden voor dit veld worden verwijderd.",
+      "toast": {
+        "create_success": "Aangepast veld aangemaakt",
+        "create_error": "Aangepast veld kon niet worden aangemaakt",
+        "update_success": "Aangepast veld bijgewerkt",
+        "update_error": "Aangepast veld kon niet worden bijgewerkt",
+        "delete_success": "Aangepast veld verwijderd",
+        "delete_error": "Aangepast veld kon niet worden verwijderd"
+      }
+    },
     "general": {
       "enter_project_id": "Voer project-ID in",
       "please_select_a_timezone": "Selecteer een tijdzone",

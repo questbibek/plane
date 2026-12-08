@@ -1,5 +1,30 @@
 {
   "project_settings": {
+    "custom_fields": {
+      "title": "カスタムフィールド",
+      "description": "このプロジェクトの作業項目に追加情報を記録するためのカスタムフィールドを定義します。",
+      "add_field": "フィールドを追加",
+      "empty_state": "カスタムフィールドはまだありません。最初のフィールドを追加して始めましょう。",
+      "name": "名前",
+      "field_name_placeholder": "フィールド名",
+      "field_description_placeholder": "説明（任意）",
+      "type": "タイプ",
+      "required": "必須",
+      "options": "オプション",
+      "add_option": "オプションを追加",
+      "option_placeholder": "オプションのラベル",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "delete_confirm": "このフィールドを削除してもよろしいですか？このフィールドに保存されているすべての値が削除されます。",
+      "toast": {
+        "create_success": "カスタムフィールドを作成しました",
+        "create_error": "カスタムフィールドを作成できませんでした",
+        "update_success": "カスタムフィールドを更新しました",
+        "update_error": "カスタムフィールドを更新できませんでした",
+        "delete_success": "カスタムフィールドを削除しました",
+        "delete_error": "カスタムフィールドを削除できませんでした"
+      }
+    },
     "general": {
       "enter_project_id": "プロジェクトIDを入力",
       "please_select_a_timezone": "タイムゾーンを選択してください",
