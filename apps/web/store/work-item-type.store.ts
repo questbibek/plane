@@ -67,13 +67,18 @@ export class WorkItemTypeStore implements IWorkItemTypeStore {
     this.workItemTypeService = new WorkItemTypeService();
   }
 
-  getProjectWorkItemTypes = computedFn((projectId: string | undefined | null, includeArchived = false) => {
+  // computedFn memoizes by argument count, so every call must pass the same number of arguments;
+  // the public getter below normalizes the optional flag before calling it
+  private projectWorkItemTypes = computedFn((projectId: string | undefined | null, includeArchived: boolean) => {
     if (!projectId || !this.fetchedMap[projectId]) return undefined;
     const types = Object.values(this.typeMap).filter(
       (type) => type.project_id === projectId && (includeArchived || type.is_active)
     );
     return sortBy(types, ["level", "created_at"]);
   });
+
+  getProjectWorkItemTypes = (projectId: string | undefined | null, includeArchived = false) =>
+    this.projectWorkItemTypes(projectId, includeArchived);
 
   getProjectDefaultWorkItemType = computedFn((projectId: string | undefined | null) => {
     const types = this.getProjectWorkItemTypes(projectId);
