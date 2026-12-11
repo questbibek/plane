@@ -23,9 +23,9 @@ import {
   DialogMain,
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
-import { Select, SelectDropdownPlacementContext } from "@plane/blocks/select";
 import { setToast } from "@plane/blocks/toast";
 // components
+import { ExportOptionSelect } from "@/components/common/export-option-select";
 import { PDFDocument } from "@/components/editor/pdf";
 // hooks
 import { useParseEditorContent } from "@/hooks/use-parse-editor-content";
@@ -105,13 +105,21 @@ const CONTENT_VARIETY: {
   },
 ];
 
-// The dropdowns open flush with the control's right edge, as `placement="bottom-end"` did.
-const DROPDOWN_PLACEMENT = { side: "bottom", align: "end" } as const;
-
 const defaultValues: TFormValues = {
   export_format: "pdf",
   page_format: "A4",
   content_variety: "everything",
+};
+
+const initiateDownload = (blob: Blob, filename: string) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 };
 
 export function ExportPageModal(props: Props) {
@@ -144,17 +152,6 @@ export function ExportPageModal(props: Props) {
     setTimeout(() => {
       reset();
     }, 300);
-  };
-
-  const initiateDownload = (blob: Blob, filename: string) => {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.click();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 1000);
   };
 
   // handle export as a PDF
@@ -294,42 +291,5 @@ export function ExportPageModal(props: Props) {
         </DialogActions>
       </DialogContent>
     </Dialog>
-  );
-}
-
-type TExportOption<T> = { key: T; label: string };
-
-/** Borderless single-select for one export setting (legacy `CustomSelect` with `buttonClassName="border-none"`). */
-function ExportOptionSelect<T>(props: {
-  label: string;
-  options: TExportOption<T>[];
-  value: T;
-  onChange: (value: string) => void;
-}) {
-  const { label, options, value, onChange } = props;
-  // derive the selection from the stored key, so an unknown key still renders instead of blanking
-  const selected = options.find((option) => option.key === value) ?? { key: value, label: String(value) };
-
-  return (
-    <div className="flex-shrink-0">
-      <SelectDropdownPlacementContext.Provider value={DROPDOWN_PLACEMENT}>
-        <Select<TExportOption<T>>
-          getValues={() => options}
-          value={selected}
-          onChange={onChange}
-          getOptionValue={(option) => String(option.key)}
-          getOptionLabel={(option) => option.label}
-          showSearch={false}
-          pinSelected={false}
-          // never shown (a value is always selected); it names the trigger, e.g. "Export format, PDF"
-          placeholder={label}
-        >
-          {/* Ghost triggers hide their chevron until hover; this row keeps it visible. */}
-          <Select.Trigger variant="select-ghost-md" className="w-auto text-secondary [&_svg]:visible">
-            <span className="truncate">{selected.label}</span>
-          </Select.Trigger>
-        </Select>
-      </SelectDropdownPlacementContext.Provider>
-    </div>
   );
 }

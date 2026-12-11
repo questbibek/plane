@@ -8,9 +8,10 @@ import { useState } from "react";
 import { omit } from "lodash-es";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
-import { MoreHorizontalOutline } from "@makeplane/propel/icons";
+import { ExportOutline, MoreHorizontalOutline } from "@makeplane/propel/icons";
 // plane imports
 import { ARCHIVABLE_STATE_GROUPS, EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
+import type { TContextMenuItem } from "@plane/blocks/context-menu";
 import type { TIssue } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 import { useTranslation } from "@plane/i18n";
@@ -35,6 +36,7 @@ import { useUserPermissions } from "@/hooks/store/user";
 // helper
 import { ArchiveIssueModal } from "../../archive-issue-modal";
 import { DeleteIssueModal } from "../../delete-issue-modal";
+import { ExportWorkItemModal } from "../../export/export-work-item-modal";
 import { CreateUpdateIssueModal } from "../../issue-modal/modal";
 import type { IQuickActionProps } from "../list/list-view-types";
 import type { MenuItemFactoryProps } from "./helper";
@@ -75,6 +77,7 @@ export const WorkItemDetailQuickActions = observer(function WorkItemDetailQuickA
   const [deleteIssueModal, setDeleteIssueModal] = useState(false);
   const [archiveIssueModal, setArchiveIssueModal] = useState(false);
   const [_, setDuplicateWorkItemModal] = useState(false);
+  const [exportModal, setExportModal] = useState(false);
   // store hooks
   const { allowPermissions } = useUserPermissions();
   const { issuesFilter } = useIssues(EIssuesStoreType.PROJECT);
@@ -160,7 +163,18 @@ export const WorkItemDetailQuickActions = observer(function WorkItemDetailQuickA
   //   const MENU_ITEMS = useWorkItemDetailMenuItems(menuItemProps);
   const baseMenuItems = useWorkItemDetailMenuItems(menuItemProps);
 
-  const MENU_ITEMS = baseMenuItems
+  // Export (Markdown / PDF / JSON) sits right after "Copy link", so it is reachable in peek mode too.
+  const exportMenuItem: TContextMenuItem = {
+    key: "export",
+    title: t("export"),
+    icon: ExportOutline,
+    action: () => setExportModal(true),
+  };
+  const copyLinkIndex = baseMenuItems.findIndex((item) => item.key === "copy-link");
+  const menuItemsWithExport = [...baseMenuItems];
+  menuItemsWithExport.splice(copyLinkIndex === -1 ? menuItemsWithExport.length : copyLinkIndex + 1, 0, exportMenuItem);
+
+  const MENU_ITEMS = menuItemsWithExport
     // oxlint-disable-next-line oxc/no-map-spread
     .map((item) => {
       // Customize edit action for work item
@@ -234,6 +248,15 @@ export const WorkItemDetailQuickActions = observer(function WorkItemDetailQuickA
         storeType={EIssuesStoreType.PROJECT}
         fetchIssueDetails={false}
       />
+
+      {workspaceSlug && (
+        <ExportWorkItemModal
+          workspaceSlug={workspaceSlug.toString()}
+          issue={issue}
+          isOpen={exportModal}
+          onClose={() => setExportModal(false)}
+        />
+      )}
 
       <ContextMenu parentRef={parentRef} items={CONTEXT_MENU_ITEMS} />
       <Menu>
