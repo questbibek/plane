@@ -11,6 +11,7 @@ import {
   CopyOutline,
   DeleteOutline,
   EditOutline,
+  ExportOutline,
   LinkOutline,
   NewTabOutline,
   RestoreOutline,
@@ -103,6 +104,8 @@ export interface MenuItemFactoryProps {
   setCreateUpdateIssueModal: (open: boolean) => void;
   setDeleteIssueModal: (open: boolean) => void;
   setArchiveIssueModal?: (open: boolean) => void;
+  /** Opens the Markdown / PDF / JSON export dialog; the item is hidden when omitted. */
+  setExportModal?: (open: boolean) => void;
   setDuplicateWorkItemModal?: (open: boolean) => void;
   handleRemoveFromView?: () => void;
   handleRestore?: () => Promise<void>;
@@ -192,6 +195,7 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     setDeleteIssueModal,
     setArchiveIssueModal,
     setDuplicateWorkItemModal,
+    setExportModal,
     handleRemoveFromView,
   } = props;
 
@@ -240,6 +244,14 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     title: t("common.actions.copy_link"),
     icon: LinkOutline,
     action: actionHandlers.handleCopyIssueLink,
+  });
+
+  const createExportMenuItem = (): TContextMenuItem => ({
+    key: "export",
+    title: t("export"),
+    icon: ExportOutline,
+    action: () => setExportModal?.(true),
+    shouldRender: !!setExportModal,
   });
 
   const createRemoveFromCycleMenuItem = (): TContextMenuItem => ({
@@ -293,6 +305,7 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     createOpenInNewTabMenuItem,
     createCopyLinkMenuItem,
     createRemoveFromCycleMenuItem,
+    createExportMenuItem,
     createRemoveFromModuleMenuItem,
     createArchiveMenuItem,
     createRestoreMenuItem,
@@ -310,6 +323,7 @@ export const useProjectIssueMenuItems = (props: MenuItemFactoryProps): TContextM
       factory.createCopyMenuItem(),
       factory.createOpenInNewTabMenuItem(),
       factory.createCopyLinkMenuItem(),
+      factory.createExportMenuItem(),
       factory.createArchiveMenuItem(),
       factory.createDeleteMenuItem(),
     ],
@@ -324,6 +338,7 @@ export const useWorkItemDetailMenuItems = (props: MenuItemFactoryProps): TContex
     () => [
       factory.createCopyMenuItem(props.workspaceSlug),
       factory.createOpenInNewTabMenuItem(),
+      factory.createExportMenuItem(),
       factory.createArchiveMenuItem(),
       factory.createRestoreMenuItem(),
       factory.createDeleteMenuItem(),
@@ -342,6 +357,7 @@ export const useAllIssueMenuItems = (props: MenuItemFactoryProps): TContextMenuI
       factory.createCopyMenuItem(),
       factory.createOpenInNewTabMenuItem(),
       factory.createCopyLinkMenuItem(),
+      factory.createExportMenuItem(),
       factory.createArchiveMenuItem(),
       factory.createDeleteMenuItem(),
     ],
@@ -366,6 +382,7 @@ export const useCycleIssueMenuItems = (props: MenuItemFactoryProps): TContextMen
       factory.createCopyMenuItem(),
       factory.createOpenInNewTabMenuItem(),
       factory.createCopyLinkMenuItem(),
+      factory.createExportMenuItem(),
       factory.createRemoveFromCycleMenuItem(),
       factory.createArchiveMenuItem(),
       factory.createDeleteMenuItem(),
@@ -392,6 +409,7 @@ export const useModuleIssueMenuItems = (props: MenuItemFactoryProps): TContextMe
       factory.createCopyMenuItem(),
       factory.createOpenInNewTabMenuItem(),
       factory.createCopyLinkMenuItem(),
+      factory.createExportMenuItem(),
       factory.createRemoveFromModuleMenuItem(),
       factory.createArchiveMenuItem(),
       factory.createDeleteMenuItem(),
@@ -409,6 +427,7 @@ export const useArchivedIssueMenuItems = (props: MenuItemFactoryProps): TContext
       factory.createRestoreMenuItem(),
       factory.createOpenInNewTabMenuItem(),
       factory.createCopyLinkMenuItem(),
+      factory.createExportMenuItem(),
       factory.createDeleteMenuItem(),
     ],
     [factory]

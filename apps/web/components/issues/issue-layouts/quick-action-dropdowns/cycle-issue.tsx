@@ -35,6 +35,7 @@ import { useUserPermissions } from "@/hooks/store/user";
 // helper
 import { ArchiveIssueModal } from "../../archive-issue-modal";
 import { DeleteIssueModal } from "../../delete-issue-modal";
+import { ExportWorkItemModal } from "../../export/export-work-item-modal";
 import { CreateUpdateIssueModal } from "../../issue-modal/modal";
 import type { IQuickActionProps } from "../list/list-view-types";
 import type { MenuItemFactoryProps } from "./helper";
@@ -61,6 +62,7 @@ export const CycleIssueQuickActions = observer(function CycleIssueQuickActions(p
   const [createUpdateIssueModal, setCreateUpdateIssueModal] = useState(false);
   const [issueToEdit, setIssueToEdit] = useState<TIssue | undefined>(undefined);
   const [deleteIssueModal, setDeleteIssueModal] = useState(false);
+  const [exportModal, setExportModal] = useState(false);
   const [archiveIssueModal, setArchiveIssueModal] = useState(false);
   const [_, setDuplicateWorkItemModal] = useState(false);
   // router
@@ -104,6 +106,7 @@ export const CycleIssueQuickActions = observer(function CycleIssueQuickActions(p
     setIssueToEdit,
     setCreateUpdateIssueModal,
     setDeleteIssueModal,
+    setExportModal,
     setArchiveIssueModal,
     setDuplicateWorkItemModal,
     handleRemoveFromView,
@@ -135,6 +138,15 @@ export const CycleIssueQuickActions = observer(function CycleIssueQuickActions(p
         handleClose={() => setArchiveIssueModal(false)}
         onSubmit={handleArchive}
       />
+      {/* mounted only while open, so list rows don't each carry the export hooks */}
+      {exportModal && workspaceSlug && (
+        <ExportWorkItemModal
+          workspaceSlug={workspaceSlug.toString()}
+          issue={issue}
+          isOpen
+          onClose={() => setExportModal(false)}
+        />
+      )}
       <DeleteIssueModal
         data={issue}
         isOpen={deleteIssueModal}

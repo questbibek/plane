@@ -30,6 +30,7 @@ import { useIssues } from "@/hooks/store/use-issues";
 import { useUserPermissions } from "@/hooks/store/user";
 // local imports
 import { DeleteIssueModal } from "../../delete-issue-modal";
+import { ExportWorkItemModal } from "../../export/export-work-item-modal";
 import type { IQuickActionProps } from "../list/list-view-types";
 import type { MenuItemFactoryProps } from "./helper";
 import {
@@ -51,6 +52,7 @@ export const ArchivedIssueQuickActions = observer(function ArchivedIssueQuickAct
   } = props;
   // states
   const [deleteIssueModal, setDeleteIssueModal] = useState(false);
+  const [exportModal, setExportModal] = useState(false);
   // router
   const { workspaceSlug } = useParams();
   const { t } = useTranslation();
@@ -77,6 +79,7 @@ export const ArchivedIssueQuickActions = observer(function ArchivedIssueQuickAct
     setIssueToEdit: () => {},
     setCreateUpdateIssueModal: () => {},
     setDeleteIssueModal,
+    setExportModal,
     handleRestore,
     handleDelete,
   };
@@ -95,6 +98,15 @@ export const ArchivedIssueQuickActions = observer(function ArchivedIssueQuickAct
   return (
     <>
       {/* Modals */}
+      {/* mounted only while open, so list rows don't each carry the export hooks */}
+      {exportModal && workspaceSlug && (
+        <ExportWorkItemModal
+          workspaceSlug={workspaceSlug.toString()}
+          issue={issue}
+          isOpen
+          onClose={() => setExportModal(false)}
+        />
+      )}
       <DeleteIssueModal
         data={issue}
         isOpen={deleteIssueModal}
