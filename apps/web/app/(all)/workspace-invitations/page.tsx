@@ -46,6 +46,8 @@ function WorkspaceInvitationPage() {
   const token = searchParams.get("token");
   // store hooks
   const { data: currentUser, signOut } = useUser();
+  // a signed-out visit (401 on /users/me/) still leaves a non-user object in the store, so check the id
+  const isSignedIn = !!currentUser?.id;
 
   const { data: invitationDetail, error } = useSWR(
     invitation_id && slug && WORKSPACE_INVITATION(invitation_id.toString()),
@@ -57,7 +59,7 @@ function WorkspaceInvitationPage() {
   // the server only lets the invited person accept (a security check), so tell anyone else what to do
   // instead of showing an Accept button that fails silently
   const invitedEmail = invitationDetail?.email ?? "";
-  const isWrongAccount = !!currentUser && currentUser.email.toLowerCase() !== invitedEmail.toLowerCase();
+  const isWrongAccount = isSignedIn && (currentUser?.email ?? "").toLowerCase() !== invitedEmail.toLowerCase();
 
   const showJoinError = (err: unknown) => {
     const message = (err as { error?: string } | undefined)?.error;
@@ -116,14 +118,14 @@ function WorkspaceInvitationPage() {
               assetKey="inbox"
               title={`You have been invited to ${invitationDetail.workspace.name}`}
               description={
-                !currentUser
+                !isSignedIn
                   ? `This invitation was sent to ${invitedEmail}. Sign in with that email to accept it.`
                   : isWrongAccount
-                    ? `This invitation was sent to ${invitedEmail}, but you are signed in as ${currentUser.email}. Sign in as ${invitedEmail} to accept it.`
+                    ? `This invitation was sent to ${invitedEmail}, but you are signed in as ${currentUser?.email}. Sign in as ${invitedEmail} to accept it.`
                     : "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
               }
               actions={
-                !currentUser
+                !isSignedIn
                   ? [{ label: "Sign in to accept", variant: "primary", onClick: () => router.push(signInHref()) }]
                   : isWrongAccount
                     ? [{ label: "Switch account", variant: "primary", onClick: () => void handleSwitchAccount() }]
@@ -164,7 +166,7 @@ function WorkspaceInvitationPage() {
                     variant="primary"
                     size="lg"
                     stretch="auto"
-                    label={!currentUser ? "Sign in to continue" : "Continue to home"}
+                    label={!isSignedIn ? "Sign in to continue" : "Continue to home"}
                     nativeButton={false}
                     render={<Link href="/" />}
                   />
