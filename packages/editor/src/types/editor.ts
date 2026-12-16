@@ -108,6 +108,8 @@ export type TDocumentInfo = {
 };
 
 export type CoreEditorRefApi = {
+  /** parses markdown or HTML and inserts it after the last node of the document */
+  appendContent: (content: string) => void;
   blur: () => void;
   clearEditor: (emitUpdate?: boolean) => void;
   createSelectionAtCursorPosition: () => void;

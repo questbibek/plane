@@ -56,6 +56,7 @@ export type TPageActions =
   | "delete"
   | "version-history"
   | "export"
+  | "import"
   | "move"
   | "move-to-folder";
 

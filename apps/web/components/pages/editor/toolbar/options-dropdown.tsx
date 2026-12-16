@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from "react";
 import { observer } from "mobx-react";
-import { ClipboardOutline, ExportOutline, HistoryOutline } from "@makeplane/propel/icons";
+import { ClipboardOutline, ExportOutline, HistoryOutline, UploadOutline } from "@makeplane/propel/icons";
 // plane imports
 import { setToast } from "@plane/blocks/toast";
 import { Switch } from "@makeplane/propel/components/switch";
@@ -22,6 +22,7 @@ import type { TPageInstance } from "@/store/pages/base-page";
 // local imports
 import { PageActions } from "../../dropdowns";
 import { ExportPageModal } from "../../modals/export-page-modal";
+import { ImportPageModal } from "../../modals/import-page-modal";
 import { PAGE_NAVIGATION_PANE_TABS_QUERY_PARAM } from "../../navigation-pane";
 
 type Props = {
@@ -33,10 +34,12 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
   const { page, storeType } = props;
   // states
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   // navigation
   const router = useAppRouter();
   // store values
   const {
+    id,
     name,
     isContentEditable,
     editor: { editorRef },
@@ -108,6 +111,13 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
           icon: ExportOutline,
           shouldRender: true,
         },
+        {
+          key: "import",
+          action: () => setIsImportModalOpen(true),
+          title: "Import",
+          icon: UploadOutline,
+          shouldRender: isContentEditable,
+        },
       ];
     },
     [
@@ -120,6 +130,7 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
       updateQueryParams,
       router,
       setIsExportModalOpen,
+      setIsImportModalOpen,
     ]
   );
 
@@ -130,6 +141,12 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
         pageTitle={name ?? ""}
+      />
+      <ImportPageModal
+        editorRef={editorRef}
+        isOpen={isImportModalOpen}
+        onClose={() => setIsImportModalOpen(false)}
+        pageId={id}
       />
       <PageActions
         extraOptions={EXTRA_MENU_OPTIONS}
@@ -143,6 +160,7 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
           "delete",
           "toggle-access",
           "share",
+          "import",
           "export",
         ]}
         page={page}

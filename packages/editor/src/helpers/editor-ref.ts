@@ -36,6 +36,14 @@ export const getEditorRefHelpers = (args: TArgs): EditorRefApi => {
   const { editor, getEditorMetaData, provider } = args;
 
   return {
+    appendContent: (content) => {
+      if (!editor || editor.isDestroyed) return;
+      editor
+        .chain()
+        .setMeta(CORE_EDITOR_META.SKIP_FILE_DELETION, true)
+        .insertContentAt(editor.state.doc.content.size, content)
+        .run();
+    },
     blur: () => editor?.commands.blur(),
     clearEditor: (emitUpdate = false) => {
       editor?.chain().setMeta(CORE_EDITOR_META.SKIP_FILE_DELETION, true).clearContent(emitUpdate).run();
